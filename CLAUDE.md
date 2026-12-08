@@ -1,0 +1,25 @@
+# Wind Shared Line: one project, separate repositories
+
+This folder holds a single research project: wind–storage operators sharing a constrained grid connection, and how a budget-constrained monitor detects reserve or compliance violations. The work is split across separate git repositories, which sit side by side here.
+
+## Layout
+
+| Path | What it is | Git |
+|---|---|---|
+| `wargame/` | Generator–monitor experiments: 61 numbered scripts, a manuscript and a presentation | Own repo. Remote `subhamsaha1997/wargame`. |
+| `colocated-wind-storage-wargame/` | Five wind farms sharing one export limit, using ERCOT data. `unified/` holds the unified formulation (`FORMULATION_v1.md`) and experiments e1–e7. | Own repo. Remote `alcohol-freeWhisky/colocated-wind-storage-wargame`. |
+| `docs/` | Papers, slides, the final report and images (formerly the `Wind Shared Line/` folder) | Tracked by this parent repo |
+| `archive/toy-surveilance-simulations/` | Older snapshot of the wargame code. Reference only; do not edit. | Own repo. Remote on github.mit.edu. Ignored by the parent. |
+
+## Rules
+
+- **Commit and push from inside each sub-repo** (`cd wargame` or `cd colocated-wind-storage-wargame`). The parent repo ignores both and never tracks their files.
+- The parent repo tracks only `CLAUDE.md`, `.gitignore` and `docs/`. It has no remote.
+- Before committing in a sub-repo, fetch and rebase on upstream changes, because collaborators push there.
+- When an analysis uses more than one repo, record each repo's commit hash (`git -C <repo> rev-parse HEAD`) next to the result.
+- Each sub-repo has its own Python environment and requirements. Don't share a `.venv` between them.
+
+## Environments
+
+- `colocated-wind-storage-wargame/`: `.venv` built with Homebrew Python 3.15 from pinned `requirements.txt`. Run `PYTHONPATH=code .venv/bin/python -m pytest -q`.
+- `wargame/`: `.venv` from `requirements.txt` (numpy, scipy). Run `.venv/bin/python -m pytest -q` (see its README).

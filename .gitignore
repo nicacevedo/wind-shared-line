@@ -1,0 +1,13 @@
+# Nested git repositories: each one is tracked and pushed from its own folder.
+/wargame/
+/colocated-wind-storage-wargame/
+/archive/toy-surveilance-simulations/
+
+# Zip duplicate of the archived repository above
+/archive/toy-surveilance-simulations.zip
+
+# Python and OS artifacts
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
