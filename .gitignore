@@ -11,3 +11,7 @@
 __pycache__/
 .pytest_cache/
 .DS_Store
+
+# Course material and duplicate archive: kept local, not pushed
+/class_references/
+/WargameOverfitVersion.zip

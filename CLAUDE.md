@@ -14,7 +14,7 @@ This folder holds a single research project: wind–storage operators sharing a 
 ## Rules
 
 - **Commit and push from inside each sub-repo** (`cd wargame` or `cd colocated-wind-storage-wargame`). The parent repo ignores both and never tracks their files.
-- The parent repo tracks only `CLAUDE.md`, `.gitignore` and `docs/`. It has no remote.
+- The parent repo tracks `CLAUDE.md`, `AGENTS.md`, `.gitignore`, `docs/`, `WargameOverfitVersion/`, `final-documents/` and `extra_references.md`. Remote: `nicacevedo/wind-shared-line` (private). `class_references/` (course slides) stays local.
 - Before committing in a sub-repo, fetch and rebase on upstream changes, because collaborators push there.
 - When an analysis uses more than one repo, record each repo's commit hash (`git -C <repo> rev-parse HEAD`) next to the result.
 - Each sub-repo has its own Python environment and requirements. Don't share a `.venv` between them.
