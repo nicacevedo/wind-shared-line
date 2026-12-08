@@ -21,5 +21,5 @@ This folder holds a single research project: wind–storage operators sharing a 
 
 ## Environments
 
-- `colocated-wind-storage-wargame/`: `.venv` built with Homebrew Python 3.15 from pinned `requirements.txt`. Run `PYTHONPATH=code .venv/bin/python -m pytest -q`.
-- `wargame/`: `.venv` from `requirements.txt` (numpy, scipy). Run `.venv/bin/python -m pytest -q` (see its README).
+- `colocated-wind-storage-wargame/`: `.venv` uses Homebrew Python 3.15. It copies the original working venv package-for-package, **not** `requirements.txt`. `requirements.txt` pins pandas 2.3.3, which cannot be built on Python 3.15, and lists cvxpy, highspy and clarabel, which the venv lacks. Run `.venv/bin/python -m pytest -q`; `pytest.ini` sets `pythonpath = code`. Known issue: `tests/test_design_matrix.py` and `tests/test_solvers.py` fail because `cvxpy` is not installed.
+- `wargame/`: `.venv` uses Homebrew Python 3.15, from `requirements.txt` (numpy, scipy). Run `.venv/bin/python -m unittest discover -s tests`. Known issue: 3 plotting tests in `test_makefile.py` fail at the `make` figure step.
