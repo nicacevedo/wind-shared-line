@@ -1,0 +1,45 @@
+started 2026-12-08T20:41:02Z
+{
+  "upstream_commit": "2c542f3d733c2d76a79e57013b801dced9c2a47c",
+  "days": 60,
+  "cells": [
+    "C_P",
+    "D_P_EQ_FULL",
+    "D_P_EQ_NONE",
+    "RULE_A"
+  ],
+  "rule_thresholds_usd_per_mwh": {
+    "charge_at_or_below": 16.3325,
+    "discharge_above": 34.285000000000004
+  },
+  "seconds": 58.96716809272766,
+  "solver": "pinned default (cvxpy HIGHS)",
+  "fee_usd_per_mwh_attempted_overflow": 100.0,
+  "fee_split": "equal (1/5)"
+}
+HIGHS exit=0 seconds=63
+Restricted license - for non-production use only - expires 2028-11-29
+Restricted license - for non-production use only - expires 2028-11-29
+Restricted license - for non-production use only - expires 2028-11-29
+Restricted license - for non-production use only - expires 2028-11-29
+Restricted license - for non-production use only - expires 2028-11-29
+Restricted license - for non-production use only - expires 2028-11-29
+{
+  "upstream_commit": "2c542f3d733c2d76a79e57013b801dced9c2a47c",
+  "days": 60,
+  "cells": [
+    "C_P",
+    "D_P_EQ_FULL",
+    "D_P_EQ_NONE",
+    "RULE_A"
+  ],
+  "rule_thresholds_usd_per_mwh": {
+    "charge_at_or_below": 16.3325,
+    "discharge_above": 34.285000000000004
+  },
+  "seconds": 62.73666000366211,
+  "solver": "GUROBI",
+  "fee_usd_per_mwh_attempted_overflow": 100.0,
+  "fee_split": "equal (1/5)"
+}
+GUROBI exit=0 seconds=67

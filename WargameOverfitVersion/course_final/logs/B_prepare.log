@@ -1,0 +1,5 @@
+# cwd: /private/tmp/claude-501/s/279202401503/scratchpad/B_main
+# command: WARGAME_UPSTREAM=/private/tmp/claude-501/s/279202401503/scratchpad/A_pin /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python historical/prepare.py --mode cached
+# started_utc: 2026-12-08T20:36:25Z
+Prepared results/historical/baseline; upstream verified=True; mode=cached
+# exit_code: 0

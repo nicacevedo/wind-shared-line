@@ -1,0 +1,17 @@
+source,item,v1,v2,v3
+A reserve floor removed,Focal owner net,90.11165242207684,2.3083228893096295,186.82482485241923
+A reserve floor removed,Other four owners' net,-133.02645781888023,-312.7873539888908,27.847579556825334
+A reserve floor removed,Fleet net,-42.91480539680337,-287.2161990461511,187.88965434223132
+A reserve floor removed,Reserve shortfall (MWh/day),40.061655844032316,27.909131945955565,53.597184809961355
+A reserve telemetry,shortfall hours flagged,141,0,
+B41 budget,"B=1, p=1",1111.419219,1004.479047,0.8027696153
+B41 budget,"B=3, p=1",710.8201647,518.3472424,1.474727888
+B41 budget,"B=6, p=1",245.3341675,217.2178431,0.3026957207
+B45 design,"B=1, audit cost 0",1111.419219,1050.723648,alarm-only vs uniform objective
+B45 design,"B=1, audit cost 100",1191.69618,1150.723648,alarm-only vs uniform objective
+B45 design,"B=3, audit cost 0",710.8201647,654.7397359,alarm-only vs uniform objective
+B45 design,"B=3, audit cost 100",858.2929535,954.7397359,alarm-only vs uniform objective
+B45 design,"B=6, audit cost 0",245.3341675,0.0,alarm-only vs uniform objective
+B45 design,"B=6, audit cost 100",275.6037396,600.0,alarm-only vs uniform objective
+B39 screen,true-weight screen,0.0,0.0,
+B39 screen,persistence-proxy screen,0.2416666667,37.72106916,

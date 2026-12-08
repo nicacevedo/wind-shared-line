@@ -1,0 +1,11 @@
+panel,subset,policy,value,ci_lo,ci_hi
+fig1a,all 60 days,D_P_EQ_NONE,4897.831301034456,2173.49,8993.31
+fig1a,all 60 days,D_P_EQ_FULL,6240.511104801359,3523.8,10320.18
+fig1a,all 60 days,C_P,6833.578142740579,4111.22,10889.0
+fig1a,30 held-out days (thresholds not calibrated on them),D_P_EQ_NONE,6633.228708472945,1523.66,14721.43
+fig1a,30 held-out days (thresholds not calibrated on them),D_P_EQ_FULL,8380.449593019412,3301.13,16388.4
+fig1a,30 held-out days (thresholds not calibrated on them),C_P,9021.96640271534,3944.34,16936.95
+fig1b,all 60 days,RULE_A,416.92549458279575,,
+fig1b,all 60 days,D_P_EQ_NONE,460.14294529037073,,
+fig1b,all 60 days,D_P_EQ_FULL,154.0856162008775,,
+fig1b,all 60 days,C_P,4.168517383125922e-14,,

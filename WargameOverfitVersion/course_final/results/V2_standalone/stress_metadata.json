@@ -1,0 +1,75 @@
+{
+  "seed": 6974,
+  "runs": 1000,
+  "periods": 24,
+  "threshold": 1.6448536269514715,
+  "numpy": "2.3.5",
+  "audit_cost": 0.25,
+  "scenarios": [
+    [
+      "Nominal",
+      0.0,
+      1.0,
+      1.0,
+      4,
+      "normal"
+    ],
+    [
+      "Routine anomaly",
+      0.15,
+      1.0,
+      1.0,
+      4,
+      "normal"
+    ],
+    [
+      "Stochastic disturbance",
+      0.25,
+      1.0,
+      1.0,
+      4,
+      "normal"
+    ],
+    [
+      "Rare high-impact",
+      0.02,
+      10.0,
+      1.0,
+      4,
+      "normal"
+    ],
+    [
+      "Noisier reference",
+      0.15,
+      1.0,
+      1.5,
+      4,
+      "normal"
+    ],
+    [
+      "Heavy-tailed noise",
+      0.15,
+      1.0,
+      1.0,
+      4,
+      "heavy"
+    ],
+    [
+      "Reduced budget",
+      0.15,
+      1.0,
+      1.0,
+      2,
+      "normal"
+    ],
+    [
+      "Held-out severity",
+      0.15,
+      1.0,
+      1.0,
+      4,
+      "shift"
+    ]
+  ],
+  "assumptions": "Fixed synthetic anomaly processes; perfect audit classification; loss proxy counts unverified anomalies weighted by stipulated severity, not physical or monetary harm."
+}

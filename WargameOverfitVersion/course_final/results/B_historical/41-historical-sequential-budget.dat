@@ -1,0 +1,42 @@
+# Budget-aware generator response to committed audits
+# script=41-historical-sequential-budget.py numpy=2.5.5 scipy=1.18.1
+# upstream_commit=2c542f3d733c2d76a79e57013b801dced9c2a47c mode=cached verified=True
+# upstream_dirty="" hourly_sha256=43a11056f19eeadd37da26f8b0d906e7bbef9d2fa5fc16e1273b55f1caaae895
+# day-index: 1=2025-04-11, 2=2025-04-12, 3=2025-04-13, 4=2025-04-14, 5=2025-04-15, 6=2025-04-16, 7=2025-04-17, 8=2025-04-18, 9=2025-04-19, 10=2025-04-20, 11=2025-04-21, 12=2025-04-22, 13=2025-04-23, 14=2025-04-24, 15=2025-04-25, 16=2025-04-26, 17=2025-04-27, 18=2025-04-28, 19=2025-04-29, 20=2025-04-30
+# input=beliefs.csv sha256=66f47ed304fafac229260f7976fb2606b7c999b7b50a19cdbd36dc082e6119a8
+# input=coordination.csv sha256=cb7e98f343b4f0db5312638c59f97f640f1d3632f0b59c590ffb6a0b9f667af1
+# input=hourly.csv sha256=43a11056f19eeadd37da26f8b0d906e7bbef9d2fa5fc16e1273b55f1caaae895
+# seed=20261207 runs=100 sigma_MW=1.0 alpha=0.05 numerical_tolerance=1e-05 fine=50.0 audit_cost=1.0
+# audit_p=0.5 target_power=0.8 report_reward=2.0
+# Historical-input counterfactual; no real misconduct or measured detection rate is inferred.
+# manuscript: Sequential enforcement: generator best response to a fixed policy and remaining audit budget.
+# manuscript: The offline perfect-foresight model is a benchmark, not a noncommitment equilibrium.
+# Six chronological four-hour windows per day; independent reference errors across windows; no nonalarm audits.
+# Monitor commits to a constant alarm-conditional audit probability. All audits consume the hard daily budget.
+# Generator knows all six retrospective scenario windows and the policy; it optimizes exact nonlinear report gain by backward induction.
+# Fine plus positive gain applies on a verified reporting violation; a finding does not terminate future operation.
+# Finite report grid, no intertemporal storage feedback, no strategic changes to rival dispatch, no monitor policy optimization.
+# column 1: daily-audit-budget
+# column 2: audit-prob-after-alarm
+# column 3: generator-expected-utility-USD-day
+# column 4: generator-gross-gain-USD-day
+# column 5: expected-audits-day
+# column 6: expected-verified-reports-day
+# column 7: expected-violating-windows-day
+# column 8: expected-monitor-audit-cost-USD-day
+0 0 1346.983724 1346.983724 0 0 3.3 0
+0 0.25 1346.983724 1346.983724 0 0 3.3 0
+0 0.5 1346.983724 1346.983724 0 0 3.3 0
+0 1 1346.983724 1346.983724 0 0 3.3 0
+1 0 1346.983724 1346.983724 0 0 3.3 0
+1 0.25 1100.860591 1346.891532 0.5242528975 0.5242528975 3.38671875 0.5242528975
+1 0.5 1000.995502 1345.615459 0.7629687071 0.7629687071 3.34375 0.7629687071
+1 1 1004.479047 1111.419219 0.8027696153 0.8027696153 3.3475 0.8027696153
+3 0 1346.983724 1346.983724 0 0 3.3 0
+3 0.25 992.6087286 1346.539042 0.7030949163 0.7016203069 3.33125 0.7030949163
+3 0.5 688.1759963 1311.169452 1.211671875 1.20840625 3.313125 1.211671875
+3 1 518.3472424 710.8201647 1.474727888 1.467667101 3.308434616 1.474727888
+6 0 1346.983724 1346.983724 0 0 3.3 0
+6 0.25 988.8642969 1346.539042 0.7025433297 0.7006683297 3.3 0.7025433297
+6 0.5 639.1777501 1309.698333 1.24375 1.2375 3.2 1.24375
+6 1 217.2178431 245.3341675 0.3026957207 0.2426957207 2.25 0.3026957207

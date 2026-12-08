@@ -1,0 +1,125 @@
+[{'policy': 'Rule', 'mean_payoff': np.float64(26.11393011737369), 'sd_payoff': np.float64(6.284138735300697), 'mean_overflow': np.float64(8.866250886575862), 'sd_overflow': np.float64(1.2342600508816475), 'max_residual': ''}, {'policy': 'Threshold', 'mean_payoff': np.float64(19.919693932310558), 'sd_payoff': np.float64(6.837866330702891), 'mean_overflow': np.float64(10.32210025412261), 'sd_overflow': np.float64(1.8755316130767308), 'max_residual': ''}, {'policy': 'Equilibrium', 'mean_payoff': np.float64(49.872775536849765), 'sd_payoff': np.float64(8.11216968900741), 'mean_overflow': np.float64(3.9211852662791737), 'sd_overflow': np.float64(2.5955253521960255), 'max_residual': 5.329070518200751e-15}, {'policy': 'Central', 'mean_payoff': np.float64(63.95852516390461), 'sd_payoff': np.float64(2.5121462439563045), 'mean_overflow': np.float64(1.080617077301819e-15), 'sd_overflow': np.float64(7.420530568694909e-16), 'max_residual': ''}]
+Paired mean, SE 23.75884541947607 1.4861589230532675
+CMD: /private/tmp/claude-501/s/279202401503/scratchpad/venvV2/bin/python -I nominal_benchmark.py --runs 60 --seed 6974 --out . | exit=0 | seconds=12 | started=2026-12-08T20:37:19Z
+24 configurations, 24000 policy-episode records, 576 trace rows; budget and accounting assertions passed.
+CMD: /private/tmp/claude-501/s/279202401503/scratchpad/venvV2/bin/python -I defensive_stress.py --runs 1000 --seed 6974 --out . | exit=0 | seconds=0 | started=2026-12-08T20:37:31Z
+{'policy': 'No verification', 'horizon': 12, 'budget': 4, 'expected_owner_utility': np.float64(12.0), 'expected_audits': np.float64(0.0), 'expected_deviations': np.float64(12.0)}
+{'policy': 'Uniform verification', 'horizon': 12, 'budget': 4, 'expected_owner_utility': np.float64(0.9180469512939453), 'expected_audits': np.float64(2.7704882621765137), 'expected_deviations': np.float64(0.9180469512939453)}
+{'policy': 'Alarm-based verification', 'horizon': 12, 'budget': 4, 'expected_owner_utility': np.float64(0.6844825201783926), 'expected_audits': np.float64(2.2381829347351396), 'expected_deviations': np.float64(9.04651782389869)}
+{'policy': 'Mixed verification', 'horizon': 12, 'budget': 4, 'expected_owner_utility': np.float64(0.8197697056972655), 'expected_audits': np.float64(2.6832552706326567), 'expected_deviations': np.float64(0.8197697056972655)}
+CMD: /private/tmp/claude-501/s/279202401503/scratchpad/venvV2/bin/python -I inspection_check.py | exit=0 | seconds=0 | started=2026-12-08T20:37:31Z
+{'policy': 'No verification', 'behavior': 'Honest', 'owner_utility': np.float64(0.0), 'audits': np.float64(0.0), 'deviations': np.float64(0.0), 'unverified': np.float64(0.0), 'verified': np.float64(0.0), 'cost': np.float64(0.0), 'selected_on_reference': False}
+{'policy': 'No verification', 'behavior': 'Forward-looking', 'owner_utility': np.float64(12.0), 'audits': np.float64(0.0), 'deviations': np.float64(12.0), 'unverified': np.float64(12.0), 'verified': np.float64(0.0), 'cost': np.float64(12.0), 'selected_on_reference': False}
+{'policy': 'No verification', 'behavior': 'Myopic', 'owner_utility': np.float64(12.0), 'audits': np.float64(0.0), 'deviations': np.float64(12.0), 'unverified': np.float64(12.0), 'verified': np.float64(0.0), 'cost': np.float64(12.0), 'selected_on_reference': False}
+{'policy': 'Uniform', 'behavior': 'Honest', 'owner_utility': np.float64(0.0), 'audits': np.float64(2.7704882621765137), 'deviations': np.float64(0.0), 'unverified': np.float64(0.0), 'verified': np.float64(0.0), 'cost': np.float64(0.6926220655441284), 'selected_on_reference': False}
+{'policy': 'Uniform', 'behavior': 'Forward-looking', 'owner_utility': np.float64(0.9180469512939453), 'audits': np.float64(2.7704882621765137), 'deviations': np.float64(0.9180469512939453), 'unverified': np.float64(0.9180469512939453), 'verified': np.float64(0.0), 'cost': np.float64(1.6106690168380737), 'selected_on_reference': False}
+{'policy': 'Uniform', 'behavior': 'Myopic', 'owner_utility': np.float64(0.9180469512939453), 'audits': np.float64(2.7704882621765137), 'deviations': np.float64(0.9180469512939453), 'unverified': np.float64(0.9180469512939453), 'verified': np.float64(0.0), 'cost': np.float64(1.6106690168380737), 'selected_on_reference': False}
+{'policy': 'Alarm-based', 'behavior': 'Honest', 'owner_utility': np.float64(0.0), 'audits': np.float64(0.5998044345357323), 'deviations': np.float64(0.0), 'unverified': np.float64(0.0), 'verified': np.float64(0.0), 'cost': np.float64(0.14995110863393307), 'selected_on_reference': False}
+{'policy': 'Alarm-based', 'behavior': 'Forward-looking', 'owner_utility': np.float64(0.6844825201783927), 'audits': np.float64(2.2381829347351396), 'deviations': np.float64(9.04651782389869), 'unverified': np.float64(6.956008997968616), 'verified': np.float64(2.0905088259300744), 'cost': np.float64(7.515554731652401), 'selected_on_reference': False}
+{'policy': 'Alarm-based', 'behavior': 'Myopic', 'owner_utility': np.float64(0.0039113092853515635), 'audits': np.float64(0.5998044345357323), 'deviations': np.float64(0.0039113092853515635), 'unverified': np.float64(0.0039113092853515635), 'verified': np.float64(0.0), 'cost': np.float64(0.15386241791928462), 'selected_on_reference': False}
+{'policy': 'Mixed', 'behavior': 'Honest', 'owner_utility': np.float64(0.0), 'audits': np.float64(2.683255270632657), 'deviations': np.float64(0.0), 'unverified': np.float64(0.0), 'verified': np.float64(0.0), 'cost': np.float64(0.6708138176581643), 'selected_on_reference': True}
+{'policy': 'Mixed', 'behavior': 'Forward-looking', 'owner_utility': np.float64(0.8197697056972655), 'audits': np.float64(2.683255270632657), 'deviations': np.float64(0.8197697056972655), 'unverified': np.float64(0.8197697056972655), 'verified': np.float64(0.0), 'cost': np.float64(1.4905835233554297), 'selected_on_reference': True}
+{'policy': 'Mixed', 'behavior': 'Myopic', 'owner_utility': np.float64(0.8197697056972655), 'audits': np.float64(2.683255270632657), 'deviations': np.float64(0.8197697056972655), 'unverified': np.float64(0.8197697056972655), 'verified': np.float64(0.0), 'cost': np.float64(1.4905835233554297), 'selected_on_reference': True}
+CMD: /private/tmp/claude-501/s/279202401503/scratchpad/venvV2/bin/python -I inspection_generalization.py | exit=0 | seconds=1 | started=2026-12-08T20:37:31Z
+{
+  "scope": "standalone synthetic results only",
+  "nominal_paired_t_intervals": {
+    "Rule": {
+      "n": 60,
+      "mean": 23.75884541947607,
+      "se": 1.4861589230532675,
+      "lo": 20.785048283341848,
+      "hi": 26.732642555610294
+    },
+    "Threshold": {
+      "n": 60,
+      "mean": 29.953081604539204,
+      "se": 1.1050766075867393,
+      "lo": 27.741828420324676,
+      "hi": 32.16433478875373
+    }
+  },
+  "stress_paired_t_intervals": {
+    "Nominal": {
+      "n": 1000,
+      "mean": -0.01,
+      "se": 0.0096173017261856,
+      "lo": -0.0288724299215243,
+      "hi": 0.008872429921524297
+    },
+    "Routine anomaly": {
+      "n": 1000,
+      "mean": 0.3915,
+      "se": 0.024435114585874666,
+      "lo": 0.3435499615405915,
+      "hi": 0.43945003845940855
+    },
+    "Stochastic disturbance": {
+      "n": 1000,
+      "mean": 0.3395,
+      "se": 0.024836598128701256,
+      "lo": 0.2907621137385401,
+      "hi": 0.38823788626145994
+    },
+    "Rare high-impact": {
+      "n": 1000,
+      "mean": 1.2755,
+      "se": 0.11679304502137686,
+      "lo": 1.0463121653825267,
+      "hi": 1.5046878346174735
+    },
+    "Noisier reference": {
+      "n": 1000,
+      "mean": 0.29275,
+      "se": 0.026344904469204126,
+      "lo": 0.24105230167048083,
+      "hi": 0.34444769832951916
+    },
+    "Heavy-tailed noise": {
+      "n": 1000,
+      "mean": 0.32025,
+      "se": 0.020956899320489403,
+      "lo": 0.2791254075666042,
+      "hi": 0.36137459243339576
+    },
+    "Reduced budget": {
+      "n": 1000,
+      "mean": 0.144,
+      "se": 0.020522796719384645,
+      "lo": 0.10372726509913796,
+      "hi": 0.18427273490086202
+    },
+    "Held-out severity": {
+      "n": 1000,
+      "mean": 0.4175,
+      "se": 0.023669685338086013,
+      "lo": 0.37105199508909126,
+      "hi": 0.4639480049109087
+    }
+  },
+  "learning_no_information": {
+    "fixed_point": 0.5,
+    "contraction": 0.96,
+    "max_distance_from_half_after_24": 0.18770662336355104,
+    "max_distance_after_100": 0.008435159679424794
+  },
+  "inspection_reference_choice": "Mixed",
+  "checks": "all passed"
+}
+CMD: /private/tmp/claude-501/s/279202401503/scratchpad/venvV2/bin/python -I verify_bundle.py | exit=0 | seconds=6 | started=2026-12-08T20:37:32Z
+CMD: /private/tmp/claude-501/s/279202401503/scratchpad/venvV2/bin/python -I make_figure.py | exit=0 | seconds=3 | started=2026-12-08T20:37:38Z
+nominal_episodes.csv f2d33c8c8983c2f4 872799bbe303d0e1 DIFFERS
+nominal_summary.csv 243b5bab13932f79 1ab5061833cd304c DIFFERS
+nominal_trace.csv d82969bcd76e6c48 a83a780c16a08551 DIFFERS
+nominal_metadata.json a3d1573c0b4b0f13 2734a36a5a6dce30 DIFFERS
+stress_episodes.csv e454fd9c1e0c5d5b e454fd9c1e0c5d5b IDENTICAL
+stress_summary.csv 0a6fb1418ec7e110 0a6fb1418ec7e110 IDENTICAL
+stress_trace.csv 641a92f653b49746 641a92f653b49746 IDENTICAL
+paired_cost.csv d544f212ae503a33 d544f212ae503a33 IDENTICAL
+stress_metadata.json 6022894b35d436e9 6022894b35d436e9 IDENTICAL
+inspection_summary.csv 75b5ae6437ee7077 75b5ae6437ee7077 IDENTICAL
+inspection_generalization.csv 3fadc41b3a92d1af 3fadc41b3a92d1af IDENTICAL
+verification.json c82995560c3193fa ab50a33d4df3927f DIFFERS
+# NUMERIC CHECK (2026-12-08): files marked DIFFERS above are numerically equal to the V2 bundle:
+# nominal_summary.csv max |diff| 5.2e-17, nominal_episodes.csv max |diff| 1.4e-14 (same headers, rows, no non-numeric
+# differences); verification.json: all numeric leaves equal within 1e-9. The nominal benchmark is not used in the final report.

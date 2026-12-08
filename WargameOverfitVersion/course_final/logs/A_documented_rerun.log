@@ -1,0 +1,12 @@
+CMD: python code/scripts/opponent_learning.py | cwd=A@2c542f3 clone | exit=0 | seconds=30 | started=2026-12-08T20:45:09Z
+CMD: python code/scripts/strategic_violations.py | cwd=A@2c542f3 clone | exit=0 | seconds=74 | started=2026-12-08T20:45:39Z
+CMD: python code/scripts/violation_summary.py | cwd=A@2c542f3 clone | exit=0 | seconds=0 | started=2026-12-08T20:46:53Z
+CMD: python code/scripts/monitor_records.py | cwd=A@2c542f3 clone | exit=0 | seconds=12 | started=2026-12-08T20:46:53Z
+## HEAD (no branch)
+# VERIFICATION (2026-12-08): after the four commands above, `git -C <clone> diff --quiet` returned 0 and
+# `git status --short` is empty in the clone at 2c542f3d733c2d76a79e57013b801dced9c2a47c.
+# All 18 tracked files under results/ (matched_beliefs, strategic_violations, monitor_records,
+# coordination_information) are byte-identical to the committed versions. matched_beliefs/*,
+# strategic_violations/*, monitor_records/* were rewritten (mtimes 15:45:39-15:46:55 local).
+# coordination_information/* was not rerun here; it is reproduced by course_final/scripts/A_matched_benchmark.py
+# (see results/A_rule_benchmark/analysis/reproduction_vs_committed.csv, max |diff| 2.9e-11 USD).

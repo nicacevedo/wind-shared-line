@@ -1,0 +1,94 @@
+{
+  "reproduction": {
+    "C_P": {
+      "days": 60,
+      "max_abs_margin_diff_usd": 1.4551915228366852e-11,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_rerun": 61950.649728231314,
+      "mean_margin_committed": 61950.649728231314
+    },
+    "D_P_EQ_FULL": {
+      "days": 60,
+      "max_abs_margin_diff_usd": 2.9103830456733704e-11,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_rerun": 61357.58269029209,
+      "mean_margin_committed": 61357.58269029208
+    },
+    "D_P_EQ_NONE": {
+      "days": 60,
+      "max_abs_margin_diff_usd": 2.9103830456733704e-11,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_rerun": 60014.90288652519,
+      "mean_margin_committed": 60014.90288652519
+    }
+  },
+  "gurobi_crosscheck": {
+    "C_P": {
+      "max_abs_fleet_margin_diff_usd": 1.4551915228366852e-11,
+      "mean_diff_usd": -1.0610771520684163e-12,
+      "max_abs_overflow_diff_mwh": 8.526512829121203e-14,
+      "mean_margin_gurobi": 61950.649728231314
+    },
+    "D_P_EQ_FULL": {
+      "max_abs_fleet_margin_diff_usd": 0.014834518202405889,
+      "mean_diff_usd": 0.0002498729634794472,
+      "max_abs_overflow_diff_mwh": 0.00017620961637021537,
+      "mean_margin_gurobi": 61357.582940165055
+    },
+    "D_P_EQ_NONE": {
+      "max_abs_fleet_margin_diff_usd": 0.0,
+      "mean_diff_usd": 0.0,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_gurobi": 60014.90288652519
+    },
+    "RULE_A": {
+      "max_abs_fleet_margin_diff_usd": 0.0,
+      "mean_diff_usd": 0.0,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_gurobi": 55117.071585490725
+    }
+  },
+  "convergence": {
+    "highs:D_P_EQ_FULL": {
+      "days": 60,
+      "nonconverged_days": 0,
+      "max_unilateral_gain_usd_max": 0.9967294580419548,
+      "max_unilateral_gain_usd_median": 0.1419152318994747,
+      "min_game_converged_hours_frac": 1.0,
+      "max_sweeps_in_any_hour": 16
+    },
+    "highs:D_P_EQ_NONE": {
+      "days": 60,
+      "nonconverged_days": 0,
+      "max_unilateral_gain_usd_max": 7.275957614183426e-12,
+      "max_unilateral_gain_usd_median": 3.637978807091713e-12,
+      "min_game_converged_hours_frac": 1.0,
+      "max_sweeps_in_any_hour": 1
+    },
+    "gurobi:D_P_EQ_FULL": {
+      "days": 60,
+      "nonconverged_days": 0,
+      "max_unilateral_gain_usd_max": 0.9967294580419548,
+      "max_unilateral_gain_usd_median": 0.1419152318985652,
+      "min_game_converged_hours_frac": 1.0,
+      "max_sweeps_in_any_hour": 16
+    },
+    "gurobi:D_P_EQ_NONE": {
+      "days": 60,
+      "nonconverged_days": 0,
+      "max_unilateral_gain_usd_max": 7.275957614183426e-12,
+      "max_unilateral_gain_usd_median": 2.7284841053187847e-12,
+      "min_game_converged_hours_frac": 1.0,
+      "max_sweeps_in_any_hour": 1
+    }
+  },
+  "physical_checks": {
+    "max_realized_overflow_mwh": 1.0268763617204968e-10,
+    "min_terminal_soc_gap_mwh": -3.995204167495103e-08,
+    "simultaneous_charge_discharge_hours": 0
+  },
+  "rule_thresholds": {
+    "charge_at_or_below": 16.3325,
+    "discharge_above": 34.285000000000004
+  }
+}

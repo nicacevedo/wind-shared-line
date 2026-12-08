@@ -1,0 +1,56 @@
+# cwd: /private/tmp/claude-501/s/279202401503/scratchpad/B_main
+# commit: eb7beeaf015ac673aab0f662ceb4ab32eb7376f4
+# command: /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -m unittest discover -s tests
+# python: Python 3.15.2
+# started_utc: 2026-12-08T20:36:00Z
+..........make: *** [results/figures/56-canonical-directional-weights.pdf] Error 1
+Emake: *** [results/figures/56-canonical-directional-weights.pdf] Error 1
+E/Library/Developer/CommandLineTools/usr/bin/make FIGURE_DIR="manuscript/figures" manuscript/figures/56-canonical-directional-weights.pdf
+make[1]: *** [manuscript/figures/56-canonical-directional-weights.pdf] Error 1
+make: *** [paper] Error 2
+E....................
+======================================================================
+ERROR: test_plotting_backends (test_makefile.MakefileTests.test_plotting_backends) (backend='FISH')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/279202401503/scratchpad/B_main/tests/test_makefile.py", line 47, in test_plotting_backends
+    subprocess.run(['make', target, f'{backend}={mock}'],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   cwd=root, env=env, check=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['make', 'results/figures/56-canonical-directional-weights.pdf', 'FISH=/var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp8hoqvwe1/mock-plotter'] returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_plotting_backends (test_makefile.MakefileTests.test_plotting_backends) (backend='PLOTTER')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/279202401503/scratchpad/B_main/tests/test_makefile.py", line 47, in test_plotting_backends
+    subprocess.run(['make', target, f'{backend}={mock}'],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   cwd=root, env=env, check=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['make', 'results/figures/56-canonical-directional-weights.pdf', 'PLOTTER=/var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp8hoqvwe1/mock-plotter'] returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_plotting_backends (test_makefile.MakefileTests.test_plotting_backends)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/279202401503/scratchpad/B_main/tests/test_makefile.py", line 55, in test_plotting_backends
+    subprocess.run(['make', 'paper', f'PLOTTER={mock}'], cwd=root, env=env, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['make', 'paper', 'PLOTTER=/var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp8hoqvwe1/mock-plotter'] returned non-zero exit status 2.
+
+----------------------------------------------------------------------
+Ran 31 tests in 29.484s
+
+FAILED (errors=3)
+# exit_code: 1  seconds: 31

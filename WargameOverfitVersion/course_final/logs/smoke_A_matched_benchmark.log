@@ -1,0 +1,8 @@
+started 2026-12-08T21:05:28Z
+CMD: python -I scripts/A_matched_benchmark.py --upstream $A_PIN --out $TMP/smoke --limit 2 --workers 2
+  "solver": "pinned default (cvxpy HIGHS)",
+  "fee_usd_per_mwh_attempted_overflow": 100.0,
+  "fee_split": "equal (1/5)"
+}
+exit=0 seconds=9
+rows: 8 policy-days (2 days x 4 policies)

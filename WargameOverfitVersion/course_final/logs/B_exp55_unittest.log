@@ -1,0 +1,11 @@
+# branch upstream/paper/operational-storage 3460693dc81741f0129da4a4f4d7b0320a566549 exported to /private/tmp/claude-501/s/279202401503/scratchpad/B_ops
+# cmd: /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -m unittest tests.test_operational -v
+test_observation_models (tests.test_operational.OperationalTests.test_observation_models) ... ok
+test_output_and_window_lengths (tests.test_operational.OperationalTests.test_output_and_window_lengths) ... ok
+test_schedule_feasibility_and_terminal_control (tests.test_operational.OperationalTests.test_schedule_feasibility_and_terminal_control) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.175s
+
+OK
+exit=0 wall_s=1.01870

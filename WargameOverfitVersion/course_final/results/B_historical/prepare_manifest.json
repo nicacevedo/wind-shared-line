@@ -1,0 +1,15 @@
+{
+  "mode": "cached",
+  "upstream_commit": "2c542f3d733c2d76a79e57013b801dced9c2a47c",
+  "expected_upstream_commit": "2c542f3d733c2d76a79e57013b801dced9c2a47c",
+  "verified": true,
+  "dirty": "",
+  "verification_issues": [],
+  "hourly_sha256": "43a11056f19eeadd37da26f8b0d906e7bbef9d2fa5fc16e1273b55f1caaae895",
+  "files": {
+    "hourly.csv": "43a11056f19eeadd37da26f8b0d906e7bbef9d2fa5fc16e1273b55f1caaae895",
+    "coordination.csv": "cb7e98f343b4f0db5312638c59f97f640f1d3632f0b59c590ffb6a0b9f667af1",
+    "beliefs.csv": "66f47ed304fafac229260f7976fb2606b7c999b7b50a19cdbd36dc082e6119a8"
+  },
+  "python": "3.15.2"
+}

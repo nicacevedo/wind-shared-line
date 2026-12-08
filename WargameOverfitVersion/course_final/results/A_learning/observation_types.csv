@@ -1,0 +1,4 @@
+regime,bound,exact,none,hours
+adaptive,310,94,76,480
+fixed,310,94,76,480
+switch,313,91,76,480

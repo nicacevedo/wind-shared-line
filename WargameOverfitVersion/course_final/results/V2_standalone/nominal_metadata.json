@@ -1,0 +1,21 @@
+{
+  "seed": 6974,
+  "runs": 60,
+  "periods": 24,
+  "owners": 5,
+  "paired_mean": 23.75884541947607,
+  "paired_se": 1.4861589230532675,
+  "paired_threshold_mean": 29.953081604539204,
+  "paired_threshold_se": 1.1050766075867393,
+  "parameters": {
+    "P": 0.3,
+    "E": 0.6,
+    "eta": 0.92,
+    "S0": 0.3,
+    "K": 2.8,
+    "fee": 5.0,
+    "degradation": 0.1,
+    "epsilon": 0.001
+  },
+  "assumptions": "normalized synthetic planning model; no realized dispatch or historical calibration"
+}

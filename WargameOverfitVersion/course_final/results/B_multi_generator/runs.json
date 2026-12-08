@@ -1,0 +1,52 @@
+{
+  "repo": "Repo B scratch clone",
+  "clone": "/private/tmp/claude-501/s/279202401503/scratchpad/B_main",
+  "commit": "eb7beeaf015ac673aab0f662ceb4ab32eb7376f4",
+  "node": "v22.23.5",
+  "output_dir": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_multi_generator/rerun",
+  "note": "gnuplot steps (plots.gp, coupled_plots.gp) skipped: gnuplot not installed",
+  "runs": [
+    {
+      "script": "multi_generator/benchmark.cjs",
+      "command": "cd /private/tmp/claude-501/s/279202401503/scratchpad/B_main && /opt/homebrew/bin/node multi_generator/benchmark.cjs /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_multi_generator/rerun",
+      "exit_code": 0,
+      "wall_seconds": 5.919,
+      "stdout_stderr_log": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/logs/B_multigen_benchmark.log"
+    },
+    {
+      "script": "multi_generator/diagnostics.cjs",
+      "command": "cd /private/tmp/claude-501/s/279202401503/scratchpad/B_main && /opt/homebrew/bin/node multi_generator/diagnostics.cjs /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_multi_generator/rerun",
+      "exit_code": 0,
+      "wall_seconds": 4.929,
+      "stdout_stderr_log": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/logs/B_multigen_diagnostics.log"
+    },
+    {
+      "script": "multi_generator/plot_data.cjs",
+      "command": "cd /private/tmp/claude-501/s/279202401503/scratchpad/B_main && /opt/homebrew/bin/node multi_generator/plot_data.cjs /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_multi_generator/rerun",
+      "exit_code": 0,
+      "wall_seconds": 0.071,
+      "stdout_stderr_log": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/logs/B_multigen_plot_data.log"
+    },
+    {
+      "script": "multi_generator/coupled.cjs",
+      "command": "cd /private/tmp/claude-501/s/279202401503/scratchpad/B_main && /opt/homebrew/bin/node multi_generator/coupled.cjs /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_multi_generator/rerun",
+      "exit_code": 0,
+      "wall_seconds": 43.117,
+      "stdout_stderr_log": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/logs/B_multigen_coupled.log"
+    },
+    {
+      "script": "multi_generator/coupled_contrasts.cjs",
+      "command": "cd /private/tmp/claude-501/s/279202401503/scratchpad/B_main && /opt/homebrew/bin/node multi_generator/coupled_contrasts.cjs /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_multi_generator/rerun",
+      "exit_code": 0,
+      "wall_seconds": 0.212,
+      "stdout_stderr_log": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/logs/B_multigen_coupled_contrasts.log"
+    },
+    {
+      "script": "multi_generator/coupled_plot_data.cjs",
+      "command": "cd /private/tmp/claude-501/s/279202401503/scratchpad/B_main && /opt/homebrew/bin/node multi_generator/coupled_plot_data.cjs /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_multi_generator/rerun",
+      "exit_code": 0,
+      "wall_seconds": 0.073,
+      "stdout_stderr_log": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/logs/B_multigen_coupled_plot_data.log"
+    }
+  ]
+}

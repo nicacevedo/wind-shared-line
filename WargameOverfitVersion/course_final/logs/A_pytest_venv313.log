@@ -1,0 +1,15 @@
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_design_matrix.py::test_perfect_receding_planner_matches_one_shot
+tests/test_design_matrix.py::test_every_cell_runs_with_same_physics
+tests/test_solvers.py::test_central_matches_tiny_wind_charging_brute_force
+tests/test_solvers.py::test_central_model_is_dpp_and_reusable
+tests/test_solvers.py::test_forecast_view_uses_current_truth_and_future_forecast
+tests/test_solvers.py::test_perfect_receding_central_equals_one_shot
+tests/test_solvers.py::test_representative_cells_have_no_simultaneous_operation
+  /private/tmp/claude-501/s/279202401503/scratchpad/A_pin/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+    self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+23 passed, 7 warnings in 32.54s
+exit=0 seconds=33

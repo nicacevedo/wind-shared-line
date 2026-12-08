@@ -1,0 +1,86 @@
+{
+  "branch": "upstream/paper/operational-storage",
+  "branch_commit": "3460693dc81741f0129da4a4f4d7b0320a566549",
+  "python": "/Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python",
+  "runs": [
+    {
+      "name": "default_run1",
+      "command": "/Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -I /private/tmp/claude-501/s/279202401503/scratchpad/B_ops/experiments/55-operational-storage-masking.py --horizon 168 --window-hours 4 --runs 100 --draws 100 --sigma 1 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_default_run1_H168_T4.dat",
+      "exit_code": 0,
+      "wall_seconds": 2.725,
+      "output": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_default_run1_H168_T4.dat",
+      "sha256": "bc08219a0db985e811250457e014176812201b4a8e0fd319e89c56017b0ed6e2",
+      "stdout": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_default_run1_H168_T4.dat",
+      "stderr": "",
+      "branch_commit": "3460693dc81741f0129da4a4f4d7b0320a566549",
+      "started": "2026-12-08T15:36:53-0500"
+    },
+    {
+      "name": "default_run2",
+      "command": "/Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -I /private/tmp/claude-501/s/279202401503/scratchpad/B_ops/experiments/55-operational-storage-masking.py --horizon 168 --window-hours 4 --runs 100 --draws 100 --sigma 1 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_default_run2_H168_T4.dat",
+      "exit_code": 0,
+      "wall_seconds": 2.565,
+      "output": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_default_run2_H168_T4.dat",
+      "sha256": "bc08219a0db985e811250457e014176812201b4a8e0fd319e89c56017b0ed6e2",
+      "stdout": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_default_run2_H168_T4.dat",
+      "stderr": "",
+      "branch_commit": "3460693dc81741f0129da4a4f4d7b0320a566549",
+      "started": "2026-12-08T15:36:56-0500"
+    },
+    {
+      "name": "window_T1",
+      "command": "/Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -I /private/tmp/claude-501/s/279202401503/scratchpad/B_ops/experiments/55-operational-storage-masking.py --horizon 168 --window-hours 1 --runs 100 --draws 100 --sigma 1 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_window_T1_H168_T1.dat",
+      "exit_code": 0,
+      "wall_seconds": 6.934,
+      "output": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_window_T1_H168_T1.dat",
+      "sha256": "47a64410afbc27a6f69369cd85f49444ff5ef62ebe5d9f60e80b2be653a4f4a1",
+      "stdout": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_window_T1_H168_T1.dat",
+      "stderr": "",
+      "branch_commit": "3460693dc81741f0129da4a4f4d7b0320a566549",
+      "started": "2026-12-08T15:37:03-0500"
+    },
+    {
+      "name": "window_T8",
+      "command": "/Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -I /private/tmp/claude-501/s/279202401503/scratchpad/B_ops/experiments/55-operational-storage-masking.py --horizon 168 --window-hours 8 --runs 100 --draws 100 --sigma 1 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_window_T8_H168_T8.dat",
+      "exit_code": 0,
+      "wall_seconds": 1.78,
+      "output": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_window_T8_H168_T8.dat",
+      "sha256": "2a9570ad8b4908de6e72f1408333fb9ebb3bf7a92b6116db92fc36c2f32f58bb",
+      "stdout": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_window_T8_H168_T8.dat",
+      "stderr": "",
+      "branch_commit": "3460693dc81741f0129da4a4f4d7b0320a566549",
+      "started": "2026-12-08T15:37:05-0500"
+    },
+    {
+      "name": "window_T24",
+      "command": "/Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -I /private/tmp/claude-501/s/279202401503/scratchpad/B_ops/experiments/55-operational-storage-masking.py --horizon 168 --window-hours 24 --runs 100 --draws 100 --sigma 1 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_window_T24_H168_T24.dat",
+      "exit_code": 0,
+      "wall_seconds": 1.283,
+      "output": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_window_T24_H168_T24.dat",
+      "sha256": "430b88da0675870c0a9cd2f6fe2d7be2670c47e6eefe8847cc0d911e3238a0ab",
+      "stdout": "/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_exp55/55-operational-storage-masking_window_T24_H168_T24.dat",
+      "stderr": "",
+      "branch_commit": "3460693dc81741f0129da4a4f4d7b0320a566549",
+      "started": "2026-12-08T15:37:06-0500"
+    }
+  ],
+  "tiny_timing_run": {
+    "command": "python -I B_ops/experiments/55-operational-storage-masking.py --horizon 168 --window-hours 4 --runs 2 --draws 100 --seed 20261207 --output results/B_exp55/tiny_H168_T4_runs2_draws100.dat",
+    "exit_code": 0,
+    "wall_seconds": 0.75,
+    "log": "logs/B_exp55_tiny.log"
+  },
+  "committed_results": "No 55-*.dat committed on upstream/paper/operational-storage (git ls-tree); only numbers printed in docs/operational-storage.md lines 83-104.",
+  "comparison": {
+    "rerun_determinism": "default_run1 and default_run2 byte-identical (sha256 bc08219a0db985e811250457e014176812201b4a8e0fd319e89c56017b0ed6e2)",
+    "vs_doc": "All default (analytic, MC, honest MC, gain 54.055 SE 2.201) and T=1/4/8/24 window-table values match docs/operational-storage.md at every printed decimal (5 dp for rates, 3 dp for gain).",
+    "environment": "numpy 2.5.5, scipy 1.18.1, Python 3.15.2; doc does not record the versions used for its numbers"
+  },
+  "analysis": "results/B_exp55/analysis_default_H168_T4.json",
+  "unittest": {
+    "command": "python -m unittest tests.test_operational -v (cwd B_ops)",
+    "result": "Ran 3 tests, OK",
+    "exit_code": 0,
+    "log": "logs/B_exp55_unittest.log"
+  }
+}

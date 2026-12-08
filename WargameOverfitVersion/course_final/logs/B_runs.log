@@ -1,0 +1,76 @@
+# cwd: /private/tmp/claude-501/s/279202401503/scratchpad/B_main
+# B commit: eb7beeaf015ac673aab0f662ceb4ab32eb7376f4
+# A (upstream) commit: 2c542f3d733c2d76a79e57013b801dced9c2a47c
+
+## 24-audit-policy
+started_utc: 2026-12-08T20:37:02Z
+command: /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python experiments/24-audit-policy.py --days 30 --runs 100 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_synthetic/24-audit-policy.dat
+exit_code: 0
+seconds: 1.375
+output: /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_synthetic/24-audit-policy.dat
+sha256: f7b0329ba31c5e9a6542d4e5df01fb91bafd0f8957239801b800023c588583e6
+--- stdout ---
+/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_synthetic/24-audit-policy.dat
+--- stderr ---
+
+
+## 25-sequential-budget
+started_utc: 2026-12-08T20:37:03Z
+command: /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python experiments/25-sequential-budget.py --days 30 --runs 100 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_synthetic/25-sequential-budget.dat
+exit_code: 0
+seconds: 0.669
+output: /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_synthetic/25-sequential-budget.dat
+sha256: 9a79237c199b2ff3bff71a9078cd5d17754fb7c3ce76ad2a0225663bfa9266c3
+--- stdout ---
+/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_synthetic/25-sequential-budget.dat
+--- stderr ---
+
+
+## 39-historical-strategic-response
+started_utc: 2026-12-08T20:37:04Z
+command: /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python experiments/39-historical-strategic-response.py --input-dir /private/tmp/claude-501/s/279202401503/scratchpad/B_main/results/historical/baseline --runs 100 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/39-historical-strategic-response.dat
+exit_code: 0
+seconds: 1.315
+output: /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/39-historical-strategic-response.dat
+sha256: 103f8337fd9c9c61920384fc2713e2de46e6d8ed58b33913b2de63af2b77dda0
+--- stdout ---
+/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/39-historical-strategic-response.dat
+--- stderr ---
+
+
+## 41-historical-sequential-budget
+started_utc: 2026-12-08T20:37:05Z
+command: /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python experiments/41-historical-sequential-budget.py --input-dir /private/tmp/claude-501/s/279202401503/scratchpad/B_main/results/historical/baseline --runs 100 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/41-historical-sequential-budget.dat
+exit_code: 0
+seconds: 1.235
+output: /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/41-historical-sequential-budget.dat
+sha256: d687f4e68c2eade4f98fb9b50b09577af7102a2f865ef4d82ad7bc20a6204cf4
+--- stdout ---
+/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/41-historical-sequential-budget.dat
+--- stderr ---
+
+
+## 44-historical-weight-robustness
+started_utc: 2026-12-08T20:37:06Z
+command: /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python experiments/44-historical-weight-robustness.py --input-dir /private/tmp/claude-501/s/279202401503/scratchpad/B_main/results/historical/baseline --runs 100 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/44-historical-weight-robustness.dat
+exit_code: 0
+seconds: 0.966
+output: /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/44-historical-weight-robustness.dat
+sha256: 3719c2abe6233f9809836abe05c401c9056de87e4e1f1ad6e0b6487eb4b92ea5
+--- stdout ---
+/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/44-historical-weight-robustness.dat
+--- stderr ---
+
+
+## 45-historical-monitor-design
+started_utc: 2026-12-08T20:37:07Z
+command: /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python experiments/45-historical-monitor-design.py --input-dir /private/tmp/claude-501/s/279202401503/scratchpad/B_main/results/historical/baseline --runs 100 --seed 20261207 --output /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/45-historical-monitor-design.dat
+exit_code: 0
+seconds: 1.744
+output: /Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/45-historical-monitor-design.dat
+sha256: f83f255ff74b1b82572df5f228d8aeeaa339de9d24ac15db96518d991b586857
+--- stdout ---
+/Users/nacevedo/Documents/Github/wind-shared-line/WargameOverfitVersion/course_final/results/B_historical/45-historical-monitor-design.dat
+--- stderr ---
+
+

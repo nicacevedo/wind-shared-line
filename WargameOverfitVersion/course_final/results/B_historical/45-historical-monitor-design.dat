@@ -1,0 +1,52 @@
+# Committed monitor policy design on a finite grid
+# script=45-historical-monitor-design.py numpy=2.5.5 scipy=1.18.1
+# upstream_commit=2c542f3d733c2d76a79e57013b801dced9c2a47c mode=cached verified=True
+# upstream_dirty="" hourly_sha256=43a11056f19eeadd37da26f8b0d906e7bbef9d2fa5fc16e1273b55f1caaae895
+# day-index: 1=2025-04-11, 2=2025-04-12, 3=2025-04-13, 4=2025-04-14, 5=2025-04-15, 6=2025-04-16, 7=2025-04-17, 8=2025-04-18, 9=2025-04-19, 10=2025-04-20, 11=2025-04-21, 12=2025-04-22, 13=2025-04-23, 14=2025-04-24, 15=2025-04-25, 16=2025-04-26, 17=2025-04-27, 18=2025-04-28, 19=2025-04-29, 20=2025-04-30
+# input=beliefs.csv sha256=66f47ed304fafac229260f7976fb2606b7c999b7b50a19cdbd36dc082e6119a8
+# input=coordination.csv sha256=cb7e98f343b4f0db5312638c59f97f640f1d3632f0b59c590ffb6a0b9f667af1
+# input=hourly.csv sha256=43a11056f19eeadd37da26f8b0d906e7bbef9d2fa5fc16e1273b55f1caaae895
+# seed=20261207 runs=100 sigma_MW=1.0 alpha=0.05 numerical_tolerance=1e-05 fine=50.0 audit_cost=1.0
+# audit_p=0.5 target_power=0.8 report_reward=2.0
+# Historical-input counterfactual; no real misconduct or measured detection rate is inferred.
+# manuscript: Committed monitor policy: choose audit probabilities anticipating a budget-aware generator response.
+# manuscript: Gross reporting gain plus audit cost is a hypothetical monitor objective; fines are transfers.
+# For each policy, compute an offline generator best response by backward induction over six 4-hour windows.
+# Monitor selects a single constant probability from {0,.25,.5,.75,1}; it commits and anticipates that response.
+# Monitor objective is expected reporting gain plus audit cost, using gain as a hypothetical harm proxy; fine is treated as a transfer.
+# Alarm-only audits follow flags; uniform audits ignore flags. All audits consume the hard daily budget.
+# This is a finite-policy leader problem, not a welfare calibration or a noncommitment equilibrium.
+# column 1: daily-budget
+# column 2: policy-0-alarm-only-1-uniform
+# column 3: audit-cost-USD
+# column 4: chosen-audit-prob
+# column 5: expected-generator-gross-gain-USD
+# column 6: expected-audits
+# column 7: monitor-objective-USD
+# column 8: generator-expected-utility-USD
+# column 9: verified-violations
+# column 10: violating-windows
+1 0 0 1 1111.419219 0.8027696153 1111.419219 1004.479047 0.8027696153 3.3475
+1 0 5 1 1111.419219 0.8027696153 1115.433067 1004.479047 0.8027696153 3.3475
+1 0 25 1 1111.419219 0.8027696153 1131.488459 1004.479047 0.8027696153 3.3475
+1 0 100 1 1111.419219 0.8027696153 1191.69618 1004.479047 0.8027696153 3.3475
+1 1 0 1 1050.723648 1 1050.723648 1050.723648 0 2.55
+1 1 5 1 1050.723648 1 1055.723648 1050.723648 0 2.55
+1 1 25 1 1050.723648 1 1075.723648 1050.723648 0 2.55
+1 1 100 1 1050.723648 1 1150.723648 1050.723648 0 2.55
+3 0 0 1 710.8201647 1.474727888 710.8201647 518.3472424 1.467667101 3.308434616
+3 0 5 1 710.8201647 1.474727888 718.1938041 518.3472424 1.467667101 3.308434616
+3 0 25 1 710.8201647 1.474727888 747.6883619 518.3472424 1.467667101 3.308434616
+3 0 100 1 710.8201647 1.474727888 858.2929535 518.3472424 1.467667101 3.308434616
+3 1 0 1 654.7397359 3 654.7397359 654.7397359 0 1.35
+3 1 5 1 654.7397359 3 669.7397359 654.7397359 0 1.35
+3 1 25 1 654.7397359 3 729.7397359 654.7397359 0 1.35
+3 1 100 1 654.7397359 3 954.7397359 654.7397359 0 1.35
+6 0 0 1 245.3341675 0.3026957207 245.3341675 217.2178431 0.2426957207 2.25
+6 0 5 1 245.3341675 0.3026957207 246.8476461 217.2178431 0.2426957207 2.25
+6 0 25 1 245.3341675 0.3026957207 252.9015605 217.2178431 0.2426957207 2.25
+6 0 100 1 245.3341675 0.3026957207 275.6037396 217.2178431 0.2426957207 2.25
+6 1 0 1 0 6 0 0 0 0
+6 1 5 1 0 6 30 0 0 0
+6 1 25 1 0 6 150 0 0 0
+6 1 100 1 0 6 600 0 0 0
