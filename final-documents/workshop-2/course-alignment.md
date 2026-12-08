@@ -1,0 +1,48 @@
+# Workshop 2 submission and presentation notes
+
+Use **report.pdf**, **slides.pptx** (or its PDF rendering), and **prototype.zip**. The report has seven main pages, a one-page technical appendix and one reference page. The deck has eleven speaking slides and three backups. Speaker notes budget 11:40 of content and leave 20 seconds for transitions before the two-minute discussion. The code archive opens with a README and an offline trace demonstration. These notes are for the team.
+
+## What changed and why
+
+The original report supplied the payoff and verification theory and several distinct experimental settings. The shorter revision made the reserve example clear but moved the working owner game and its adaptive policy out of the main argument. That made it difficult to answer the course's central question: what does one player do differently because another player's decisions or information have changed?
+
+The final report keeps the physical example, then names the agent, its information, its feasible move, the rule for payment and the benchmark for each result. It distinguishes the original shared-fee game from the two alternative rights contracts. Comparing fleet value, private gain and hours of shortfall reveals a tradeoff that the prior table of compliant fleet earnings alone could not show. The archived private learning trace gives the talk an actual prototype demonstration. The inspection benchmark carries the reasoning through to the monitor's commitment and the operator's response.
+
+The mathematical material that belongs in the main argument is the dispatch and storage transition, the payoff that is actually optimized, the unilateral-deviation certificate, the censored observation and Bayes update, the reporting payoff, and the inspection incentive constraint. The audience can follow the talk with the allocation identity, three settlement records and the proof-probability inequality. The report holds the full equations. The Gaussian bound, calibration details and alternative learning contract fit in the appendix. The component-observability theorem, dynamic hard-budget variants, exhaustive benchmark grids and extra jurisdictions would require separate assumptions and do not change the main answers.
+
+## Course requirements traced to the final work
+
+**Deliverable 1, proposal.** The proposal requests a concrete initial model, two or three questions tied to comparisons, two or three relevant academic sources, current practice, a simple benchmark and a plan for feedback. The final report states the three questions on page 1 and returns to each with measured outcomes. Pages 1 and 7 explain what the project draws from co-location, auditing and verification research. Fixed rival beliefs, a persistence forecast, fixed rights and uniform audits supply explicit benchmarks. The original planning and unresolved-choice requirements belong to the proposal stage. The final report resolves the working definition of a report and its payment consequences.
+
+**Deliverable 2, Workshop 1.** The early report and deck had to define agents, resource limits, information, timing, payoffs and a small prototype, then identify what would be developed for Workshop 2. Pages 2–5 now show which of those stages were implemented. The team meeting notes specifically mention the inspection-game class and the abstraction–realism tradeoff. The later decision log records the choice to define a committed report and distinguish accepted delivery from reported capacity. The final account draws on that documented progression. The available records establish team and reviewer decisions; the text does not attribute individual feedback to an instructor.
+
+**Deliverable 3, final report and demonstration.** The lettered entries below match the final brief.
+
+- **(a) Setting and questions.** Page 1 and slides 1–2 identify the contested resource, the possibility of an honest failure, and the questions about allocation, learning and verification.
+- **(b) Literature and practice.** Pages 1, 7 and 9 connect the documented McCoy enforcement case, Gorman et al., Macho-Stadler and Pérez-Castrillo, and Avenhaus and Canty to specific modeling choices. The report distinguishes California operating practice from the Texas-input simulation and the hypothetical payment rules.
+- **(c) Game.** Pages 2–5 and 7 define who moves, in what order, on which information, and for which payoff. The inspection leader's policy is public; the owner's deviation is private. The link to the reporting game holds battery dispatch and rivals fixed.
+- **(d) Solution.** Pages 2–3 define a best response, the approximate Nash certificate and the joint planner. Page 6 explains the constrained reporting search. Page 7 solves the owner's response first and then the monitor's audit mix. Slides 3–4 and 8–10 present those mechanisms.
+- **(e) Learning.** Page 4, slides 5–6 and the runnable archive identify the observation, two forecast policies, likelihood, posterior, next decision and matched frozen-policy control. Fifteen changed decisions and the paired earnings interval answer whether the update paid. The scripted switch and persistence comparisons qualify the result.
+- **(f) Contested conditions.** Page 5 and slide 7 compare compliance with unilateral use of reserve energy. The matched fault separates evidence of a failure from evidence of intent. Pages 5–6 and slides 8–9 give a second strategic action with an explicit reporting payoff.
+- **(g) Resilient design.** Page 3 and slide 4 measure the original and revised rights rules with everyone compliant and with one deviator. Pages 6–7 compare truthful alarm burden, contested gain and truthful audit burden under specified deterrence constraints. The targeting reversal on page 7 gives a condition under which the simple uniform policy performed better.
+- **(h) Prototype.** Pages 4 and 8 explain the operating and monitoring modules. Slide 5 reads the first matched day. The code archive includes the one-day replay, model sources, operating inputs, archived outputs, a changeable-fine audit solver and reproduction instructions.
+
+The final brief's eight-page cap includes the appendix and excludes references. The three- and five-page limits and ten-minute talk applied to the earlier deliverables.
+
+## Scope items and interpretation
+
+The 24-hour game contains five wind units, five modeled batteries and one shared line. The owners and monitor are distinct strategic roles. The controller enforces the announced allocation, and the planner is a benchmark. The project does not need to turn either into another strategic player. The private learner represents uncertainty over two rival policy rules. Its posterior is a forecasting device. The full-information residual applies to selected solutions in the specified payoff game.
+
+The evidence includes nominal play, contested storage and claims, a matched nonstrategic equipment fault, assumed random reference error, alternative line ratings, adverse policy rankings and repeated-seed reporter learning under a separate compensation contract. The twenty dates are paired historical days. The ten learning seeds hold the days fixed. The fault comparison matches timing and notice. None of those designs estimates a real fleet failure rate, validates an out-of-distribution attacker, or measures delivered reliability during activation. Those remain explicit limits on the scope brief's broader suggested stress tests.
+
+The lecture links are specific. The owner-game solution uses the best-response and Nash concepts of Lectures 3–4. The inspection game uses commitment and backward induction from Lectures 5–6. The rival-policy hypotheses and private settlement observations connect Lectures 7–8 to Bayesian learning from actions in Lectures 13–15. Replanning with the posterior uses the belief-state idea from Lectures 16–17. The implemented learner is a two-model predictor, so no convergence claim follows from that analogy.
+
+## Delivery and discussion
+
+Start with the 40 MW line example. On slide 4 read the denominators aloud. The first row is the full fleet; the next two summarize one owner’s best response. On slide 5 show the replay or read the first three rows directly; ask the audience why a cut reveals more than full acceptance. On slide 9 define both probability levels before quoting the dollar comparison. On slide 10 answer the enforcement question with the owner's outside option of zero. Stop after slide 11.
+
+For questions about identifying intent, use the hour-23 fault comparison. For questions about equilibrium, distinguish a certified unilateral residual from uniqueness and from an adaptive policy. For questions about deployment, identify the missing independent reference and proof rate. If asked about adaptive reporters, slide 14 uses a different curtailment-compensation contract and explicitly names its benchmark.
+
+## Source trail
+
+The project-level [numerical assessment](../ASSESSMENT_2026-12-08.md) and [previous editorial review](../revised/editorial-review.md) retain the detailed branch, whiteboard, case and draft comparisons. This revision uses the archived operating snapshot e98a794ae22c13500390699804d2a2fae5731042 and monitoring snapshot 91471edc2036aafd35ff97f8d36e53c18a12efe5. Experiment 63 reads operating trajectories from 2c542f3d733c2d76a79e57013b801dced9c2a47c. The archive README identifies the additional unified-model checkpoint and commands. The final-brief check is against the [Workshop 2 instructions](../../class_references/Wargame_export/Wargame%20Deliverable%203%20-%202026.pdf) and [wargame scope](../../class_references/Wargame_export/Wargame%20Scope.pdf).

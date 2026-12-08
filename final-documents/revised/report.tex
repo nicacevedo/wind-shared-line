@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.79in,bottom=.83in,left=.95in,right=.95in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor,graphicx,enumitem,hyperref,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{123C48}\definecolor{sea}{HTML}{08796B}\definecolor{mid}{HTML}{52636A}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Who gets the last megawatt?}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\lfoot{\small\sffamily\color{mid}Wind Shared Line}\rfoot{\small\sffamily\color{mid}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{6pt}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{sea}#1}\par}
+\newcommand{\heading}[1]{{\raggedright\sffamily\LARGE\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\capn}[1]{{\small\sffamily\color{mid}#1}\par}
+\newcommand{\op}[2]{\href{https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/#1}{#2}}
+\newcommand{\wg}[2]{\href{https://github.com/subhamsaha1997/wargame/#1}{#2}}
+\newcommand{\cellbar}[1]{\textcolor{sea}{\rule{#1}{6pt}}}
+\newcommand{\src}[1]{{\small\color{mid}#1}}
+\begin{document}
+\tagline{Computational Wargame \enspace / \enspace 8 December 2026}
+{\sffamily\Huge\bfseries\color{ink}Who gets the last megawatt?\par}
+{\sffamily\Large Reserve commitments and monitoring at a shared grid connection\par}
+\smallskip
+Nicolás Acevedo Villena, Subham Saha and Ziqi Wei
+
+\sub{The problem at the connection}
+At California's McCoy plant, a 250 MW solar farm and a 230 MW battery share a 250 MW connection. When output approached the limit, the controller cut battery output so solar could keep exporting. It did so even when the battery held an ancillary-service award. Across the plants in the Arlington/McCoy settlement, FERC counted 3,835 five-minute intervals with dispatch deviations. The companies admitted tariff violations. A change in the dispatch rule had not made its way into the controller. \href{https://ferc.gov/media/20240808-188ferc61117-in24-10-000-arlington-energy-et-al-settlement-agreement}{[FERC, 2024]}
+
+A reserve award pays for the ability to change output when called. A battery can have enough stored energy and a working inverter and still be unable to raise delivery at the grid meter. Suppose wind already exports 35 MW through a 40 MW line. A 20 MW battery at rest, with plenty of energy, can add only 5 MW while wind holds its output fixed. Selling another megawatt of wind now consumes a megawatt of room that a reserve buyer may need later.
+
+\begin{center}
+\begin{tabular}{@{}p{.70\linewidth}@{}p{.10\linewidth}@{}}
+\textcolor{ink}{\rule{\linewidth}{7pt}} & \textcolor{sea}{\rule{\linewidth}{7pt}}\\[-2pt]
+\small\sffamily 35 MW already exported by wind & \small\sffamily 5 MW free
+\end{tabular}
+\end{center}
+\sub{Three questions}
+\textbf{What is that room worth?} On 60 days of Texas wind and price inputs, an integrated operator gains an average \$3,195 per day at Anchor and \$5,652 at Vortex by relaxing three reserve obligations after an award. Releasing line headroom alone yields most of that opportunity under the assumed connection limits.
+
+\textbf{What would a monitor see?} We apply a reporting rule to five Anchor farms' modeled dispatch plans. When reports determine shares of a full line, a discrepancy in a high-margin hour can be worth more than a larger discrepancy elsewhere. At a common 5\% single-direction false-alarm level, weighting discrepancies by value lowers the mean maximum gain at or below 80\% alarm probability from \$594 to \$441 per owner-day.
+
+\textbf{When would an operator comply?} An alarm opens an investigation. Deterrence depends on the probability of proof and the consequence after proof. In a separate inspection game with credible commitment and successful audits, a modest gain with only a 13\% alarm probability determines the fixed fine needed to deter every modeled gain.
+
+The California cases document actual obligations and outcomes. The Texas inputs price hypothetical choices. The monitor results describe policies in specified games. The link across them is the private value of a decision, measured against what the operator could earn by complying.
+
+\newpage\tagline{1 \enspace / \enspace Operations}\heading{The cost of keeping room in reserve}
+Consider an operator that has already accepted an upward reserve award. It chooses how much wind to export or curtail and when to charge or discharge its battery. The physical line limit, power limits and energy balance always hold. Compliance also requires enough inverter power, stored energy and unused export capacity to deliver the award. The operator earns the energy price on exports and pays for battery wear. The same reserve payment appears on both sides of the comparison.
+
+For prices $p_t$, exports $x_t$, discharge $d_t$ and interval length $\Delta$, daily operating profit before the fixed reserve payment is $\sum_t(p_t x_t-10d_t)\Delta$ in dollars. Let $J_C$ be the best compliant profit and $J_L$ the best profit after releasing the obligations in set $L$. The gain $J_L-J_C$ answers a post-award question. Both schedules see the same wind and prices, start with a half-full battery and must return at least that much energy. Perfect foresight makes this a benchmark for the opportunity available on that day.
+
+\sub{How much each obligation is worth}
+\begin{center}\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Obligation released & Anchor & Vortex\\\midrule
+Stored energy alone & \$254 & \$324\\
+Inverter headroom alone & \$457 & \$400\\
+Line headroom alone & \$2,402 & \$4,569\\
+All three together & \textbf{\$3,195} & \textbf{\$5,652}\\\bottomrule
+\end{tabularx}\end{center}
+\capn{Mean increase in operating profit per site-day. Both sites use the same 60 March--April 2025 West Hub price days. The assumed line limit is 60\% of wind nameplate. The standing award equals 20\% of battery power and requires a 30-minute response. Operating sources and calibration are in Appendices A and C.}
+
+Line headroom alone yields 75\% and 81\% as much gain as releasing all three obligations. The individual experiments share a baseline and their gains need not add up. With a nonbinding connection, the joint gain falls to \$873 and \$1,320 per day. With a tight line and flat prices it remains \$2,807 and \$4,595. Congestion can make reserves expensive even without a price spike. Time-varying prices can still make stored energy valuable on a loose line.
+
+\sub{Before the award, the operator has another choice}
+At an assumed reserve price of \$5/MW/h, accepting a fixed block all day reduces mean profit relative to energy-only operation by \$1,479 at Anchor and \$2,729 at Vortex. Allowing flexible compliant offers instead adds \$997 and \$1,755. An operator that would profit from breaching a binding award might have declined that award if offered a choice.
+
+A certain charge changes dispatch after the award. At Anchor, raising the charge from zero to \$25 per MW-hour of unavailable reserve reduces the mean daily shortfall from 174.5 to 44.6 MW-hours. The model charges for each measured deficiency. In practice, someone must establish what was deliverable.
+
+\newpage\tagline{2 \enspace / \enspace Shared ownership}\heading{Five owners on one line}
+Use the five Anchor wind profiles to ask what changes when each owner controls its own modeled battery. The line and ownership split are scenario assumptions. A planner can schedule the five resources jointly. Independent owners maximize their own payoffs given their rivals' plans and a rule for allocating export capacity. The reported equilibria permit less than \$1/day of unilateral improvement. The comparison measures producer operating value. Consumer surplus, the value of reserve to the grid and reliability losses lie outside it.
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+Schedule and constraints & Fleet operating value/day\\\midrule
+Joint dispatch, unrestricted line, no award & \$69,966\\
+Joint dispatch, shared line, no award & \$61,951\\
+Joint dispatch, shared line, 20\% reserve award & \$58,295\\
+Independent owners, same award, unused rights redistributed & \$58,114\\
+Independent owners, same award, fixed rights & \$57,530\\\bottomrule
+\end{tabularx}\end{center}
+\capn{60 complete days. The last two rows are parallel alternatives to joint dispatch with reserve. Source: unified planner and equilibrium experiments E1 and E4.}
+
+With unused rights redistributed by capacity, decentralized scheduling costs \$180.5/day relative to the compliant planner. With fixed rights the difference is \$764.3/day. A third comparison changes a constraint rather than ownership. If the planner may release all five reserve energy floors, it gains \$604.1/day above its own compliant schedule. That amount cannot be added to either equilibrium value to infer a noncompliant equilibrium.
+
+\sub{Who gains from a breach?}
+In a separate 20-day game, owners share a charge for attempted overflow and the controller proportionally rations actual exports. One owner can draw below its reserve energy floor. With peers free to replan, its net settlement rises by \$90/day on average. Its four peers lose \$133/day in total, with a paired 95\% interval from a \$313 loss to a \$28 gain. The estimate permits either sign. With the floor relaxed, the model records 141 deficient hours on 19 of the 20 days. Fleet operating margin rises \$73/day, but the modeled overflow charge rises \$116/day, leaving fleet net settlement \$43/day lower.
+
+The 60-day subset study asks what happens when more owners may draw below their floors. Under capacity-weighted redistribution, mean combined gain rises from \$125/day for one selected owner to \$597/day for all five. Some individual subsets lose money. These choices expose the \emph{stored-energy} obligation. Line headroom stays reserved here, although releasing it was the largest opportunity in the integrated study.
+
+\sub{Where the reports enter}
+Allocation at a full connection can also depend on what owners claim. We now keep historical-input dispatch trajectories and ask how much changing one report could earn. This introduces a second way to compete for the line, with a different payoff and a different kind of evidence.
+
+\newpage\tagline{3 \enspace / \enspace Reporting and measurement}\heading{A discrepancy has a price}
+Suppose two farms can each produce 10 MW and share a 15 MW line in proportion to their claims. Each receives 7.5 MW when both claim 10 MW. If one claims 15 while its rival stays at 10, its allocation rises to 9 MW. In a one-hour interval with a \$40/MWh net margin, the extra 1.5 MW earns \$60. With a 25 MW line the same report earns nothing extra because the farm can produce only 10 MW.
+
+In general, with true availability $q$, rival claims $L$, line capacity $K$ and own report $r$, delivery is $x(r)=\min\{q,r,Kr/(r+L)\}$ for positive total claims. At zero total claims, delivery is zero. Profit changes by $M[x(r)-x(q)]$, where $M$ is net margin per MW for the interval. When $q+L>K$, $q,L>0$ and $M>0$, the marginal gain from overstatement is $c=M K L/(q+L)^2$. A large change can reach the physical cap. The exact payoff then grows more slowly than its linear approximation.
+
+\sub{From one hour to one owner-day}
+For April 11--30, 2025, take each of the five Anchor farms in turn. Hold the other farms' planned requests and the realized price fixed. Treat hourly high sustained limit (HSL) as the focal farm's true wind availability, and impose the proportional reporting rule above. Battery dispatch stays fixed. Of 2,400 owner-hours, 906 admit locally profitable overstatement. This counts opportunities in the model. The data contain no independent record of false reports at these sites.
+
+Suppose the monitor can compare a report to an independent reference obtained afterward. Its discrepancy $v_t$ equals the reporting deviation plus centered measurement noise. To look for overstatement, sum $c_tv_t$ across the day, giving each MW discrepancy its marginal dollar value. A general discrepancy test measures the size of the whole noise-adjusted error vector. It can respond strongly to changes with little economic effect. Independence matters for either test. In the Australian replay, all four matched awards agreed with the dispatch engine's own availability figure (Appendix C).
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+Screen & Maximum gain, mean per owner-day\\\midrule
+General discrepancy (omnibus) & \$594.49\\
+Value weights from previous-hour availability & \$520.49\\
+Value weights using current availability (oracle) & \textbf{\$441.15}\\\bottomrule\end{tabularx}\end{center}
+\capn{Exact overstatement payoff at or below 80\% alarm probability. Independent Gaussian reference errors with 5 MW standard deviation, 20 MW report-increase cap, 5\% single-direction false-alarm level per 24-hour window. Means include all 100 windows. Source: five-farm experiment 63.}
+
+The oracle reduces the mean by 25.8\%. It improves 48 of 95 positive-gain windows, ties in 46 and does slightly worse in one. In many ties, even the full feasible gain fits below the alarm target. Using the previous hour's HSL misses some profitable hours and still uses retrospective prices and rival plans. A live monitor would need weights it can construct before the report.
+
+\newpage\tagline{4 \enspace / \enspace Detection and enforcement}\heading{When does an alarm change a decision?}
+Under a Gaussian reference with known covariance $\Sigma$, the noise in the value-weighted sum has standard deviation $\sigma_c=\sqrt{c^\top\Sigma c}$ in money units. For a one-direction linear gain, zero reporting tolerance and a feasible least-favourable deviation, the best 5\%-level screen reaches 80\% power at gain $2.486\,\sigma_c$. This is the smallest attainable worst-case frontier under these assumptions. It follows from classical Gaussian testing. The application supplies the weights from the allocation rule and tests them against the exact payoff. In a synthetic week the general screen permits 2.87 times the linear gain of the weighted screen. On the exact payoff the ratio falls to 1.40--1.41. Appendix B gives the bound and the role of measurement choice.
+
+A monitor first commits to its audit policy. The operator sees it and chooses an action. An alarm can trigger an audit, and a successful audit can establish a violation. Let $G$ be profit above the best compliant choice and $S$ the consequence upon proof. For a risk-neutral operator with no cost from an audit itself, compliance is a best response if every profitable violation satisfies
+\[
+ G\ \le\ \Pr(\text{proof}\mid\text{action})\,S.
+\]
+A tie permits either choice unless the operator favours compliance. Penalties and recovery enter once. Legal authority determines which consequences are available.
+
+\sub{Which gain sets the fine?}
+In the scalar benchmark an audit always establishes the truth. The monitor audits every alarm, and a proven breach returns the gain plus a fixed fine. The smallest sufficient fixed fine is $3.472\,\sigma_c$. It binds at a gain of just $0.537\,\sigma_c$, where the screen alarms 13.4\% of the time. Larger gains attract more scrutiny. This makes an intermediate gain the most expensive to deter relative to the chance of proof.
+
+\sub{How many investigations does deterrence take?}
+With $\sigma_c=2$ monetary units and a fixed fine of 7, a least-cost policy audits about 99\% of alarms and no other windows. It audits \textbf{4.97\%} of compliant windows on average. Uniform selection requires \textbf{63.16\%} for the same finite set of gains. At a fine of 4, inspecting every alarm leaves some deviations profitable, and the least-cost policy also audits 10.82\% of nonalarms. These comparisons assume equal audit costs and credible commitment. With approximate risk rankings and adaptive operators, the ordering can reverse. In the held-out April fixed-rights study, uniform coverage leaves a smaller modeled deficiency than targeted coverage at the higher sanction. A hard cap on investigations can bind on a busy day even when average spending is affordable.
+
+\sub{Implications}
+Start with the promise that can be checked. A shared-line meter can verify total export. Separate credits for wind and battery output can require component records. Build a screen from the payoff implied by the rule, and retain an independent way to establish a breach. Before choosing audit coverage, measure reference error, audit success and cost. The open research question is how those choices change when several owners can revise both reports and dispatch and draw on a common audit budget.
+\newpage\tagline{Appendix A}\heading{Operating assumptions and comparisons}
+\sub{The physical schedule}
+For hours $t=1,\dots,T$, wind generation $g_t$ is bounded by available wind $W_t$. Charging $a_t$ uses wind, discharge $d_t$ draws on stored energy $s_t$, and $x_t$ denotes actual grid export. In the integrated base case, with interval length $\Delta$ and efficiencies $\eta_c,\eta_d$,
+\[
+\begin{gathered}
+0\le g_t\le W_t,\quad 0\le a_t\le\min(P_c,g_t),\quad 0\le d_t\le P_d,\quad a_td_t=0,\\
+s_{t+1}=s_t+(\eta_c a_t-d_t/\eta_d)\Delta,\quad x_t=g_t+d_t-a_t,\quad 0\le x_t\le K,\\
+s_{\min}\le s_t\le s_{\max}\quad(t=1,\ldots,T+1),\qquad s_{T+1}\ge s_1 .
+\end{gathered}
+\]
+The facility study checks noncycling LP solutions and uses binary operating modes when needed. In the original five-owner study a realization step resolves simultaneous requests. For integrated upward reserve, the base capability check takes the positive part of the minimum of $P_d-(d_t-a_t)$, $\eta_d(s_{t+1}-s_{\min})/h$ and $K-x_t$, for duration $h$ with fixed wind. It measures ability to provide a sustained increment under this convention. Products with ramp, mode changes or overlapping activation require a trajectory check. For downward response at zero battery baseline with wind-only charging, the analogous charging limit also includes $g_t$, alongside inverter, energy-room and import headroom.
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+& Integrated site & Five-owner operating studies\\\midrule
+Wind and prices & Hourly HSL scaled to facility wind capacity, ERCOT West Hub real-time prices & Five separate HSL paths and the same hub price\\
+Power and energy & Anchor 71.5 MW/108.6 MWh, Vortex 121.8 MW/190 MWh, as modeled & Battery power $0.29N_i$, energy $1.5$ h times power, $N_i$ from 99.5th percentile of HSL\\
+Line and storage & $K=0.6\times$262.9 or 350.2 MW, 90\% round-trip efficiency & $K=0.6\times261.586=156.95$ MW, about 85\% round-trip efficiency\\
+Reserve and wear & $0.2P_d$ upward, 0.5 h, \$10/MWh discharged & 1 h sustainment, \$10/MWh discharged. Award assignment and line reservation depend on game.\\\bottomrule
+\end{tabularx}\end{center}
+\capn{Both line ratings are assumptions for the Anchor examples. Vortex interconnection agreements document a shared connection. Equipment vintages differ across public filings. Use these values to reproduce the scenarios.}
+
+A reserve energy floor for owner $i$ is $s_{\min}+hH_i/\eta_d$ for award $H_i$. The integrated shortfall sums unavailable MW times interval hours. Older five-owner studies use the discharge-equivalent energy gap. The numerical indices coincide with integrated energy-limited reserve shortfall when both the interval and service last one hour. Actual activation requires a separate instruction and response record.
+
+Control rights also matter. If wind can honour a reservation by forgoing margin $m$ per MW in the interval, receives compensation $k$ and bears fraction $u$ of a deficiency charge $f$, honouring it pays when $k+uf\ge m$ (indifference at equality). All three monetary rates use the same MW and interval. Liability confined to the battery can instead reduce its offered quantity.
+
+\newpage\tagline{Appendix B}\heading{Detection and audit benchmarks}
+\sub{Why the weighted score is sharp}
+Condition on both players' pre-report information. The independent reference arrives after the operator fixes its report. For one direction let $v\sim N(\delta,\Sigma)$, with known $\Sigma\succ0$ and $0\le\delta\le\bar\delta$. Compliance permits deviations up to $\tau$ in each coordinate. Let $c\ge0$ be the nonzero known vector of marginal gains. For $0<\alpha<\bar q<1$, set $m=z_{1-\alpha}+z_{\bar q}$, where $z_p$ is the standard normal quantile. The largest linear gain above truth among violations with alarm probability at most $\bar q$ is minimized by the weighted screen if the least-favourable pair below is feasible.
+
+Let $b=\tau\mathbf 1_{\{c>0\}}$ and $a=b+m\Sigma c/\sigma_c$. Sufficient conditions are $\Sigma c\ge0$ and $a\le\bar\delta$. Then $b$ is compliant, while $c^\top a=\tau\|c\|_1+m\sigma_c$ exceeds the largest compliant gain. Reject when
+\[
+ c^\top v>\tau\|c\|_1+z_{1-\alpha}\sigma_c .
+\]
+The score is normal with mean $c^\top\delta$ and standard deviation $\sigma_c$. Its level is at most $\alpha$ throughout the compliant set, and its power at $a$ equals $\bar q$. The Mahalanobis distance between $a$ and $b$ is $m$. Neyman--Pearson bounds the power of every level-$\alpha$ test at $a$ by $\bar q$ given the null $b$. Together these facts give the stated minimax value. Box limits, signed deviations or nonlinear payoffs can change the optimum. At positive tolerance, the sanction calculation uses gain above the best compliant alternative.
+
+\sub{Which records identify the gain?}
+For a linear reference map $H$, equal readings can correspond to different component allocations. On an unrestricted linear space, $c^\top\delta$ can be recovered from noiseless $H\delta$ exactly when $c$ belongs to the row space of $H$. Physical bounds restrict which equal-reading pairs are feasible. In a 24-hour synthetic battery with fixed terminal energy, aggregate metering admits a feasible gain of 70.27 with unchanged total readings. Adding a wind meter and improving its noise SD from 0.75 to 0.30 MW lowers the certified frontier from 45.40 to 27.49 monetary units (39.5\%). The 70.27 figure is a feasible example, whereas the latter two values are frontiers.
+
+\sub{Audit design}
+For action $a$, let $\beta$ be the alarm probability, $p_A,p_N$ the audit probabilities after an alarm or nonalarm, and $d_A,d_N$ the corresponding chances that an audit proves the violation. Then $P_{\rm proof}=\beta p_A d_A+(1-\beta)p_N d_N$. For page 5, minimize $\alpha p_A+(1-\alpha)p_N$ over $0\le p_N\le p_A\le1$, requiring $P_{\rm proof}(G+f)\ge G$ at each of 11,901 intensities $\mu\in[.05,6]$, $G=2\mu$, $d_A=d_N=1$, and $\beta=\Phi(\mu-z_{.95})$. The fixed-fine calculation instead takes the supremum of $\sigma_c\mu(1/\beta-1)$ on $0<\mu\le6$. It assumes full audit on alarm and none otherwise. Both models exclude false sanctions and operator audit burden. For a hard spending cap, a continuation model would track money remaining after each audit and specify whether proof terminates play.
+
+\newpage\tagline{Appendix C}\heading{Evidence, interpretation and sources}
+\sub{Independent records}
+\textbf{California.} The Terra-Gen settlement concerns two wind and storage resources and selective avoidance of regulation-down awards. Terra-Gen admitted the specified tariff and other rule violations and neither admitted nor denied manipulation. It agreed to \$681,007 disgorgement plus interest and a \$4.95 million civil penalty. The different legal status of these findings matters when interpreting a model of deliberate choice. \href{https://ferc.gov/civil-penalties/all-civil-penalty-actions-2026}{[FERC, 195 FERC \P~61,016]}
+
+\textbf{Australia.} EnergyAustralia paid A\$750,000 on ten infringement notices alleging failures to support offers or follow dispatch instructions. Payment is not an admission. The project matched four unambiguous positive-award event windows. In each, the award equalled the dispatch engine's computed availability by product. An award-versus-engine check would pass all four. Independent capability and high-speed response records would be needed to assess delivery. The fifth event's calendar/trading-day match is ambiguous. \href{https://www.aer.gov.au/news/articles/news-releases/energyaustralia-fined-750000-alleged-failure-provide-grid-stability-services}{[AER, 2026]} \op{tree/4868e02/unified/independent_research/empirical_evidence}{[event replay]}
+
+Wallgrove's five-minute records support a different test. Fitting an energy balance on 2022 intervals reduced mean absolute daily closing-energy error from 3.56 to 1.25 MWh on 325 complete 2023 days, re-anchored each morning. This fit uses reported energy and power. The monitor's assumed independent availability error in MW would require its own validation. \op{tree/4868e02/unified/independent_research/empirical_evidence/upload_validation}{[Wallgrove validation]}
+
+\sub{Literature and scope}
+Co-location links asset value to the grid connection and the price at its location. Proportional curtailment has operational precedents. The proportional claims rule here is a modeling choice. The Texas sample predates ERCOT's December 2025 real-time co-optimization of energy and ancillary services. \href{https://eta.lbl.gov/publications/are-coupled-renewable-battery-power}{[Gorman et al., 2022]} \href{https://cms.eirgrid.ie/sites/default/files/publications/Presentation\%20Session\%202.pdf}{[EirGrid]} \href{https://www.ercot.com/services/comm/mkt_notices/M-F110525-04}{[ERCOT]}
+
+Optimal verification and inspection with signals predate this application. The contribution here is to derive dollar weights from a dispatch rule, test those weights on constrained payoffs, and carry the chance of proof into the operator's incentive. \href{https://doi.org/10.1017/CBO9780511526510}{[Avenhaus and Canty, 1996]} \href{https://doi.org/10.1111/1468-0335.00268}{[Macho-Stadler and Pérez-Castrillo, 2002]}
+
+\sub{Numerical provenance}
+Operating snapshot \texttt{e98a794} and surveillance snapshot \texttt{91471ed}, 8 December 2026. The facility comparison uses the \op{tree/4868e02/unified/independent_research/core_game_reassessment}{scenario summary and report}. The line-only split is recorded there. The scenario generator for that split is absent from the checkpoint. The owner comparisons use \op{tree/c534b3c/unified/results}{E1/E4 planner and equilibrium outputs}, the \op{blob/2c542f3/docs/study_results.md}{20-day focal-owner study} and the \op{tree/e98a794/unified/independent_research/compliance_followup}{subset study}.
+
+The \wg{blob/91471ed/docs/five-farm-application.md}{five-farm application} fixes compliant rows from operating commit \texttt{2c542f3} and adds assumed reference error. It uses no realized reporting violations. The separate \op{tree/9a635f0/unified/independent_research/compliance_policy_validation}{policy-validation study} tests targeting on modeled storage deficiencies. The \wg{tree/91471ed/manuscript}{monitor manuscript} distinguishes its synthetic week, component-meter example and historical-input application. The source records describe AI-assisted analyses. This editorial revision uses existing outputs and the project's completed numerical assessment.
+\end{document}
