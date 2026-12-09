@@ -1,0 +1,4 @@
+rows 450
+by origin {'prior gate': 116, 'Gate V delta': 38, 'Gate R recompute': 143, 'Gate L new': 144, 'Gate P prototype check': 7, 'audit finding': 2}
+by status {'pass': 431, 'unverified': 2, 'info': 10, 'pass (summary JSON only)': 5, 'not reproducible': 1, 'policy': 1}
+all seed-CSV recomputations equal the summary JSON; no failures

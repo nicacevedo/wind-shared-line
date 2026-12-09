@@ -1,0 +1,101 @@
+\appendix
+\section*{\color{ink} Appendix A. Model boundaries and Workshop 1 context}
+\note{Supplementary material. The eight-page main report is self-contained; this appendix is not part of the page-limited submission unless the instructors explicitly allow it.}
+\sub{What is shared between the games?}
+All games concern owners sharing an export connection, but isolate different actions, payoffs and time scales. Historical inspection uses saved operating records without reoptimizing storage. The synthetic fleet and later historical replay study simultaneous reporting without batteries.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}YYY@{}}\toprule
+&\textbf{Dispatch (A)}&\textbf{Historical inspection (B39--45)}&\textbf{Repeated fleet (B71--78)}\\\midrule
+Decision makers & Five wind--battery owners & Focal owner and monitor; rivals fixed & Ten owners and monitor\\
+Time & 24 hourly decisions/day & Six four-hour windows/day & 50 two-hour windows (baseline)\\
+State & SOC, wind/price paths, beliefs & Window and remaining budget & Public regime, private types, budget, learner memories\\
+Information & Own inputs and varying rival information & Known rival requests, noisy monitor reference & Own capability/history; monitor reports/reference/history\\
+Solution & Central LP, sequential best responses, fixed rule, belief policy & Finite-policy commitment, backward induction & Stage Nash benchmark and simulated adaptive policies\\
+Output & Margin, net settlement, attempted overflow, SOC & Gross modeled gain and audits & Unrecovered positive gain, unused export, alarms and audit count\\\bottomrule
+\end{tabularx}\end{center}
+\sub{Earlier factorial experiment}
+Workshop 1 considered control, foresight, charge allocation and rival information. The archived results at A's integration commit \texttt{e98a794} give the following mean realized margins (\$/day); this matrix is context, not an additional final comparison with the course-package heuristic. The equal-charge, perfect-foresight slice is the one retained in the main study. ``Aggregate'' was historically labeled PRICE in result files; it is not a congestion pricing mechanism.\cite{workshop}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+&Planner&\multicolumn{3}{c}{Causal charge}&\multicolumn{3}{c}{Equal charge}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Foresight&&Full&Aggregate&None&Full&Aggregate&None\\\midrule
+Perfect&61,951&61,801&61,801&60,015&61,358&61,358&60,015\\
+Forecast&58,524&58,177&58,177&56,244&57,541&57,541&56,247\\\bottomrule
+\end{tabular}\end{center}
+Full and aggregate information coincide in the tested formulations. Perfect foresight is a benchmark, not a forecast-quality guarantee. The final report concentrates on the four required modules instead of expanding every factorial cell.
+\sub{Equilibrium and learning checks}
+The potential argument applies to the planning payoff: the common charge contributes identically to the unilateral payoff and potential differences, while all other owners' local terms cancel. A continuous potential on compact individual feasible sets has a maximizer. This establishes existence, not convergence of arbitrary simultaneous updates. The maximum unilateral improvement is the appropriate numerical certificate for the planning problem; it does not certify the physical realization or an entire repeated-day policy.
+
+For the historical learning rule, equal likelihoods reduce the update to $b_{t+1}=.02+.96b_t$. Iteration gives $b_t=.5+(b_0-.5)(.96)^t$. Stabilization near the prior center therefore need not imply that an informative observation identified an opponent. The actual historical evidence is the paired observations and decision outcomes in section e, not this limiting calculation alone.
+\clearpage
+\section*{\color{ink} Appendix B. Additional historical-input fleet evidence}
+\note{B81--84, commit \texttt{44ef53e}; checked-in JSON summaries, not an independent rerun in this review. These later experiments are not covered by the earlier prototype archive's reported verification.}
+The extension replays 480 hours from April 11--30, 2025 for the five owners, using 240 two-hour windows and the original 156.95 MW export limit. HSL and West Hub prices are inputs; reports, reference errors and audit policies are simulated. There are 215 congested truthful hours and 42 negative-price hours. Experiments 82--84 use 100 paired realizations of stochastic channels on the same fixed trajectory, not 100 independent historical periods. Storage, congestion charges and endogenous market prices are absent. The model remains an academic reporting benchmark.\cite{historicalfleet}
+\sub{Matched policy and resource comparison}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Mean exposure (\$/episode)}&\multicolumn{2}{c}{Violation frequency (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Policy (120 audits)&D0&D2&D0&D2\\\midrule
+Belief learner&9,072&7,189&16.01&14.02\\
+Action-value learner&6,286&5,744&41.67&38.89\\\bottomrule
+\end{tabular}\end{center}
+Exposure and violation frequency need not rank policies identically: their economic consequences differ. For the belief learner, the paired D2 saving is \$1,883 (95\% normal Monte Carlo interval [\$1,541, \$2,225]); for the action-value learner it is \$542 ([\$112, \$972]). The comparison supports transfer across the tested policy families, not across arbitrary agents.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+&\multicolumn{3}{c}{Mean exposure (\$/episode)}\\
+\textbf{Design (B83)}&60 audits&120 audits&240 audits\\\midrule
+Uniform&20,323&9,976&2,453\\
+D0 binary alarm&19,628&9,072&2,034\\
+Continuous omnibus&17,615&7,071&1,405\\
+D1 fixed weighted&17,533&7,230&1,398\\
+D2 learned weighted&17,535&7,189&1,504\\\bottomrule
+\end{tabular}\end{center}
+At 120 audits, the D0 and D2 empirical 95th percentiles are \$12,318 and \$10,428. Unused feasible export falls from 175.49 to 163.69 MWh per episode. D1 and continuous omnibus have comparable means; which design has the lowest observed mean depends on the budget. No superiority test between those alternatives is established by these means.
+\sub{Coverage versus targeting}
+At 240 audits and the \$1,200 fine, B84 reports that D3 certifies stage incentives in 64.58\% of windows on average and has exposure \$2,129, versus \$1,504 for D2 (paired additional exposure \$625, interval [\$442, \$807]). With a \$2,400 fine, D3 certifies 93.33\% of windows, not all. Certification depends on the public operating state and remaining resources, and does not imply that exploratory or forward-looking agents choose truth. In particular, the historical replay does not inherit the synthetic fleet's numerical gain bound. The historical and synthetic results differ in horizon, fleet size, capability representation and learner contexts; their absolute exposure values must not be compared as a causal effect of historical input data alone.
+\sub{Reproduction reference}
+The later extension's documentation identifies the tracked input \texttt{results/historical/five-farm-input.csv}, source A commit and input SHA-256. The commands are \texttt{python simulation/run-all.py --historical-fleet-only} and \texttt{python -m unittest discover -s tests -p test\_historical\_fleet.py -v}. Use the pinned B commit and a separate output directory to preserve original files. These commands are documented, not executed in the present review.
+\clearpage
+\section*{\color{ink} Appendix C. Additional interpretation and sensitivity}
+\sub{Why extra sensing can help}
+The statistical analysis in repository B distinguishes identifiability from precision. In a linear measurement model, two admissible states that yield the same distribution of observations cannot be reliably distinguished by a test using only those observations. More accurate measurements of the same channels do not remove that ambiguity; an additional independent channel may. The analytical result is a fixed-profile observation model, not a statement about equilibrium behavior under scarce audits. This is the reason to compare SOC trajectories and component measurements rather than only retune an alarm.
+
+The longer B55 experiment in section g and the two-period B80 diagnostic ask related but different questions. Their power values should not be pooled: B55 averages over a week-long ensemble and B80 is a known-direction diagnostic. Neither establishes that a fully coupled strategic storage fleet would exhibit the same responses. Full derivations and additional controlled numerical studies are available in B's manuscript; they are not required to understand the main report.\cite{repoB,historicalfleet}
+\sub{Conditional incentive guarantee}
+The stagewise certification result in B75 uses a sufficient lower bound on the probability of an audit, a valid bound on positive unilateral gain, and the modeled recovery and sanction. Under those assumptions, a sufficiently strong uniform component of verification makes truth a strict stage best response. This is not a necessary condition; failure to certify does not establish a profitable violation. It also does not establish a repeated-game equilibrium, because the current action can change subsequent beliefs, budgets and payoffs. The synthetic and historical experiments show why a certificate and measured performance should both be reported: protected coverage may reduce the resources available for targeted verification while exploratory policies need not choose the stage optimum.\cite{fleet,historicalfleet}
+\sub{Uncertainty reporting}
+Day-level matched dispatch and learning comparisons use paired bootstrap intervals from the selected historical days. The synthetic fleet intervals use normal Monte Carlo intervals across paired seeds. Episode standard deviation and the empirical 95th percentile describe dispersion and tail exposure respectively; a confidence interval for the mean is not a prediction interval. The results are conditional on the modeled inputs, not population estimates for real-market losses. The rare condition in B74 is a prescribed stress, not a calibrated probability estimate. The alternative learner is a pre-specified policy family and not an independently generated stronger holdout.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+&\multicolumn{2}{c}{Episode SD (k\$)}&\textbf{D2 saving (k\$)}\\
+Scenario&D0&D2&95\% paired interval\\\midrule
+Stationary&3.19&2.65&5.09--6.52\\
+Shift&2.32&2.40&2.74--3.96\\
+Noise&3.23&3.34&3.49--5.05\\
+Rare&2.80&2.63&4.74--6.11\\
+Alternative learner&3.79&3.16&3.66--4.93\\\bottomrule
+\end{tabular}\end{center}
+\note{Derived from B74's stored intervals (half-width multiplied by $\sqrt{100}/1.96$) and paired contrasts. Values are rounded; the main report retains the principal means and tails.}
+\sub{Interpreting the cost threshold}
+The B78 two-condition mixture assumes nominal truth yields zero reporting exposure under both policies. It compares only the reported modeled exposure and audit count; an additional implementation cost would have to be added explicitly. The break-even threshold is conditional on the chosen scenario mixture and cannot be used as a calibrated investment cost. B55 measures observation power, not the dollar cost of sensing. The separate normalized diagnostic is a controlled cost sensitivity, not a monetization of the B55 sensing result.
+\clearpage
+\section*{\color{ink} Appendix D. Reproduction and requirements crosswalk}
+\sub{Evidence map}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}Y Y@{}}\toprule
+\textbf{Course component}&\textbf{Main evidence}&\textbf{Where to reproduce}\\\midrule
+Strategic modeling / Q1--2 & A planning game, fixed rule, informed optimization and central benchmark & A pinned source and C matched benchmark; saved daily records\\
+Learning / Q3--4 & A belief updating; B64--66 and B72 & A matched-belief scripts; B numbered controlled studies and fleet summaries\\
+Attack and defense / Q5--7 & A modeled compliance and fault; B39/41/45 and B77 & A compliance and monitor records; B historical experiments and fleet runner\\
+Resilient design / Q8--9 & B55, B74--76 and B78 & Pinned storage branch, fleet scripts and source tables\\
+Additional transfer & B81--84 & Later B snapshot; separate historical-fleet runner\\\bottomrule
+\end{tabularx}\end{center}
+The course package provides a common entry point and the separately submitted prototype archive should contain pinned source, data, instructions, saved results and tests. The local team reports that A's 23 tests passed, its 18 outputs were reproduced byte-for-byte, the principal B experiments reproduced numerically, and the portable archive passed 9/9 smoke checks. Three B plotting tests fail due to a missing clean-checkout dataset. This is a known test limitation, not a reason to describe the entire regression suite as passing. The later B81--84 results have distinct provenance and require a separate snapshot or direct pinned public-repository reproduction.
+
+For the main fleet at \texttt{59fbe09}, B documents \texttt{python simulation/run-all.py --fleet-only}; individual numbered scripts can be selected for a single run. Set the output directory explicitly for reruns. The report figure uses stored B74 and B78 JSON, not a new simulation. To rebuild it from a checkout at that commit, use \texttt{python make\_figure.py --b-root PATH}. The course archive instructions should include the necessary A module path (\texttt{PYTHONPATH=code}) where applicable. The portable archive README, not the obsolete course-package command, is the entry point for the grader.
+\sub{Limits and recommendations for use}
+The course project demonstrates strategic interactions, adaptive learning, resource-constrained defense and information redesign at its stated scale. The strongest findings are matched comparisons, not universal guarantees. Real HSL and price data do not establish actual owner misconduct; physical reserve deficiency is not unserved load; monetary reporting gains and fees are not social damages; and no jointly optimized physical dispatch/reporting/monitoring equilibrium is claimed. The original and extended model versions are intentionally kept separate to make these boundaries reproducible.
+
+The main report alone answers the required questions. This appendix supplies additional context, conditional results and reproduction guidance. The course instructions permit eight pages excluding references; include extra pages in the submitted report only with explicit instructor approval. Otherwise provide this extended report as optional supporting material.

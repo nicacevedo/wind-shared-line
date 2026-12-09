@@ -1,0 +1,67 @@
+PASS  hours: reported 480 | recomputed 480 -> 480
+PASS  congested hours: reported 215 | recomputed 215 -> 215
+PASS  negative-price hours: reported 42 | recomputed 42 -> 42
+runs 82-84 100 100 100
+PASS  Belief D0 exposure: reported 9,072 | recomputed 9072.10939705649 -> 9072
+PASS  Belief D2 exposure: reported 7,189 | recomputed 7189.318076703857 -> 7189
+PASS  Belief D0 violation %: reported 16.01 | recomputed 16.012500000000003 -> 16.01
+PASS  Belief D2 violation %: reported 14.02 | recomputed 14.015833333333333 -> 14.02
+      Belief paired D0-D2 [1882.79132035263, 1540.7713648850613, 2224.8112758201987]
+PASS  Action-value D0 exposure: reported 6,286 | recomputed 6285.522968353837 -> 6286
+PASS  Action-value D2 exposure: reported 5,744 | recomputed 5743.985069074664 -> 5744
+PASS  Action-value D0 violation %: reported 41.67 | recomputed 41.66583333333334 -> 41.67
+PASS  Action-value D2 violation %: reported 38.89 | recomputed 38.88666666666666 -> 38.89
+      Action-value paired D0-D2 [541.5378992791743, 111.52718721245509, 971.5486113458935]
+PASS  belief saving: reported 1,883 | recomputed 1882.79132035263 -> 1883
+PASS  q saving: reported 542 | recomputed 541.5378992791743 -> 542
+PASS  q lo: reported 112 | recomputed 111.52718721245509 -> 112
+PASS  q hi: reported 972 | recomputed 971.5486113458935 -> 972
+PASS  B83 uniform 60: reported 20,323 | recomputed 20323.44658349636 -> 20323
+PASS  B83 uniform 120: reported 9,976 | recomputed 9975.56033229748 -> 9976
+PASS  B83 uniform 240: reported 2,453 | recomputed 2452.504618130742 -> 2453
+PASS  B83 D0 60: reported 19,628 | recomputed 19627.66739841779 -> 19628
+PASS  B83 D0 120: reported 9,072 | recomputed 9072.10939705649 -> 9072
+PASS  B83 D0 240: reported 2,034 | recomputed 2033.6594103680552 -> 2034
+PASS  B83 omnibus-risk 60: reported 17,615 | recomputed 17614.857733290046 -> 17615
+PASS  B83 omnibus-risk 120: reported 7,071 | recomputed 7070.71377411247 -> 7071
+PASS  B83 omnibus-risk 240: reported 1,405 | recomputed 1404.665100729377 -> 1405
+PASS  B83 D1 60: reported 17,533 | recomputed 17532.9436606047 -> 17533
+PASS  B83 D1 120: reported 7,230 | recomputed 7230.069830386741 -> 7230
+PASS  B83 D1 240: reported 1,398 | recomputed 1398.0301600757678 -> 1398
+PASS  B83 D2 60: reported 17,535 | recomputed 17534.89051660062 -> 17535
+PASS  B83 D2 120: reported 7,189 | recomputed 7189.318076703857 -> 7189
+PASS  B83 D2 240: reported 1,504 | recomputed 1504.2081586776121 -> 1504
+PASS  B83 D0 120 p95: reported 12,318 | recomputed 12317.874837678508 -> 12318
+PASS  B83 D2 120 p95: reported 10,428 | recomputed 10428.29036991951 -> 10428
+PASS  B83 D0 120 unused: reported 175.49 | recomputed 175.49386634216253 -> 175.49
+PASS  B83 D2 120 unused: reported 163.69 | recomputed 163.6940098339606 -> 163.69
+      lowest mean at 60: D1
+      lowest mean at 120: omnibus-risk
+      lowest mean at 240: D1
+PASS  B84 D3 cert % (240,1200): reported 64.58 | recomputed 64.58333333333333 -> 64.58
+PASS  B84 D3 exposure: reported 2,129 | recomputed 2128.9091208503783 -> 2129
+PASS  B84 D2 exposure: reported 1,504 | recomputed 1504.2081586776121 -> 1504
+PASS  B84 paired: reported 625 | recomputed 624.7009621727673 -> 625
+PASS  B84 lo: reported 442 | recomputed 442.43538698101014 -> 442
+PASS  B84 hi: reported 807 | recomputed 806.9665373645244 -> 807
+PASS  B84 D3 cert % (240,2400): reported 93.33 | recomputed 93.33333333333333 -> 93.33
+PASS  B74 stationary SD D0 (k$): reported 3.19 | recomputed np.float64(3.191821206661894) -> 3.19
+PASS  B74 stationary SD D2 (k$): reported 2.65 | recomputed np.float64(2.6484854136280256) -> 2.65
+PASS  B74 stationary D2 saving lo (k$): reported 5.09 | recomputed 5.085252066639833 -> 5.09
+PASS  B74 stationary D2 saving hi (k$): reported 6.52 | recomputed 6.523194586286406 -> 6.52
+PASS  B74 shift SD D0 (k$): reported 2.32 | recomputed np.float64(2.3172837182688566) -> 2.32
+PASS  B74 shift SD D2 (k$): reported 2.40 | recomputed np.float64(2.4029611737522067) -> 2.40
+PASS  B74 shift D2 saving lo (k$): reported 2.74 | recomputed 2.738304844920011 -> 2.74
+PASS  B74 shift D2 saving hi (k$): reported 3.96 | recomputed 3.95583038594059 -> 3.96
+PASS  B74 noise SD D0 (k$): reported 3.23 | recomputed np.float64(3.23384552631518) -> 3.23
+PASS  B74 noise SD D2 (k$): reported 3.34 | recomputed np.float64(3.3370471693976227) -> 3.34
+PASS  B74 noise D2 saving lo (k$): reported 3.49 | recomputed 3.487381632592659 -> 3.49
+PASS  B74 noise D2 saving hi (k$): reported 5.05 | recomputed 5.0525635370692985 -> 5.05
+PASS  B74 rare SD D0 (k$): reported 2.80 | recomputed np.float64(2.8028479378716264) -> 2.80
+PASS  B74 rare SD D2 (k$): reported 2.63 | recomputed np.float64(2.630467692764221) -> 2.63
+PASS  B74 rare D2 saving lo (k$): reported 4.74 | recomputed 4.742223319898806 -> 4.74
+PASS  B74 rare D2 saving hi (k$): reported 6.11 | recomputed 6.1053211048071505 -> 6.11
+PASS  B74 holdout SD D0 (k$): reported 3.79 | recomputed np.float64(3.791567689776244) -> 3.79
+PASS  B74 holdout SD D2 (k$): reported 3.16 | recomputed np.float64(3.1564163875244478) -> 3.16
+PASS  B74 holdout D2 saving lo (k$): reported 3.66 | recomputed 3.6617400079701974 -> 3.66
+PASS  B74 holdout D2 saving hi (k$): reported 4.93 | recomputed 4.934828075590341 -> 4.93

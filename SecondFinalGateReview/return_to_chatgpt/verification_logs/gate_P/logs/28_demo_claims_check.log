@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/verification/scripts/verify_claims.py", line 631, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/verification/scripts/verify_claims.py", line 620, in main
+    with open(a.out, "w", newline="") as fh:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'demo/claims.csv'

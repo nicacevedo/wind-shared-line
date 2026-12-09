@@ -1,0 +1,6 @@
+IDENTICAL L1_L2/gate_experiments_summary.json
+IDENTICAL L1_L2/L1_B72_blocks_by_seed.csv
+IDENTICAL L1_L2/L2_B77_pre_post_by_seed.csv
+IDENTICAL L3_L4/gate_experiments_summary.json
+IDENTICAL L3_L4/L3_frozen_design_by_seed.csv
+IDENTICAL L3_L4/L4_truth_disruption_by_seed.csv

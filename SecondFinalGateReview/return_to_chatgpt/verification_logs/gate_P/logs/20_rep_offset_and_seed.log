@@ -1,0 +1,6 @@
+rep 3 row identical to row 3 of 5-rep batch
+rep 3 trace identical
+arm ('belief', 'D2', 'stationary', 50, 50, 1200), 5 replication(s) from rep 0, seed 1
+mean unrecovered gain $25,946/episode; violation rate 41.6%; audits 50.0; unused feasible export 36.8 MWh
+wrote /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/seed1/episodes.csv and /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/seed1/trace.csv
+different seed gives different output (expected)

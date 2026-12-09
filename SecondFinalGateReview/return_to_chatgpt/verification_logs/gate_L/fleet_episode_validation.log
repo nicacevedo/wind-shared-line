@@ -1,0 +1,17 @@
+## --reps 0
+fleet_episode_v2.py: error: --reps must be at least 1
+## --horizon 0
+fleet_episode_v2.py: error: --horizon must be at least 1 window
+## --budget -1
+fleet_episode_v2.py: error: --budget must be between 0 and 3 x horizon (at most 3 audits per window)
+## --budget 151
+fleet_episode_v2.py: error: --budget must be between 0 and 3 x horizon (at most 3 audits per window)
+## --seed -1
+fleet_episode_v2.py: error: --seed must be in [0, 2**32), as in the engine campaign()
+## --rep -2
+fleet_episode_v2.py: error: --rep must be non-negative
+## --fine -5
+fleet_episode_v2.py: error: --fine must be non-negative
+mean unrecovered gain $265/episode; violation rate 7.5%; audits 60.0; unused feasible export 2.8 MWh
+wrote out/edge/episodes.csv and out/edge/trace.csv
+valid run: v1 and v2 outputs byte-identical

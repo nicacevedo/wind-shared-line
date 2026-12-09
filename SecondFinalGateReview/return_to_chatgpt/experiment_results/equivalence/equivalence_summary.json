@@ -1,0 +1,56 @@
+{
+  "arms": 167,
+  "episodes": 13100,
+  "mismatched_episodes": 0,
+  "owner_window_records": 6610000,
+  "campaign_summary_check": [
+    {
+      "experiment": 71,
+      "arms": 12,
+      "numeric_fields": 420,
+      "mismatches": 0
+    },
+    {
+      "experiment": 72,
+      "arms": 9,
+      "numeric_fields": 315,
+      "mismatches": 0
+    },
+    {
+      "experiment": 73,
+      "arms": 15,
+      "numeric_fields": 525,
+      "mismatches": 0
+    },
+    {
+      "experiment": 74,
+      "arms": 24,
+      "numeric_fields": 840,
+      "mismatches": 0
+    },
+    {
+      "experiment": 75,
+      "arms": 18,
+      "numeric_fields": 630,
+      "mismatches": 0
+    },
+    {
+      "experiment": 76,
+      "arms": 7,
+      "numeric_fields": 245,
+      "mismatches": 0
+    },
+    {
+      "experiment": 77,
+      "arms": 10,
+      "numeric_fields": 350,
+      "mismatches": 0
+    },
+    {
+      "experiment": 78,
+      "arms": 72,
+      "numeric_fields": 2520,
+      "mismatches": 0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+./course_package/logs/B_exp55_runs.log
+./course_package/logs/B_exp55_tiny.log
+./course_package/logs/B_exp55_unittest.log
+./course_package/logs/B_multigen_runs.log
+./course_package/logs/B_prepare.log
+./course_package/logs/B_runs.log
+./course_package/logs/B_unittest.log
+./course_package/results/B_exp55/runs.json
+./course_package/results/B_historical/runs.json
+./course_package/results/B_multi_generator/runs.json
+--- count of matching lines per file:
+./course_package/logs/B_exp55_runs.log:5
+./course_package/logs/B_exp55_tiny.log:1
+./course_package/logs/B_exp55_unittest.log:1
+./course_package/logs/B_multigen_runs.log:7
+./course_package/logs/B_prepare.log:1
+./course_package/logs/B_runs.log:18
+./course_package/logs/B_unittest.log:1
+./course_package/results/B_exp55/runs.json:16
+./course_package/results/B_historical/runs.json:12
+./course_package/results/B_multi_generator/runs.json:13
+--- distinct /Users/<name> prefixes:
+ 107 /Users/nacevedo
+--- other home/tmp paths:
+   2 /private/tmp/claude-501/s/279202401503/scratchpad/A_p
+  29 /private/tmp/claude-501/s/279202401503/scratchpad/B_m
+  12 /private/tmp/claude-501/s/279202401503/scratchpad/B_o
+   6 /private/tmp/claude-501/s/279202401503/scratchpad/ven
+  53 /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c000
+--- binary files containing /Users/:

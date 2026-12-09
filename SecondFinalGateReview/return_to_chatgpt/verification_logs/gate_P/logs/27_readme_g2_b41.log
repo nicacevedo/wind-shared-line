@@ -1,0 +1,10 @@
+../../out/41.dat
+# Budget-aware generator response to committed audits
+# script=41-historical-sequential-budget.py numpy=2.5.4 scipy=1.18.1
+# upstream_commit=2c542f3d733c2d76a79e57013b801dced9c2a47c mode=cached verified=True
+# upstream_dirty="" hourly_sha256=43a11056f19eeadd37da26f8b0d906e7bbef9d2fa5fc16e1273b55f1caaae895
+# day-index: 1=2025-04-11, 2=2025-04-12, 3=2025-04-13, 4=2025-04-14, 5=2025-04-15, 6=2025-04-16, 7=2025-04-17, 8=2025-04-18, 9=2025-04-19, 10=2025-04-20, 11=2025-04-21, 12=2025-04-22, 13=2025-04-23, 14=2025-04-24, 15=2025-04-25, 16=2025-04-26, 17=2025-04-27, 18=2025-04-28, 19=2025-04-29, 20=2025-04-30
+2c2
+< # script=41-historical-sequential-budget.py numpy=2.5.4 scipy=1.18.1
+---
+> # script=41-historical-sequential-budget.py numpy=2.5.5 scipy=1.18.1

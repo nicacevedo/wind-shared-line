@@ -1,0 +1,30 @@
+/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+fatal: not a git repository (or any of the parent directories): .git
+{
+  "upstream_commit": "",
+  "days": 1,
+  "cells": [
+    "C_P",
+    "D_P_EQ_FULL",
+    "D_P_EQ_NONE",
+    "RULE_A"
+  ],
+  "rule_thresholds_usd_per_mwh": {
+    "charge_at_or_below": 16.3325,
+    "discharge_above": 34.285000000000004
+  },
+  "seconds": 3.133187770843506,
+  "solver": "pinned default (cvxpy HIGHS)",
+  "fee_usd_per_mwh_attempted_overflow": 100.0,
+  "fee_split": "equal (1/5)"
+}
+metadata.json
+owner_day.csv
+policy_day_diagnostics.csv
+      21 out/g1/owner_day.csv
+       5 out/g1/policy_day_diagnostics.csv
+      26 total
+day,policy,owner,operating_margin,fee_share,net_settlement,threshold_calibration_day
+2025-03-01,C_P,ANCHOR_WIND1,4453.968328037296,0.0,4453.968328037296,True
+2025-03-01,C_P,ANCHOR_WIND2,32791.182800111535,0.0,32791.182800111535,True

@@ -1,0 +1,15 @@
+== --budget 200
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_59fbe09/simulation/multi-generator/fleet.py", line 174, in episode
+    assert design.startswith('optional-') or budget==0
+== --budget -1
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_59fbe09/simulation/multi-generator/fleet.py", line 134, in episode
+    assert budget>=0 and slots<=3 and len(selected)<=slots
+== --horizon -5
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_59fbe09/simulation/multi-generator/fleet.py", line 174, in episode
+    assert design.startswith('optional-') or budget==0
+== --reps 0
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/examples/fleet_episode.py", line 58, in main
+    w = csv.DictWriter(f, fieldnames=list(data[0])); w.writeheader(); w.writerows(data)
+== --horizon 0
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_59fbe09/simulation/multi-generator/fleet.py", line 71, in episode
+    prob=[[B/(N*H)]*len(A) for _ in range(N)]

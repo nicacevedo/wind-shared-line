@@ -1,0 +1,77 @@
+--- canonical line 28 (replace); old lines 28-28
+          '1'  ledger rows: a2,a3,a4,a5,b1,c6,c6,c7,c7,d1,d1,d2,d6.RULE_A,d6.D_P_EQ_NONE,d7.D_P_EQ_NONE,d6.D_P_EQ_FULL,d7.D_P_EQ_FULL,d6.C_P,d7.C_P,d11,d11,d12,e18,f9,f10,f11.1,g19  | in same old line: yes | elsewhere in old body: yes
+         '14'  ledger rows: a3,a3,a5,g14  | in same old line: yes | elsewhere in old body: yes
+         '60'  ledger rows: a2,a2,d5,d5,d9,h3,h5  | in same old line: yes | elsewhere in old body: yes
+          '2'  ledger rows: a3,a3,a5,c1,c6,c7,e10  | in same old line: yes | elsewhere in old body: yes
+         '14'  ledger rows: a3,a3,a5,g14  | in same old line: yes | elsewhere in old body: yes
+          '1'  ledger rows: a2,a3,a4,a5,b1,c6,c6,c7,c7,d1,d1,d2,d6.RULE_A,d6.D_P_EQ_NONE,d7.D_P_EQ_NONE,d6.D_P_EQ_FULL,d7.D_P_EQ_FULL,d6.C_P,d7.C_P,d11,d11,d12,e18,f9,f10,f11.1,g19  | in same old line: yes | elsewhere in old body: yes
+          '1'  ledger rows: a2,a3,a4,a5,b1,c6,c6,c7,c7,d1,d1,d2,d6.RULE_A,d6.D_P_EQ_NONE,d7.D_P_EQ_NONE,d6.D_P_EQ_FULL,d7.D_P_EQ_FULL,d6.C_P,d7.C_P,d11,d11,d12,e18,f9,f10,f11.1,g19  | in same old line: yes | elsewhere in old body: yes
+--- canonical line 57 (replace); old lines 57-57
+          '0'  ledger rows: d6.C_P,e6,e15,e17,e18,f6,f11.1,f11.1,f11.3,f11.3,f11.6,f11.6,f11.6,f13,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g15  | in same old line: yes | elsewhere in old body: yes
+          '0'  ledger rows: d6.C_P,e6,e15,e17,e18,f6,f11.1,f11.1,f11.3,f11.3,f11.6,f11.6,f11.6,f13,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g15  | in same old line: yes | elsewhere in old body: yes
+          '1'  ledger rows: a2,a3,a4,a5,b1,c6,c6,c7,c7,d1,d1,d2,d6.RULE_A,d6.D_P_EQ_NONE,d7.D_P_EQ_NONE,d6.D_P_EQ_FULL,d7.D_P_EQ_FULL,d6.C_P,d7.C_P,d11,d11,d12,e18,f9,f10,f11.1,g19  | in same old line: yes | elsewhere in old body: yes
+--- canonical line 62 (replace); old lines 62-62
+          '0'  ledger rows: d6.C_P,e6,e15,e17,e18,f6,f11.1,f11.1,f11.3,f11.3,f11.6,f11.6,f11.6,f13,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g15  | in same old line: yes | elsewhere in old body: yes
+          '0'  ledger rows: d6.C_P,e6,e15,e17,e18,f6,f11.1,f11.1,f11.3,f11.3,f11.6,f11.6,f11.6,f13,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g15  | in same old line: yes | elsewhere in old body: yes
+          '2'  ledger rows: a3,a3,a5,c1,c6,c7,e10  | in same old line: no | elsewhere in old body: yes
+--- canonical line 66 (replace); old lines 66-66
+          '3'  ledger rows: b1,c7,c7,c8,c9,c9,f9,f10,f11.3,f12,h9  | in same old line: yes | elsewhere in old body: yes
+         '50'  ledger rows: c6,c6,c8,c8,c8,c8,c9,d9,d9,e12,e13,e18,g8,g9,g9,g9,g9,g17,g17,g17,g17,h3,h3  | in same old line: yes | elsewhere in old body: yes
+          '5'  ledger rows: a1,c5,c5,c6,c8,c8,e8,g1.aggregate,g1.agg+end SOC  | in same old line: yes | elsewhere in old body: yes
+          '0'  ledger rows: d6.C_P,e6,e15,e17,e18,f6,f11.1,f11.1,f11.3,f11.3,f11.6,f11.6,f11.6,f13,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g15  | in same old line: no | elsewhere in old body: yes
+          '5'  ledger rows: a1,c5,c5,c6,c8,c8,e8,g1.aggregate,g1.agg+end SOC  | in same old line: yes | elsewhere in old body: yes
+          '2'  ledger rows: a3,a3,a5,c1,c6,c7,e10  | in same old line: no | elsewhere in old body: yes
+         '10'  ledger rows: c5,c5,c8,c8  | in same old line: no | elsewhere in old body: yes
+          '5'  ledger rows: a1,c5,c5,c6,c8,c8,e8,g1.aggregate,g1.agg+end SOC  | in same old line: yes | elsewhere in old body: yes
+          '1'  ledger rows: a2,a3,a4,a5,b1,c6,c6,c7,c7,d1,d1,d2,d6.RULE_A,d6.D_P_EQ_NONE,d7.D_P_EQ_NONE,d6.D_P_EQ_FULL,d7.D_P_EQ_FULL,d6.C_P,d7.C_P,d11,d11,d12,e18,f9,f10,f11.1,g19  | in same old line: yes | elsewhere in old body: yes
+          '3'  ledger rows: b1,c7,c7,c8,c9,c9,f9,f10,f11.3,f12,h9  | in same old line: yes | elsewhere in old body: yes
+          '5'  ledger rows: a1,c5,c5,c6,c8,c8,e8,g1.aggregate,g1.agg+end SOC  | in same old line: yes | elsewhere in old body: yes
+        '.25'  ledger rows: NONE  | in same old line: no | elsewhere in old body: yes
+         '.5'  ledger rows: c1,d1,d1,e10,e11,e11  | in same old line: no | elsewhere in old body: yes
+          '0'  ledger rows: d6.C_P,e6,e15,e17,e18,f6,f11.1,f11.1,f11.3,f11.3,f11.6,f11.6,f11.6,f13,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g10.nominal,g15  | in same old line: no | elsewhere in old body: yes
+          '1'  ledger rows: a2,a3,a4,a5,b1,c6,c6,c7,c7,d1,d1,d2,d6.RULE_A,d6.D_P_EQ_NONE,d7.D_P_EQ_NONE,d6.D_P_EQ_FULL,d7.D_P_EQ_FULL,d6.C_P,d7.C_P,d11,d11,d12,e18,f9,f10,f11.1,g19  | in same old line: yes | elsewhere in old body: yes
+          '5'  ledger rows: a1,c5,c5,c6,c8,c8,e8,g1.aggregate,g1.agg+end SOC  | in same old line: yes | elsewhere in old body: yes
+        '125'  ledger rows: c9  | in same old line: yes | elsewhere in old body: yes
+         '50'  ledger rows: c6,c6,c8,c8,c8,c8,c9,d9,d9,e12,e13,e18,g8,g9,g9,g9,g9,g17,g17,g17,g17,h3,h3  | in same old line: yes | elsewhere in old body: yes
+         '15'  ledger rows: c9,e6  | in same old line: yes | elsewhere in old body: yes
+      '1,200'  ledger rows: c8,c8,g8  | in same old line: yes | elsewhere in old body: yes
+          '1'  ledger rows: a2,a3,a4,a5,b1,c6,c6,c7,c7,d1,d1,d2,d6.RULE_A,d6.D_P_EQ_NONE,d7.D_P_EQ_NONE,d6.D_P_EQ_FULL,d7.D_P_EQ_FULL,d6.C_P,d7.C_P,d11,d11,d12,e18,f9,f10,f11.1,g19  | in same old line: yes | elsewhere in old body: yes
+         '50'  ledger rows: c6,c6,c8,c8,c8,c8,c9,d9,d9,e12,e13,e18,g8,g9,g9,g9,g9,g17,g17,g17,g17,h3,h3  | in same old line: yes | elsewhere in old body: yes
+          '3'  ledger rows: b1,c7,c7,c8,c9,c9,f9,f10,f11.3,f12,h9  | in same old line: yes | elsewhere in old body: yes
+         '50'  ledger rows: c6,c6,c8,c8,c8,c8,c9,d9,d9,e12,e13,e18,g8,g9,g9,g9,g9,g17,g17,g17,g17,h3,h3  | in same old line: yes | elsewhere in old body: yes
+--- canonical line 74 (replace); old lines 74-74
+         '.5'  ledger rows: c1,d1,d1,e10,e11,e11  | in same old line: yes | elsewhere in old body: yes
+          '1'  ledger rows: a2,a3,a4,a5,b1,c6,c6,c7,c7,d1,d1,d2,d6.RULE_A,d6.D_P_EQ_NONE,d7.D_P_EQ_NONE,d6.D_P_EQ_FULL,d7.D_P_EQ_FULL,d6.C_P,d7.C_P,d11,d11,d12,e18,f9,f10,f11.1,g19  | in same old line: yes | elsewhere in old body: yes
+         '16'  ledger rows: d2,d2,e19,e19  | in same old line: yes | elsewhere in old body: yes
+      '0.997'  ledger rows: d2,d2  | in same old line: yes | elsewhere in old body: yes
+      '0.015'  ledger rows: d3,d3  | in same old line: yes | elsewhere in old body: yes
+--- canonical line 187 (insert); old lines 187-186
+--- canonical line 188 (insert); old lines 187-186
+--- canonical line 189 (insert); old lines 187-186
+         '84'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no
+        '480'  ledger rows: e1,e1,e6,f6,f6  | in same old line: no | elsewhere in old body: yes
+        '120'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no
+        '240'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no
+      '9,072'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no
+      '7,189'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no
+      '7,071'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no
+      '1,883'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no
+         '95'  ledger rows: d7.D_P_EQ_NONE,d7.D_P_EQ_FULL,d7.C_P,e3,e4,e5,f1,f2,f3,g5.uniform,g5.D0,g5.omnibus-risk,g5.D1,g5.D2,g5.D3  | in same old line: no | elsewhere in old body: yes
+      '1,541'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no
+      '2,225'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no
+--- canonical line 231 (replace); old lines 228-228
+         '23'  ledger rows: h1,h1  | in same old line: yes | elsewhere in old body: yes
+         '23'  ledger rows: h1,h1  | in same old line: yes | elsewhere in old body: yes
+         '18'  ledger rows: h2,h2  | in same old line: yes | elsewhere in old body: yes
+         '60'  ledger rows: a2,a2,d5,d5,d9,h3,h5  | in same old line: yes | elsewhere in old body: yes
+         '39'  ledger rows: h6  | in same old line: yes | elsewhere in old body: yes
+         '41'  ledger rows: h6  | in same old line: yes | elsewhere in old body: yes
+         '45'  ledger rows: h6  | in same old line: yes | elsewhere in old body: yes
+         '55'  ledger rows: g2,h7b  | in same old line: yes | elsewhere in old body: yes
+         '64'  ledger rows: h7  | in same old line: yes | elsewhere in old body: yes
+         '66'  ledger rows: h7  | in same old line: yes | elsewhere in old body: yes
+         '71'  ledger rows: h8  | in same old line: yes | elsewhere in old body: yes
+         '78'  ledger rows: h8  | in same old line: yes | elsewhere in old body: yes
+          '9'  ledger rows: c8,c8,d5  | in same old line: no | elsewhere in old body: yes
+          '9'  ledger rows: c8,c8,d5  | in same old line: no | elsewhere in old body: yes
+         '84'  ledger rows: NONE  | in same old line: no | elsewhere in old body: no

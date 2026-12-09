@@ -1,0 +1,99 @@
+......Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/71-fleet-strategies.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/71-fleet-strategies.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/72-fleet-learning.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/72-fleet-learning.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/73-fleet-audit-budget.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/73-fleet-audit-budget.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/74-fleet-resilience.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/74-fleet-resilience.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/75-fleet-feasibility.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/75-fleet-feasibility.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/76-fleet-ablation.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/76-fleet-ablation.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/77-fleet-adaptation.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/77-fleet-adaptation.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/78-fleet-tradeoff.dat and JSON sidecar
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmp332rwngm/78-fleet-tradeoff.dat and JSON sidecar
+.Maximum audit propensity discrepancy: [0.00347732000011747, 0.0023708000001157778]
+64 4209afa0
+65 86d8a3b9
+66 dcb2cd1b
+67 3c394128
+68 a01316a5
+69 dc3d05c7
+70 7ea59ba5
+71 dde01239
+72 3c87720
+73 3efc0592
+74 3da9e887
+75 a889f533
+76 479ee47d
+77 6b0ffc60
+78 53cac907
+.........make: *** [results/figures/56-canonical-directional-weights.pdf] Error 1
+Emake: *** [results/figures/56-canonical-directional-weights.pdf] Error 1
+E/Library/Developer/CommandLineTools/usr/bin/make FIGURE_DIR="results/figures" results/figures/56-canonical-directional-weights.pdf
+make[1]: *** [results/figures/56-canonical-directional-weights.pdf] Error 1
+make: *** [paper] Error 2
+E.....................Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/64-multi-stage-games-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/64-multi-stage-games-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/64-multi-stage-games-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/64-multi-stage-games-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/65-multi-censored-learning-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/65-multi-censored-learning-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/65-multi-censored-learning-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/65-multi-censored-learning-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/66-multi-repeated-learning-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/66-multi-repeated-learning-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/66-multi-repeated-learning-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/66-multi-repeated-learning-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/67-multi-monitor-coverage-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/67-multi-monitor-coverage-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/67-multi-monitor-coverage-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/67-multi-monitor-coverage-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/68-multi-audit-selection-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/68-multi-audit-selection-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/68-multi-audit-selection-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/68-multi-audit-selection-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/69-multi-coupled-learning-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/69-multi-coupled-learning-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/69-multi-coupled-learning-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/69-multi-coupled-learning-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/70-multi-safe-screen-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/70-multi-safe-screen-99991.json
+Wrote /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/70-multi-safe-screen-99991.dat and /var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmpev4s88jx/70-multi-safe-screen-99991.json
+..
+======================================================================
+ERROR: test_plotting_backends (test_makefile.MakefileTests.test_plotting_backends) (backend='FISH')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateV/B_44ef53e_fullsuite/tests/test_makefile.py", line 47, in test_plotting_backends
+    subprocess.run(['make', target, f'{backend}={mock}'],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   cwd=root, env=env, check=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['make', 'results/figures/56-canonical-directional-weights.pdf', 'FISH=/var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmphm7aky3g/mock-plotter'] returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_plotting_backends (test_makefile.MakefileTests.test_plotting_backends) (backend='PLOTTER')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateV/B_44ef53e_fullsuite/tests/test_makefile.py", line 47, in test_plotting_backends
+    subprocess.run(['make', target, f'{backend}={mock}'],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   cwd=root, env=env, check=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['make', 'results/figures/56-canonical-directional-weights.pdf', 'PLOTTER=/var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmphm7aky3g/mock-plotter'] returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_plotting_backends (test_makefile.MakefileTests.test_plotting_backends)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/644672273264/scratch/gateV/B_44ef53e_fullsuite/tests/test_makefile.py", line 54, in test_plotting_backends
+    subprocess.run(['make', 'paper', f'PLOTTER={mock}'], cwd=root, env=env, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['make', 'paper', 'PLOTTER=/var/folders/c3/nn_3_8kj7rb2lpssr2nz0d0c0000gn/T/tmphm7aky3g/mock-plotter'] returned non-zero exit status 2.
+
+----------------------------------------------------------------------
+Ran 40 tests in 28.933s
+
+FAILED (errors=3)
+real 29.58
+user 26.76
+sys 1.97

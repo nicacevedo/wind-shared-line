@@ -1,0 +1,173 @@
+# Gate P command log (host: macOS 26.6 arm64; started 2026-12-09 00:04:31)
+# Scratch: /private/tmp/claude-501/s/644672273264/scratch/gateP ; per-command output under logs/
+
+### [01_archive_hash] 2026-12-09 00:04:36
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP
+cmd: shasum -a 256 '/Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/prototype/Wargame_Prototype.zip'; stat -f '%z bytes' '/Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/prototype/Wargame_Prototype.zip'
+exit: 0   duration_s: 0.1   output: logs/01_archive_hash.log
+
+### [02_unzip] 2026-12-09 00:04:36
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP
+cmd: unzip -q '/Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/prototype/Wargame_Prototype.zip' && ls -la && find Wargame_Prototype -type f | wc -l
+exit: 0   duration_s: 0.2   output: logs/02_unzip.log
+
+### [03_sha256sums] 2026-12-09 00:04:41
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: shasum -a 256 -c SHA256SUMS > /tmp/x_unused 2>&1; shasum -a 256 -c SHA256SUMS 2>&1 | tee sha_out.txt >/dev/null; echo OK_count=$(grep -c ': OK$' sha_out.txt); echo FAILED_count=$(grep -c 'FAILED' sha_out.txt); echo lines_in_SHA256SUMS=$(wc -l < SHA256SUMS); echo files_on_disk_excl_SHA256SUMS_and_sha_out=$(find . -type f ! -name SHA256SUMS ! -name sha_out.txt | wc -l); grep -v ': OK$' sha_out.txt | head; rm sha_out.txt
+exit: 0   duration_s: 0.2   output: logs/03_sha256sums.log
+
+### [04_run_smoke_fresh] 2026-12-09 00:06:04
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: PYTHON=/Users/nacevedo/miniconda3/envs/data-center-jupyter/bin/python3.13 PIP_LOG=/Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/return_to_chatgpt/verification_logs/gate_P/logs/04_pip_verbose.log bash run_smoke.sh
+exit: 0   duration_s: 63.2   output: logs/04_run_smoke_fresh.log
+
+### [09a_grep_abs_paths] 2026-12-09 00:06:10
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: grep -rIl --exclude-dir=smoke_out --exclude-dir=__pycache__ '/Users/' . | sort; echo '--- count of matching lines per file:'; grep -rIc --exclude-dir=smoke_out --exclude-dir=__pycache__ '/Users/' . | grep -v ':0$' | sort; echo '--- distinct /Users/<name> prefixes:'; grep -rIoh --exclude-dir=smoke_out --exclude-dir=__pycache__ '/Users/[A-Za-z0-9._-]*' . | sort | uniq -c; echo '--- other home/tmp paths:'; grep -rIoh --exclude-dir=smoke_out --exclude-dir=__pycache__ -E '/home/[A-Za-z0-9._-]+|/private/(tmp|var)/[A-Za-z0-9._/-]{0,40}|/var/folders/[A-Za-z0-9._/-]{0,30}|C:\\Users\\[A-Za-z0-9._-]+' . | sort | uniq -c | head -20; echo '--- binary files containing /Users/:'; grep -rl --exclude-dir=smoke_out --exclude-dir=__pycache__ '/Users/' . | while read f; do grep -Iq . "$f" || echo "$f"; done
+exit: 0   duration_s: 0.8   output: logs/09a_grep_abs_paths.log
+
+### [10_g3_help] 2026-12-09 00:07:02
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --help
+exit: 0   duration_s: 0.0   output: logs/10_g3_help.log
+
+### [11_g3_reps1] 2026-12-09 00:07:02
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --policy belief --defense D2 --scenario stationary --reps 1 --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r1 && wc -l /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r1/episodes.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r1/trace.csv && cat /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r1/episodes.csv && head -4 /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r1/trace.csv
+exit: 0   duration_s: 0.0   output: logs/11_g3_reps1.log
+
+### [12_g3_reps5] 2026-12-09 00:07:02
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --policy belief --defense D2 --scenario stationary --reps 5 --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r5 && wc -l /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r5/episodes.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r5/trace.csv
+exit: 0   duration_s: 0.1   output: logs/12_g3_reps5.log
+
+### [13_g3_D2_reps100] 2026-12-09 00:07:03
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --policy belief --defense D2 --scenario stationary --reps 100 --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/d2
+exit: 0   duration_s: 0.5   output: logs/13_g3_D2_reps100.log
+
+### [14_g3_D0_reps100] 2026-12-09 00:07:04
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --policy belief --defense D0 --scenario stationary --reps 100 --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/d0
+exit: 0   duration_s: 0.5   output: logs/14_g3_D0_reps100.log
+
+### [15_cmp_B74_D2] 2026-12-09 00:07:09
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/g3
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I /private/tmp/claude-501/s/644672273264/scratchpad/bin/cmp_b74.py /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/d2 /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_59fbe09/results/multi-generator/74-fleet-resilience-summary.json belief D2 stationary
+exit: 1   duration_s: 0.0   output: logs/15_cmp_B74_D2.log
+
+### [16_cmp_B74_D0] 2026-12-09 00:07:09
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/g3
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I /private/tmp/claude-501/s/644672273264/scratchpad/bin/cmp_b74.py /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/d0 /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_59fbe09/results/multi-generator/74-fleet-resilience-summary.json belief D0 stationary
+exit: 1   duration_s: 0.0   output: logs/16_cmp_B74_D0.log
+
+### [17_sweep_B74_all_arms] 2026-12-09 00:07:51
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /Users/nacevedo/miniconda3/envs/data-center-jupyter/bin/python3 -I /private/tmp/claude-501/s/644672273264/scratchpad/bin/sweep_fleet.py /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/sweep /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/return_to_chatgpt/verification_logs/gate_P/fleet_wrapper_vs_B74_arms.csv 74
+exit: 0   duration_s: 16.2   output: logs/17_sweep_B74_all_arms.log
+
+### [18_sweep_B71_to_B78_all_arms] 2026-12-09 00:09:02
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /Users/nacevedo/miniconda3/envs/data-center-jupyter/bin/python3 -I /private/tmp/claude-501/s/644672273264/scratchpad/bin/sweep_fleet.py /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/sweepall /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/return_to_chatgpt/verification_logs/gate_P/fleet_wrapper_vs_B71-78_all_arms.csv
+exit: 0   duration_s: 63.9   output: logs/18_sweep_B71_to_B78_all_arms.log
+
+# note: logs/17 wrote fleet_wrapper_vs_B74_arms.csv; it was deleted as a strict subset of fleet_wrapper_vs_B71-78_all_arms.csv written by [18].
+
+### [19_determinism_same_seed_twice] 2026-12-09 00:09:15
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: for i in 1 2; do /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --policy q --defense D3 --scenario shift --horizon 40 --budget 60 --fine 900 --reps 7 --seed 12345 --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det$i > /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det$i.stdout || exit 1; done; cmp /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det1/episodes.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det2/episodes.csv && cmp /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det1/trace.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det2/trace.csv && echo 'episodes.csv and trace.csv byte-identical across two runs' && shasum -a 256 /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det1/*.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det2/*.csv; for i in 1 2; do /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --reps 100 --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det100_$i >/dev/null || exit 1; done; cmp /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det100_1/episodes.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det100_2/episodes.csv && cmp /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det100_1/trace.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det100_2/trace.csv && echo '100-rep default arm also byte-identical'
+exit: 0   duration_s: 1.2   output: logs/19_determinism_same_seed_twice.log
+
+### [20_rep_offset_and_seed] 2026-12-09 00:09:15
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --reps 5 --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r5b >/dev/null && /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --rep 3 --reps 1 --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/rep3 >/dev/null && diff <(sed -n '5p' /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r5b/episodes.csv) <(sed -n '2p' /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/rep3/episodes.csv) && echo 'rep 3 row identical to row 3 of 5-rep batch' && diff <(grep '^3,' /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r5b/trace.csv) <(tail -n +2 /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/rep3/trace.csv) && echo 'rep 3 trace identical'; /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py --reps 5 --seed 1 --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/seed1 && (cmp -s /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/seed1/episodes.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r5b/episodes.csv && echo 'UNEXPECTED: different seed gave same output' || echo 'different seed gives different output (expected)')
+exit: 0   duration_s: 0.1   output: logs/20_rep_offset_and_seed.log
+
+### [21_invalid_arguments] 2026-12-09 00:09:25
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: bash /private/tmp/claude-501/s/644672273264/scratchpad/bin/invalid.sh /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/invalid
+exit: 0   duration_s: 0.5   output: logs/21_invalid_arguments.log
+
+### [22_assert_sites] 2026-12-09 00:09:31
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: for a in '--budget 200' '--budget -1' '--horizon -5' '--reps 0' '--horizon 0'; do echo "== $a"; /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I examples/fleet_episode.py $a --out /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/invalid/x 2>&1 | grep -A1 'fleet.py\|fleet_episode.py' | tail -2; done
+exit: 0   duration_s: 0.1   output: logs/22_assert_sites.log
+
+### [23_cmp_path_vs_fresh_B74_dat] 2026-12-09 00:09:55
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/g3
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I /private/tmp/claude-501/s/644672273264/scratchpad/bin/cmp_path.py /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/d2/trace.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/fleet/74-fleet-resilience.dat 6 && /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I /private/tmp/claude-501/s/644672273264/scratchpad/bin/cmp_path.py /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/d0/trace.csv /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/fleet/74-fleet-resilience.dat 4
+exit: 0   duration_s: 0.1   output: logs/23_cmp_path_vs_fresh_B74_dat.log
+
+### [24_B_unittest] 2026-12-09 00:10:42
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/B_copy
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -m unittest discover -s tests -v
+exit: 1   duration_s: 38.6   output: logs/24_B_unittest.log
+
+### [25_B_makefile_test_realpath_tmpdir] 2026-12-09 00:11:02
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/B_copy
+cmd: TMPDIR=/private/tmp/claude-501/s/644672273264/scratch/gateP/tmpdir_real /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -m unittest -v tests.test_makefile
+exit: 0   duration_s: 0.5   output: logs/25_B_makefile_test_realpath_tmpdir.log
+
+### [26_readme_g1_one_day] 2026-12-09 00:11:25
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I course_package/scripts/A_matched_benchmark.py --upstream repos/A_2c542f3 --out out/g1 --limit 1 --workers 1 && ls out/g1 && wc -l out/g1/*.csv && head -3 out/g1/owner_day.csv
+exit: 0   duration_s: 5.4   output: logs/26_readme_g1_one_day.log
+
+### [27_readme_g2_b41] 2026-12-09 00:11:26
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_eb7beea
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python experiments/41-historical-sequential-budget.py --input-dir ../../inputs/B_historical_prepared --runs 100 --seed 20261207 --output ../../out/41.dat && head -5 ../../out/41.dat && diff <(grep -v '^# *numpy\|version' ../../out/41.dat) <(grep -v '^# *numpy\|version' ../../course_package/results/B_historical/41-historical-sequential-budget.dat) && echo 'B41 identical to saved (version lines excluded)'
+exit: 1   duration_s: 0.7   output: logs/27_readme_g2_b41.log
+
+### [28_demo_claims_check] 2026-12-09 00:11:26
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python -I verification/scripts/verify_claims.py --cf course_package --a repos/A_2c542f3 --a-w1 repos/A_e98a794 --b59 repos/B_59fbe09 --b55 repos/B_3460693 --logs verification/logs/runs --evidence verification/evidence --fig-csv report/fleet74_paired.csv --out demo/claims.csv
+exit: 1   duration_s: 0.3   output: logs/28_demo_claims_check.log
+
+### [27b_readme_g2_b41_diff] 2026-12-09 00:11:37
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: diff <(grep -v '^# script=' out/41.dat) <(grep -v '^# script=' course_package/results/B_historical/41-historical-sequential-budget.dat) && echo 'B41 rerun identical to saved apart from the # script= version line'
+exit: 0   duration_s: 0.0   output: logs/27b_readme_g2_b41_diff.log
+
+### [29_demo_full_sequence_in_order] 2026-12-09 00:11:39
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: PY=smoke_out/venvA/bin/python; $PY -I course_package/scripts/demo_trace.py --day 2025-04-15 --regime switch > /dev/null && echo 'step1 ok' && $PY -I examples/fleet_episode.py --policy belief --defense D0 --scenario stationary --reps 100 --out demo/d0 && $PY -I examples/fleet_episode.py --policy belief --defense D2 --scenario stationary --reps 100 --out demo/d2 && $PY -I verification/scripts/verify_claims.py --cf course_package --a repos/A_2c542f3 --a-w1 repos/A_e98a794 --b59 repos/B_59fbe09 --b55 repos/B_3460693 --logs verification/logs/runs --evidence verification/evidence --fig-csv report/fleet74_paired.csv --out demo/claims.csv
+exit: 0   duration_s: 2.0   output: logs/29_demo_full_sequence_in_order.log
+
+### [30_A_script_without_PYTHONPATH] 2026-12-09 00:11:46
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/A_copy
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python code/scripts/violation_summary.py
+exit: 0   duration_s: 0.3   output: logs/30_A_script_without_PYTHONPATH.log
+
+### [31_A_script_with_PYTHONPATH] 2026-12-09 00:11:47
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/A_copy
+cmd: PYTHONPATH=code /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python code/scripts/violation_summary.py && diff -r results /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/A_2c542f3/results && echo 'diff -r results: no change'
+exit: 0   duration_s: 0.3   output: logs/31_A_script_with_PYTHONPATH.log
+
+### [32_A_opponent_learning_without_PYTHONPATH] 2026-12-09 00:11:53
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/A_copy
+cmd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python code/scripts/opponent_learning.py
+exit: 1   duration_s: 0.2   output: logs/32_A_opponent_learning_without_PYTHONPATH.log
+
+### [33_comment_density] 2026-12-09 00:12:16
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: /Users/nacevedo/miniconda3/envs/data-center-jupyter/bin/python3 -I /private/tmp/claude-501/s/644672273264/scratchpad/bin/comment_density.py $(ls /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_59fbe09/simulation/multi-generator/fleet.py /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_59fbe09/simulation/multi-generator/random_stream.py /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/B_59fbe09/simulation/multi-generator/fleet_runner.py /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/examples/fleet_episode.py /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/A_2c542f3/code/wargame/*/*.py /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/repos/A_2c542f3/code/scripts/*.py /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/course_package/scripts/*.py | grep -v __init__)
+exit: 0   duration_s: 0.1   output: logs/33_comment_density.log
+
+### [09b_grep_tmp_paths_and_secrets] 2026-12-09 00:12:34
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: echo '--- files with /private/tmp/claude-* or /var/folders paths:'; grep -rIc --exclude-dir=smoke_out --exclude-dir=out --exclude-dir=demo --exclude-dir=__pycache__ -E '/private/tmp/claude-|/var/folders/' . | grep -v ':0$' | sort; echo '--- token/secret patterns (case-insensitive):'; grep -rInE --exclude-dir=smoke_out --exclude-dir=out --exclude-dir=demo --exclude-dir=__pycache__ 'ghp_[A-Za-z0-9]{20,}|github_pat_|gho_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-|BEGIN [A-Z ]*PRIVATE KEY|WLSACCESSID|WLSSECRET|LICENSEID|api[_-]?key *[:=]|secret *[:=]|password *[:=]|passwd|bearer [A-Za-z0-9._-]{20,}' . | cut -c1-200 | head -20; echo '--- license/credential-like files:'; find . \( -path ./smoke_out -o -path ./out -o -path ./demo \) -prune -o -type f \( -iname '*.lic' -o -iname '.env*' -o -iname '*credential*' -o -iname '*secret*' -o -iname 'id_rsa*' -o -iname '*.pem' -o -iname '*.key' -o -name '.DS_Store' \) -print; echo '--- email addresses:'; grep -rIhoE --exclude-dir=smoke_out --exclude-dir=out --exclude-dir=demo '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' . | sort | uniq -c | sort -rn | head; echo '--- hostnames/usernames in logs (nacevedo outside /Users):'; grep -rIc --exclude-dir=smoke_out --exclude-dir=out --exclude-dir=demo 'nacevedo' . | grep -v ':0$' | sort
+exit: 0   duration_s: 1.7   output: logs/09b_grep_tmp_paths_and_secrets.log
+
+### [34_sha256sums_after_all_runs] 2026-12-09 00:12:57
+cwd: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype
+cmd: shasum -a 256 -c SHA256SUMS 2>&1 > /private/tmp/claude-501/s/644672273264/scratch/gateP/sha_after.txt; echo OK_count=$(grep -c ': OK$' /private/tmp/claude-501/s/644672273264/scratch/gateP/sha_after.txt); echo FAILED_count=$(grep -c 'FAILED' /private/tmp/claude-501/s/644672273264/scratch/gateP/sha_after.txt); echo 'new paths not in SHA256SUMS (excluding __pycache__):'; comm -13 <(awk '{print $2}' SHA256SUMS | sort) <(find . -type f ! -name SHA256SUMS ! -path '*/__pycache__/*' | sed 's|^\./||' | sort) | cut -d/ -f1 | sort | uniq -c
+exit: 0   duration_s: 0.4   output: logs/34_sha256sums_after_all_runs.log
+
+# ---- Annotations on non-zero exits (added after the runs) ----
+# [15],[16] exit 1: bug in MY comparison script (cmp_b74.py expected a 'path' key; committed summaries omit the time path).
+#           All 12 scalar fields printed before the crash matched B74 exactly. Superseded by [17]/[18] (all fields, all arms) and [23] (per-window path vs fresh .dat).
+# [24]      exit 1: genuine. B unittest: Ran 36, errors=3 (all subtests of test_makefile.MakefileTests.test_plotting_backends). Root cause probed in [25].
+# [27]      exit 1: bug in MY diff filter (did not drop the '# script=... numpy=' header). Superseded by [27b]: identical apart from that line.
+# [28]      exit 1: genuine but order-dependent. DEMO.md step 3 run on its own fails (verify_claims.py does not create demo/). In documented order ([29]) it passes.
+# [32]      exit 1: expected; demonstrates COURSE_README's A-script command without PYTHONPATH=code fails (ModuleNotFoundError: wargame).
+# Helper scripts used: scripts/ (rec.sh logger, sweep_fleet.py, cmp_b74.py, cmp_path.py, invalid.sh, comment_density.py). Interpreter for wrapper runs: smoke_out/venvA/bin/python (built by run_smoke.sh).

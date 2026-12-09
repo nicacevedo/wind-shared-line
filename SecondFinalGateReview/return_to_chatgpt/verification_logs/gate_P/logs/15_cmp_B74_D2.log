@@ -1,0 +1,19 @@
+B74 summary runs=100 seed=20261210; arm id=6 belief/D2/stationary H=50 B=50 F=1200
+wrapper: runs=100 H=50
+  raw          wrapper=30383.447204902273           B74=30383.447204902273           exact=True |diff|=0.0
+  unrecovered  wrapper=26277.553848540803           B74=26277.553848540803           exact=True |diff|=0.0
+  net          wrapper=-10462.47779497213           B74=-10462.47779497213           exact=True |diff|=0.0
+  audits       wrapper=50.0                         B74=50                           exact=True |diff|=0.0
+  unused       wrapper=36.85712607121342            B74=36.85712607121342            exact=True |diff|=0.0
+  distortion   wrapper=488.8598883921993            B74=488.8598883921993            exact=True |diff|=0.0
+  surplus      wrapper=218743.971771224             B74=218743.971771224             exact=True |diff|=0.0
+  violation    wrapper=0.4172                       B74=0.4172                       exact=True |diff|=0.0
+  over         wrapper=0.22138                      B74=0.22138                      exact=True |diff|=0.0
+  under        wrapper=0.0257                       B74=0.0257                       exact=True |diff|=0.0
+  mixed        wrapper=0.17012                      B74=0.17012                      exact=True |diff|=0.0
+  p95          wrapper=30749.91206734004            B74=30749.91206734004            exact=True |diff|=0.0
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/644672273264/scratchpad/bin/cmp_b74.py", line 45, in <module>
+    mx = max(abs(a - b) for p, q in zip(path, s["path"]) for a, b in zip(p, q))
+                                              ~^^^^^^^^
+KeyError: 'path'

@@ -1,0 +1,20 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+warning: report_candidate.tex:254: Underfull \hbox (badness 10000) in paragraph at lines 253--254
+warning: report_candidate.tex:257: Underfull \hbox (badness 7451) in paragraph at lines 256--257
+warning: report_candidate.tex:260: Underfull \hbox (badness 2573) in paragraph at lines 259--260
+warning: report_candidate.tex:263: Underfull \hbox (badness 2073) in paragraph at lines 262--263
+warning: report_candidate.tex:267: Underfull \hbox (badness 10000) in paragraph at lines 266--267
+warning: report_candidate.tex:268: Underfull \hbox (badness 10000) in paragraph at lines 267--268
+note: Rerunning TeX because "ext.aux" changed ...
+warning: report_candidate.tex:254: Underfull \hbox (badness 10000) in paragraph at lines 253--254
+warning: report_candidate.tex:257: Underfull \hbox (badness 7451) in paragraph at lines 256--257
+warning: report_candidate.tex:260: Underfull \hbox (badness 2573) in paragraph at lines 259--260
+warning: report_candidate.tex:263: Underfull \hbox (badness 2073) in paragraph at lines 262--263
+warning: report_candidate.tex:267: Underfull \hbox (badness 10000) in paragraph at lines 266--267
+warning: report_candidate.tex:268: Underfull \hbox (badness 10000) in paragraph at lines 267--268
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `ext.log` (19.3818359375 KiB)
+note: Writing `ext.pdf` (160.173828125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

@@ -1,0 +1,18 @@
+building venvA from course_package/env/requirements_A_py313.txt with /Users/nacevedo/miniconda3/envs/data-center-jupyter/bin/python3.13 ...
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvA/bin/python3.13 -m pip install --upgrade pip
+building venvF from course_package/env/requirements_figures_py313.txt with /Users/nacevedo/miniconda3/envs/data-center-jupyter/bin/python3.13 ...
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/venvF/bin/python3.13 -m pip install --upgrade pip
+PASS  1_A_tests                      22s  23 passed, 7 warnings in 21.62s
+PASS  2_benchmark_2days               8s  PASS smoke benchmark: 40 owner-day rows matched (expected 40); max |diff| 0
+PASS  3_demo_trace                    0s    23    69.44    55.26  exact   0.738     0.794
+PASS  4_course_tests                  4s  OK
+PASS  5_game2_historical              2s  PASS Game 2 experiments 39/41/45 vs saved outputs: 0/3 byte-identical, 3/3 identical except the recorded numpy/scipy version line
+PASS  6_fleet_74                     11s  PASS fleet experiment 74: fingerprint dbc35e15, reference dbc35e15
+PASS  7_report_figure                 0s  figure data identical to report/fleet74_paired.csv
+PASS  8_claims                        1s  116 claim rows; 116 pass; 0 mismatch
+PASS  9_fleet_single_episode          0s  wrote /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/fleet_episode/episodes.csv and /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/fleet_episode/trace.csv
+smoke test: 9 passed, 0 failed (logs in /private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out)

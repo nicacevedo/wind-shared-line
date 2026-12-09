@@ -1,0 +1,92 @@
+           0  covered  
+        0.03  covered  
+          .1  covered  probability .1 / initial estimate
+          .2  covered  EMA weight .2
+       .2023  covered  DOI fragment j.ijindorg.2023
+        0.48  covered  
+        0.49  covered  
+          .8  covered  EMA weight .8
+           1  covered  counts/labels
+        1.15  covered  
+           2  covered  counts/labels
+        2.42  covered  
+           3  covered  lecture/section numbers
+        3.57  covered  
+        4.72  covered  
+           5  covered  +/-5 MW offsets
+         5.4  covered  
+        5.85  covered  
+         7.0  covered  
+        7.02  covered  
+         7.1  covered  
+           8  covered  
+        8.19  covered  
+     10.1016  covered  DOI prefix
+        10.5  covered  
+       10.54  covered  
+        11.7  covered  
+        11.8  covered  
+          12  covered  month
+          13  covered  Lectures 13-15
+          15  covered  Lectures 13-15
+          18  covered  Lecture 18
+        19.4  covered  
+        19.5  covered  
+        19.9  covered  
+          20  covered  window numbers
+       20.31  covered  
+       20.44  covered  
+          21  covered  window blocks
+          22  covered  
+          23  covered  
+        23.0  covered  
+          25  covered  window 25
+          26  covered  switch window 26
+        26.4  covered  
+        26.6  covered  
+       27.46  covered  
+        29.0  covered  
+        41.5  covered  
+          50  covered  windows/audits
+          51  covered  window block 51-100
+          53  covered  
+          59  covered  
+        62.3  covered  
+        63.3  covered  
+        64.3  covered  
+          71  covered  experiments 71-78
+        73.8  covered  
+          75  covered  
+          78  covered  experiments 71-78
+          85  covered  
+          88  covered  
+          89  covered  journal volume
+          90  covered  derated capacity 90 MW
+          94  covered  
+          95  covered  
+          96  covered  
+        99.1  covered  
+         100  covered  seeds/windows
+         104  covered  
+         121  covered  
+       127.2  covered  
+         149  covered  
+         630  covered  
+        2023  covered  citation year
+        2867  covered  
+        3573  covered  
+        4144  covered  
+        4279  covered  
+        4734  covered  
+        4898  covered  
+        5325  covered  
+        5474  covered  
+       10750  covered  
+       12130  covered  
+       12380  covered  
+       12500  covered  
+       13100  covered  episodes in equivalence check
+       24317  covered  
+       62804  covered  
+      102947  covered  article number
+new numeric tokens: 91; not covered: 0 []

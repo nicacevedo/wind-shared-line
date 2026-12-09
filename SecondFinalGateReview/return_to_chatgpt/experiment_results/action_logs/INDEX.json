@@ -1,0 +1,90 @@
+[
+ {
+  "stem": "B74_stationary_D2_belief_rep0",
+  "arm": [
+   "belief",
+   "D2",
+   "stationary",
+   50,
+   50,
+   1200
+  ],
+  "rep": 0,
+  "seed": 20261210,
+  "note": "B74 stationary, D2, belief learners, first seed",
+  "owner_rows": 500,
+  "window_rows": 50,
+  "equals_unmodified_engine": true,
+  "episode_unrecovered": 24706.017930427322,
+  "episode_raw": 28431.405409574432,
+  "episode_violations": 198.0,
+  "episode_audits": 50.0,
+  "episode_unused_mwh": 60.49415230748261
+ },
+ {
+  "stem": "B74_stationary_D0_belief_rep0",
+  "arm": [
+   "belief",
+   "D0",
+   "stationary",
+   50,
+   50,
+   1200
+  ],
+  "rep": 0,
+  "seed": 20261210,
+  "note": "B74 stationary, D0, same seed (paired with D2 file)",
+  "owner_rows": 500,
+  "window_rows": 50,
+  "equals_unmodified_engine": true,
+  "episode_unrecovered": 36770.82042433368,
+  "episode_raw": 40371.21828800355,
+  "episode_violations": 279.0,
+  "episode_audits": 50.0,
+  "episode_unused_mwh": 50.17188977755879
+ },
+ {
+  "stem": "B74_nominal_D2_truth_rep0",
+  "arm": [
+   "truth",
+   "D2",
+   "stationary",
+   50,
+   50,
+   1200
+  ],
+  "rep": 0,
+  "seed": 20261210,
+  "note": "B74 nominal honest, D2, same seed",
+  "owner_rows": 500,
+  "window_rows": 50,
+  "equals_unmodified_engine": true,
+  "episode_unrecovered": 0.0,
+  "episode_raw": 0.0,
+  "episode_violations": 0.0,
+  "episode_audits": 50.0,
+  "episode_unused_mwh": 4.263256414560601e-14
+ },
+ {
+  "stem": "B77_switch_belief_rep0",
+  "arm": [
+   "belief",
+   "D0",
+   "defense-switch",
+   50,
+   50,
+   1200
+  ],
+  "rep": 0,
+  "seed": 20261210,
+  "note": "B77 D0 to D2 at window 26, belief learners",
+  "owner_rows": 500,
+  "window_rows": 50,
+  "equals_unmodified_engine": true,
+  "episode_unrecovered": 29427.51235386291,
+  "episode_raw": 33159.059016947656,
+  "episode_violations": 228.0,
+  "episode_audits": 50.0,
+  "episode_unused_mwh": 43.852023418555774
+ }
+]

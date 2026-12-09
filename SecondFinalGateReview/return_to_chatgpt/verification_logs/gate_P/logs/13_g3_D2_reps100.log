@@ -1,0 +1,3 @@
+arm ('belief', 'D2', 'stationary', 50, 50, 1200), 100 replication(s) from rep 0, seed 20261210
+mean unrecovered gain $26,278/episode; violation rate 41.7%; audits 50.0; unused feasible export 36.9 MWh
+wrote /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/d2/episodes.csv and /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/d2/trace.csv

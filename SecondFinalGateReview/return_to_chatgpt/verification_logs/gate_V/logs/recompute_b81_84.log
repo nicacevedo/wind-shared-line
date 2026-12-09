@@ -1,0 +1,19 @@
+JSON runs/seed 100 20261210 | hours 480
+JSON83 belief D0 120 exposure 9072.10939705649 audits 120.0
+JSON83 belief D2 120 exposure 7189.318076703857 audits 120.0
+JSON83 belief omnibus 120 exposure 7070.71377411247 audits 120.0
+JSON82 same arms 9072.10939705649 7189.318076703857
+JSON82 contrast D0-D2 [1882.79132035263, 1540.7713648850613, 2224.8112758201987]
+JSON83 contrast D2-D0 [-1882.79132035263, -2224.8112758201987, -1540.7713648850613]
+difference of JSON means 1882.791320352634
+DAT83 id 6 D0: block0 exposure np.float64(9072.109397) audits np.float64(120.0); block1 n_days=20 sum day exposure np.float64(9072.109397299999) sum day audits np.float64(119.99999999999999)
+DAT83 id 7 omnibus: block0 exposure np.float64(7070.713774) audits np.float64(120.0); block1 n_days=20 sum day exposure np.float64(7070.713774739999) sum day audits np.float64(119.99999999999999)
+DAT83 id 9 D2: block0 exposure np.float64(7189.318077) audits np.float64(120.0); block1 n_days=20 sum day exposure np.float64(7189.31807659) sum day audits np.float64(119.99999999999999)
+windows H 240 owners 5 intervals/window 2 hours 480 owner-windows 1200
+rerun D0: mean exposure np.float64(9072.10939705649); audits per replication min/max 120.0/120.0; reps 100
+rerun D2: mean exposure np.float64(7189.318076703859); audits per replication min/max 120.0/120.0; reps 100
+rerun omnibus: mean exposure np.float64(7070.7137741124725); audits per replication min/max 120.0/120.0; reps 100
+paired D0-D2 per-replication: mean np.float64(1882.79132035263) SE np.float64(174.49997727937176) normal 95% np.float64(1540.7713648850613) np.float64(2224.8112758201987)
+t-interval (df=99) for comparison np.float64(1536.545507383456) np.float64(2229.037133321804)
+percentile bootstrap (10,000, seed 6974) for comparison np.float64(1541.3991728810845) np.float64(2221.2224701850946)
+share of replications with D0>D2 0.85

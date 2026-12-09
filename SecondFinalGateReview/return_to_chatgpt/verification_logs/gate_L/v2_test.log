@@ -1,0 +1,76 @@
+# Fresh-unzip test of prototype/Wargame_Prototype_v2.zip (code/test_prototype_v2.sh), 2026-12-09 01:31 EST
+# PY_A, PY_F: Python 3.13.18 venvs built from course_package/env requirements in Gate P (venvF: matplotlib 3.10.8)
+## archive sha256 97093469731062d889681c3bd169b9d67709c391e0c0d3406892f3e04d75f70b
+## sha
+sha failures: 0
+## smoke
+PASS  1_A_tests                       3s  23 passed, 7 warnings in 3.01s
+PASS  2_benchmark_2days               5s  PASS smoke benchmark: 40 owner-day rows matched (expected 40); max |diff| 0
+PASS  3_demo_trace                    0s    23    69.44    55.26  exact   0.738     0.794
+PASS  4_course_tests                  1s  OK
+PASS  5_game2_historical              2s  PASS Game 2 experiments 39/41/45 vs saved outputs: 0/3 byte-identical, 3/3 identical except the recorded numpy/scipy version line
+PASS  6_fleet_74                     11s  PASS fleet experiment 74: fingerprint dbc35e15, reference dbc35e15
+PASS  7_report_figure                 0s  figure data identical to report/fleet74_paired.csv
+PASS  8_claims                        0s  116 claim rows; 116 pass; 0 mismatch
+PASS  9_fleet_single_episode          0s  wrote <work>/Wargame_Prototype/smoke_out/fleet_episode/episodes.csv and <work>/Wargame_Prototype/smoke_out/fleet_episode/trace.csv
+smoke test: 9 passed, 0 failed (logs in <work>/Wargame_Prototype/smoke_out)
+## gate2 L1-L4
+identical L1_L2/gate_experiments_summary.json
+identical L1_L2/L1_B72_blocks_by_seed.csv
+identical L1_L2/L2_B77_pre_post_by_seed.csv
+identical L3_L4/gate_experiments_summary.json
+identical L3_L4/L3_frozen_design_by_seed.csv
+identical L3_L4/L4_truth_disruption_by_seed.csv
+## action logs
+identical B74_nominal_D2_truth_rep0_owners.csv
+identical B74_nominal_D2_truth_rep0_windows.csv
+identical B74_stationary_D0_belief_rep0_owners.csv
+identical B74_stationary_D0_belief_rep0_windows.csv
+identical B74_stationary_D2_belief_rep0_owners.csv
+identical B74_stationary_D2_belief_rep0_windows.csv
+identical B77_switch_belief_rep0_owners.csv
+identical B77_switch_belief_rep0_windows.csv
+## figure data (L1, L2 per-window series; asserts identical pre-switch curves)
+identical L1_B72_H100_per_window.csv
+identical L2_B77_per_window.csv
+## dominance and nominal uniqueness
+cases 7200; weak-dominance failures 0; strictly better than both alternatives in 6260
+engine nash0 action = A[7] = (5, -5); nominal margins = (50, -15)
+nominal uniqueness: (1) -5 strictly best in negative-margin interval: True; (2) -5 strictly dominated in positive-margin interval: True; (3) +5 strictly beats 0 once -5 is eliminated: True
+=> unique no-audit stage equilibrium under nominal conditions: every owner reports (+5, -5)
+## B71 decomposition
+identical B71_deterrence_decomposition.csv
+## commented engine has the pinned syntax tree
+AST identical to pinned fleet.py; 89 comment lines; wrote out/gate2/fleet_commented.py
+identical fleet_commented.py
+## B81-84
+identical 81-historical-fleet-regimes.dat
+identical 81-historical-fleet-regimes.json
+identical 82-historical-fleet-learning.dat
+identical 82-historical-fleet-learning.json
+identical 83-historical-fleet-ranking.dat
+identical 83-historical-fleet-ranking.json
+identical 84-historical-fleet-certification.dat
+identical 84-historical-fleet-certification.json
+Ran 4 tests in 0.190s
+
+OK
+## fleet_episode argument validation
+--reps 0 -> --reps must be at least 1
+--horizon 0 -> --horizon must be at least 1 window
+--budget -1 -> --budget must be between 0 and 3 x horizon (at most 3 audits per window)
+--budget 151 -> --budget must be between 0 and 3 x horizon (at most 3 audits per window)
+--seed -1 -> --seed must be in [0, 2**32), as in the engine campaign()
+--rep -2 -> --rep must be non-negative
+--fine -5 -> --fine must be non-negative
+## equivalence (13,100 episodes) and claim recompute
+equivalence summary identical
+133 pass, 0 FAIL, 10 info
+claims csv identical
+## all checks passed
+
+# Dry run of code/finalize_prototype_report.sh with the report candidate standing in for the final PDF:
+input archive hashes ok
+output archive hashes ok (1368 files)
+report/report.pdf is the final report
+408a5b51f69e7ae0a3969fc6ef345e260ed941b9641415ecc9051eb3fea60ae5  <tmp>/test_final.zip

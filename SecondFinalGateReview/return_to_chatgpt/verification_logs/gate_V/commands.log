@@ -1,0 +1,73 @@
+# Gate V commands log (exact commands, cwd, exit codes). Scratch root: /private/tmp/claude-501/s/644672273264/scratch/gateV
+[2026-12-09T05:05:42Z -> 2026-12-09T05:05:43Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV/B_44ef53e
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -m unittest discover -s tests -p test_historical_fleet.py -v
+  exit=0 output=/private/tmp/claude-501/s/644672273264/scratch/gateV/logs/test_historical_fleet_44ef53e.log
+[2026-12-09T05:05:47Z -> 2026-12-09T05:05:59Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV/B_44ef53e
+  $ /usr/bin/time -p /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python simulation/run-all.py --historical-fleet-only --output-dir /private/tmp/claude-501/s/644672273264/scratch/gateV/rerun_out
+  exit=0 output=/private/tmp/claude-501/s/644672273264/scratch/gateV/logs/rerun_81_84.log
+[2026-12-09T05:06:34Z -> 2026-12-09T05:06:35Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/colocated-wind-storage-wargame/.venv/bin/python -I scripts/provenance_check.py /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/work/A_2c542f3/results/strategic_violations/hourly.csv /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/work/B_44ef53e/results/historical/five-farm-input.csv
+  exit=0 output=logs/provenance_check.log
+[2026-12-09T05:07:06Z -> 2026-12-09T05:07:07Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -I scripts/recompute_b81_84.py /private/tmp/claude-501/s/644672273264/scratch/gateV/B_44ef53e
+  exit=0 output=logs/recompute_b81_84.log
+[2026-12-09T05:07:48Z -> 2026-12-09T05:07:48Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/colocated-wind-storage-wargame/.venv/bin/python -I gate_scripts/number_coverage.py --tex /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/work/canonical_pkg/report.tex --claims /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/claims_verified.csv --out cov/number_coverage_canonical_raw.csv
+  exit=1 output=logs/number_coverage_canonical.log
+[2026-12-09T05:07:48Z -> 2026-12-09T05:07:48Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/colocated-wind-storage-wargame/.venv/bin/python -I gate_scripts/number_coverage.py --tex /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/report/report.tex --claims /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/claims_verified.csv --out cov/number_coverage_verified_baseline.csv
+  exit=0 output=logs/number_coverage_verified_baseline.log
+[2026-12-09T05:08:10Z -> 2026-12-09T05:08:10Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/colocated-wind-storage-wargame/.venv/bin/python -I scripts/delta_tokens.py gate_scripts/number_coverage.py /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/report/report.tex /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/work/canonical_pkg/report.tex /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/claims_verified.csv
+  exit=0 output=logs/delta_tokens.log
+[2026-12-09T05:08:31Z -> 2026-12-09T05:08:31Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/colocated-wind-storage-wargame/.venv/bin/python -I gate_scripts/number_coverage_pctfix.py --tex /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/work/canonical_pkg/report.tex --claims /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/claims_verified.csv --out cov/number_coverage_pctfix_canonical.csv
+  exit=1 output=logs/number_coverage_pctfix_canonical.log
+[2026-12-09T05:08:31Z -> 2026-12-09T05:08:31Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/colocated-wind-storage-wargame/.venv/bin/python -I gate_scripts/number_coverage_pctfix.py --tex /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/report/report.tex --claims /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/claims_verified.csv --out cov/number_coverage_pctfix_verified_baseline.csv
+  exit=1 output=logs/number_coverage_pctfix_verified_baseline.log
+[2026-12-09T05:08:52Z -> 2026-12-09T05:09:22Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV/B_44ef53e_fullsuite
+  $ /usr/bin/time -p /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -m unittest discover -s tests
+  exit=1 output=/private/tmp/claude-501/s/644672273264/scratch/gateV/logs/B_44ef53e_full_unittest.log
+[2026-12-09T05:10:25Z -> 2026-12-09T05:10:25Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -I scripts/appendix_check.py /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/work/B_44ef53e /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/work/B_59fbe09
+  exit=0 output=logs/appendix_check.log
+[2026-12-09T05:10:51Z -> 2026-12-09T05:10:52Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -I scripts/game3_spec_check.py /private/tmp/claude-501/s/644672273264/scratch/gateV/B_59fbe09
+  exit=0 output=logs/game3_spec_check.log
+[2026-12-09T05:11:02Z -> 2026-12-09T05:11:03Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV/compile
+  $ /opt/homebrew/bin/tectonic --keep-logs --keep-intermediates report.tex
+  exit=0 output=/private/tmp/claude-501/s/644672273264/scratch/gateV/logs/tectonic_compile.log
+[2026-12-09T05:12:16Z -> 2026-12-09T05:12:45Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV/B_59fbe09_fullsuite
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/wargame/.venv/bin/python -m unittest discover -s tests
+  exit=1 output=/private/tmp/claude-501/s/644672273264/scratch/gateV/logs/B_59fbe09_full_unittest.log
+[2026-12-09T05:12:53Z -> 2026-12-09T05:12:55Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ for u in https://ferc.gov/civil-penalties/all-civil-penalty-actions-2026 https://www.ferc.gov/civil-penalties/all-civil-penalty-actions-2026 https://github.com/subhamsaha1997/wargame/blob/44ef53e7cd064afaa2d4df8e918896f50980455c/docs/historical-fleet.md; do printf "%s %s\n" "$(curl -s -o /dev/null -L --max-time 25 -A "Mozilla/5.0 (generic link check)" -w "%{http_code} final=%{url_effective}" "$u")" "$u"; done
+  exit=0 output=logs/url_check_delta.log
+[2026-12-09T05:13:31Z -> 2026-12-09T05:13:31Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ /Users/nacevedo/Documents/Github/wind-shared-line/colocated-wind-storage-wargame/.venv/bin/python -I scripts/build_coverage_csv.py gate_scripts/number_coverage.py /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/report/report.tex /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/work/canonical_pkg/report.tex /Users/nacevedo/Documents/Github/wind-shared-line/AfterLocalRuns/final_gate/claims_verified.csv cov/number_coverage_canonical_raw.csv cov/number_coverage_pctfix_canonical.csv /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/return_to_chatgpt/verification_logs/gate_V/number_coverage_canonical.csv
+  exit=0 output=logs/build_coverage_csv.log
+[2026-12-09T05:14:48Z -> 2026-12-09T05:14:48Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ python3 -I scripts/write_delta_claims.py /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/return_to_chatgpt/verification_logs/gate_V/delta_claims.csv
+  exit=0 output=logs/write_delta_claims.log
+[2026-12-09T05:14:58Z -> 2026-12-09T05:14:58Z] cwd=/private/tmp/claude-501/s/644672273264/scratch/gateV
+  $ python3 -I scripts/write_delta_claims.py /Users/nacevedo/Documents/Github/wind-shared-line/SecondFinalGateReview/return_to_chatgpt/verification_logs/gate_V/delta_claims.csv
+  exit=0 output=logs/write_delta_claims.log
+
+# ---- Commands run directly (not via runlog.sh); all read-only on repos/originals. Exit codes as observed.
+[cwd=/Users/nacevedo/Documents/Github/wind-shared-line] diff AfterLocalRuns/final_gate/report/report.tex SecondFinalGateReview/work/canonical_pkg/report.tex   exit=1 (differences: lines 28,57,62,66,74 changed; 187-189 inserted; 228->231 changed; bib ferc changed + historicalfleet added; \ifdefined\ExtendedReport appendix input added)
+[cwd=same] shasum -a 256 SecondFinalGateReview/work/canonical_pkg/main.pdf   exit=0 -> 4d82e3f89aaf4d83dec0cfa21419b9a3b9e143e6b62fcb85c7085664e3b5968d
+[cwd=wargame] git cat-file -t 44ef53e7cd064afaa2d4df8e918896f50980455c; git branch -a --contains 44ef53e...   exit=0 (commit; on origin/main)
+[cwd=wargame] for f in <8 result files, five-farm-input.csv, historical_fleet.py, docs/historical-fleet.md, tests/test_historical_fleet.py>: git rev-parse 44ef53e:$f vs git hash-object work/B_44ef53e/$f   exit=0 (12/12 match)
+[cwd=wargame] git rev-parse 59fbe09:simulation/multi-generator/fleet.py vs git hash-object work/B_59fbe09/...   exit=0 (match a26ad194...); git diff --stat 59fbe09 44ef53e -- simulation/multi-generator   exit=0 (empty: unchanged)
+[cwd=colocated-wind-storage-wargame] git rev-parse 2c542f3:results/strategic_violations/hourly.csv; git hash-object work/A_2c542f3/results/strategic_violations/hourly.csv   exit=0 (both 5d431030a66cc16e9d7d990365958e01c0aced43)
+[cwd=colocated-wind-storage-wargame] git show e98a794:archive/docs/workshop1/report.md | grep ...   exit=0 (appendix A matrix: 14/14 values match lines 37-38)
+[cwd=scratch/gateV] cp -R work/B_44ef53e work/B_59fbe09 -> scratch (B_44ef53e, B_59fbe09, B_44ef53e_fullsuite, B_59fbe09_fullsuite); cp canonical_pkg/{report.tex,appendix.tex,fleet_paired.pdf} -> compile/   exit=0
+[cwd=scratch/gateV] cmp rerun_out/<f> B_44ef53e/results/<f> for 8 files; shasum -a 256   exit=0 (8/8 IDENTICAL)
+[cwd=scratch/gateV] cp gate_scripts/number_coverage.py gate_scripts/number_coverage_pctfix.py; one-line patch: comment regex (?m)%.*$ -> (?m)(?<!\\)%.*$   exit=0
+[cwd=scratch/gateV/compile] grep -n -i -E "undefined|multiply|Overfull|Output written" report.log   exit=0 -> only "Output written on report.xdv (9 pages)"; 7 Underfull hbox (bibliography lines 251-266)
+[cwd=scratch/gateV/compile] python3 -I ../scripts/pdfpages.py report.pdf canonical_pkg/main.pdf   exit=0 -> 9 page objects each; mdls kMDItemNumberOfPages main.pdf = 9
+[cwd=scratch/gateV] python3 -I scripts/pdf_stream_compare.py compile/report.pdf canonical_pkg/main.pdf   exit=0 -> streams differ (main.pdf produced by pdfTeX-1.40.26, scratch build by Tectonic 0.17.0/xdvipdfmx); no content-identity claim possible
+[cwd=any] python3/pandas checks: wind and price identical across the 3 cases of A hourly.csv (max abs diff 0.0)   exit=0
+[cwd=any] which pdflatex lualatex xelatex pdftotext pdfinfo   exit=1 (none installed)
+[cwd=any] import yaml in A .venv, B .venv, conda data-center-jupyter, /usr/bin/python3, /opt/homebrew/bin/python3   exit=1 (ModuleNotFoundError: yaml) -> verify_claims.py not run (see report)

@@ -1,0 +1,48 @@
+--- canonical/appendix.tex
++++ candidate/appendix.tex
+@@ -30,7 +30,7 @@
+ For the historical learning rule, equal likelihoods reduce the update to $b_{t+1}=.02+.96b_t$. Iteration gives $b_t=.5+(b_0-.5)(.96)^t$. Stabilization near the prior center therefore need not imply that an informative observation identified an opponent. The actual historical evidence is the paired observations and decision outcomes in section e, not this limiting calculation alone.
+ \clearpage
+ \section*{\color{ink} Appendix B. Additional historical-input fleet evidence}
+-\note{B81--84, commit \texttt{44ef53e}; checked-in JSON summaries, not an independent rerun in this review. These later experiments are not covered by the earlier prototype archive's reported verification.}
++\note{B81--84, commit \texttt{44ef53e}. Rerunning the snapshot included in the prototype archive reproduces all eight result files byte for byte, and its four historical-fleet tests pass.}
+ The extension replays 480 hours from April 11--30, 2025 for the five owners, using 240 two-hour windows and the original 156.95 MW export limit. HSL and West Hub prices are inputs; reports, reference errors and audit policies are simulated. There are 215 congested truthful hours and 42 negative-price hours. Experiments 82--84 use 100 paired realizations of stochastic channels on the same fixed trajectory, not 100 independent historical periods. Storage, congestion charges and endogenous market prices are absent. The model remains an academic reporting benchmark.\cite{historicalfleet}
+ \sub{Matched policy and resource comparison}
+ \begin{center}\small
+@@ -56,7 +56,10 @@
+ \sub{Coverage versus targeting}
+ At 240 audits and the \$1,200 fine, B84 reports that D3 certifies stage incentives in 64.58\% of windows on average and has exposure \$2,129, versus \$1,504 for D2 (paired additional exposure \$625, interval [\$442, \$807]). With a \$2,400 fine, D3 certifies 93.33\% of windows, not all. Certification depends on the public operating state and remaining resources, and does not imply that exploratory or forward-looking agents choose truth. In particular, the historical replay does not inherit the synthetic fleet's numerical gain bound. The historical and synthetic results differ in horizon, fleet size, capability representation and learner contexts; their absolute exposure values must not be compared as a causal effect of historical input data alone.
+ \sub{Reproduction reference}
+-The later extension's documentation identifies the tracked input \texttt{results/historical/five-farm-input.csv}, source A commit and input SHA-256. The commands are \texttt{python simulation/run-all.py --historical-fleet-only} and \texttt{python -m unittest discover -s tests -p test\_historical\_fleet.py -v}. Use the pinned B commit and a separate output directory to preserve original files. These commands are documented, not executed in the present review.
++The later extension's documentation identifies the tracked input \texttt{results/historical/five-farm-input.csv}, source A commit and input SHA-256. At the pinned B commit, with a separate output directory to preserve the original files, run
++\begin{itemize}\item \texttt{python simulation/run-all.py --historical-fleet-only}
++\item \texttt{python -m unittest discover -s tests -p test\_historical\_fleet.py -v}\end{itemize}
++Both were executed on the archived snapshot: the eight result files equal the committed ones byte for byte and the four tests pass.
+ \clearpage
+ \section*{\color{ink} Appendix C. Additional interpretation and sensitivity}
+ \sub{Why extra sensing can help}
+@@ -77,7 +80,7 @@
+ Rare&2.80&2.63&4.74--6.11\\
+ Alternative learner&3.79&3.16&3.66--4.93\\\bottomrule
+ \end{tabular}\end{center}
+-\note{Derived from B74's stored intervals (half-width multiplied by $\sqrt{100}/1.96$) and paired contrasts. Values are rounded; the main report retains the principal means and tails.}
++\note{Computed directly from the 100 seed-level episodes per arm, rerun with the pinned engine; they equal the values implied by B74's stored intervals. Values are rounded; the main report retains the principal means and tails.}
+ \sub{Interpreting the cost threshold}
+ The B78 two-condition mixture assumes nominal truth yields zero reporting exposure under both policies. It compares only the reported modeled exposure and audit count; an additional implementation cost would have to be added explicitly. The break-even threshold is conditional on the chosen scenario mixture and cannot be used as a calibrated investment cost. B55 measures observation power, not the dollar cost of sensing. The separate normalized diagnostic is a controlled cost sensitivity, not a monetization of the B55 sensing result.
+ \clearpage
+@@ -90,11 +93,12 @@
+ Learning / Q3--4 & A belief updating; B64--66 and B72 & A matched-belief scripts; B numbered controlled studies and fleet summaries\\
+ Attack and defense / Q5--7 & A modeled compliance and fault; B39/41/45 and B77 & A compliance and monitor records; B historical experiments and fleet runner\\
+ Resilient design / Q8--9 & B55, B74--76 and B78 & Pinned storage branch, fleet scripts and source tables\\
+-Additional transfer & B81--84 & Later B snapshot; separate historical-fleet runner\\\bottomrule
++Additional transfer & B81--84 & B snapshot \texttt{44ef53e} in the archive; historical-fleet runner\\
++Gate checks / Q3, Q6, Q7, Q9 & L1--L4: within-episode learning, defender switch, prespecified transfer, truthful disruption & \texttt{gate2/} folder of the archive\\\bottomrule
+ \end{tabularx}\end{center}
+-The course package provides a common entry point and the separately submitted prototype archive should contain pinned source, data, instructions, saved results and tests. The local team reports that A's 23 tests passed, its 18 outputs were reproduced byte-for-byte, the principal B experiments reproduced numerically, and the portable archive passed 9/9 smoke checks. Three B plotting tests fail due to a missing clean-checkout dataset. This is a known test limitation, not a reason to describe the entire regression suite as passing. The later B81--84 results have distinct provenance and require a separate snapshot or direct pinned public-repository reproduction.
++The separately submitted prototype archive contains pinned source, data, instructions, saved results and tests. Executed checks give: A's 23 tests pass; rerunning A's documented scripts reproduces its 18 committed result files byte for byte; a fresh unpack with newly built environments passes all 9 smoke checks; all 167 fleet arms of 71--78 (13,100 episodes) reproduce the committed summaries; and B81--84 and the L1--L4 outputs reproduce byte for byte. One B plotting test reports three errors on macOS (two backend subtests and its \texttt{make paper} step) because \texttt{/var} resolves to \texttt{/private/var}; it passes with \texttt{TMPDIR} set to a resolved path. No reported number depends on it, but the regression suite is not described as fully passing.
+ 
+-For the main fleet at \texttt{59fbe09}, B documents \texttt{python simulation/run-all.py --fleet-only}; individual numbered scripts can be selected for a single run. Set the output directory explicitly for reruns. The report figure uses stored B74 and B78 JSON, not a new simulation. To rebuild it from a checkout at that commit, use \texttt{python make\_figure.py --b-root PATH}. The course archive instructions should include the necessary A module path (\texttt{PYTHONPATH=code}) where applicable. The portable archive README, not the obsolete course-package command, is the entry point for the grader.
++For the main fleet at \texttt{59fbe09}, B documents \texttt{python simulation/run-all.py --fleet-only}; individual numbered scripts can be selected for a single run. Set the output directory explicitly for reruns. The report figure uses stored B74 and B78 JSON, not a new simulation. To rebuild it from a checkout at that commit, use \texttt{python make\_figure.py --b-root PATH}. The archive README gives A's scripts with the required module path (\texttt{PYTHONPATH=code}) and is the grader's entry point; it supersedes the older course-package command.
+ \sub{Limits and recommendations for use}
+ The course project demonstrates strategic interactions, adaptive learning, resource-constrained defense and information redesign at its stated scale. The strongest findings are matched comparisons, not universal guarantees. Real HSL and price data do not establish actual owner misconduct; physical reserve deficiency is not unserved load; monetary reporting gains and fees are not social damages; and no jointly optimized physical dispatch/reporting/monitoring equilibrium is claimed. The original and extended model versions are intentionally kept separate to make these boundaries reproducible.
+ 

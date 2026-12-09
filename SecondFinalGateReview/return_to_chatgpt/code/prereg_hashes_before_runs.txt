@@ -1,0 +1,7 @@
+a1d99b55a4e6cd8981f5587f9014db124204060ec0d1858618c194091ae8d06b  prereg_L3_L4.json
+7ef2b0a49472d2f77a6e99139a528b3e2cd67b68a40ebd848c7620d2f51dfe0b  fleet_logged.py
+9d70157773431b3e2c98a6d92267dcf0c336a187ba56008cdd3a9dfe36568fb4  verify_equivalence.py
+2026-12-09T05:08:55Z
+fb4a2da85fb8ff53c3c2044932281d64670beea97d6e90abc5198bfe4c55534e  code/fleet_logged.py
+a7c8f08fb6e0d41f591dd348b4cb30b65c6c4fa6c0eac2940b3861b1548f900d  code/run_gate_experiments.py
+(fleet_logged.py re-hashed after logging-only digest edit; equivalence re-verified before any L1-L4 run)

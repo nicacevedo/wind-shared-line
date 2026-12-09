@@ -1,0 +1,2 @@
+wrote experiment_results/L1_L2/gate_experiments_summary.json
+python3 -I code/run_gate_experiments.py --pinned code/pinned_B_59fbe09 --out   43.33s user 0.42s system 877% cpu 4.986 total

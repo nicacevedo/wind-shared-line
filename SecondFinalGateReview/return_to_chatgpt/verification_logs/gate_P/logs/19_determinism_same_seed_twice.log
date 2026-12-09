@@ -1,0 +1,6 @@
+episodes.csv and trace.csv byte-identical across two runs
+e56f4ebc9b1ee422b7943ff5b55a058555ac5b267ae61593fa4c45b15d726743  /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det1/episodes.csv
+329c46fc59eb1ea58bb8743cb6ae728170c330ad19ff97aa290e45eb68d76dea  /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det1/trace.csv
+e56f4ebc9b1ee422b7943ff5b55a058555ac5b267ae61593fa4c45b15d726743  /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det2/episodes.csv
+329c46fc59eb1ea58bb8743cb6ae728170c330ad19ff97aa290e45eb68d76dea  /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/det2/trace.csv
+100-rep default arm also byte-identical

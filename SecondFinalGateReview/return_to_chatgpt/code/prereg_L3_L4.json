@@ -1,0 +1,45 @@
+{
+  "written": "2026-12-09, before any L3/L4 episode was run",
+  "frozen_engine": {
+    "source": "subhamsaha1997/wargame @ 59fbe095119364b793e1398a83d5b1603a4d66af simulation/multi-generator/fleet.py",
+    "fleet_py_sha256": "e6b52a80d2e3488e8397e03a247765c192f7cb033d01b76738aec4ba3f99ea02",
+    "random_stream_py_sha256": "7941498305bc5feb0454c1076003757486964aaa6bb5dd44b0bb1e7eb631e350",
+    "instrumented_copy": "code/fleet_logged.py (equivalence to pinned engine verified on all 167 arms / 13,100 episodes of B71-78 before this file was written)",
+    "designs_frozen": "D0, D2 and continuous omnibus ('omnibus-risk') exactly as in the pinned code; no parameter is changed after seeing L3 results"
+  },
+  "design_selection_history": "D0-D3 and the B74 'holdout' action-value arm were introduced together in B commit c309a1c (2026-12-08 16:17 -0500); commit e8f2934 (16:27) changed D3's protected-coverage rule, the belief learner's score and the audit propensity bookkeeping, and added B75-78 (including 'over'/'under' learners in B77, evaluated only under D0 and the D0->D2 switch). No tuning log exists, so it cannot be shown that the B74 action-value arm was excluded from design selection. L3 is therefore a PROSPECTIVE frozen-design evaluation, not a historical holdout.",
+  "L3": {
+    "question": "Scope Q7/Q9: does the D2-vs-D0 benefit transfer to policy populations not used in any B71-78 design comparison?",
+    "seed": 20261209,
+    "seed_note": "fresh base seed; every B71-78 campaign used 20261210. A new seed alone is not an unseen strategy; the populations below are the held-out element.",
+    "replications": 100,
+    "horizon": 50, "budget": 50, "fine": 1200, "scenario": "stationary",
+    "designs": ["D0", "D2", "omnibus-risk"],
+    "populations": {
+      "MIX5 (primary)": "owner i (1..10) uses [belief, q, over, under, random][(i-1) mod 5]: two owners per class; heterogeneous populations appear in no B71-78 arm",
+      "UNDER (secondary)": "all owners use the existing 'under' belief learner (actions restricted to {truth} + under-reports)",
+      "OVER (secondary)": "all owners use the existing 'over' belief learner (actions restricted to {truth} + over-reports)"
+    },
+    "metrics": "violation rate; raw positive gain; unrecovered gain (exposure) mean and nearest-rank p95 (sorted[ceil(.95n)-1], the engine convention); audits; honest-owner alarm ratio pooled over honest owner-windows; unused feasible export (MWh/episode); summed signed gain net of sanctions",
+    "inference": "paired by seed (common exogenous stream); mean differences with normal 95% intervals across 100 seeds (engine convention); paired bootstrap (10,000 resamples, seed 6974) for p95 differences",
+    "verdict_rule": "D2 vs D0 mean exposure: 'transfers' if paired saving > 0 and its 95% interval excludes 0; 'not established' if the interval includes 0; 'fails' if saving < 0 with interval excluding 0. Same rule for omnibus-risk vs D2 (reported, no selection). All arms reported regardless of outcome."
+  },
+  "L4": {
+    "question": "Scope nonstrategic disruption baseline inside the main fleet testbed: truthful owners only",
+    "seed": 20261210,
+    "seed_note": "same base seed as B74 so the nominal arm must reproduce B74's 'nominal' rows exactly (cross-check)",
+    "replications": 100,
+    "policy": "truth (all owners)",
+    "designs": ["D0", "D2"],
+    "horizon": 50, "budget": 50, "fine": 1200,
+    "scenarios": {
+      "stationary": "nominal operating conditions (B74 'nominal')",
+      "shift": "original engine: from window 26, K 125->90 MW and margins (50,-15)->(-15,55)",
+      "rare": "original engine: window 26 only, K=65 MW and margins (100,80)",
+      "noise": "original engine: from window 26, reference error SD 5->10 MW, monitor not recalibrated",
+      "random-derate": "GATE EXTENSION (not in original engine): each window independently derated to K=90 MW with probability 0.1, margins unchanged; indicator drawn from a separate xorshift stream so all other draws equal the nominal arm"
+    },
+    "metrics": "delivered energy, feasible energy min(K, sum capability), unused feasible export, shortfall vs nominal (paired by seed), violations, exposure, honest alarm rate per owner-window, audits (all compliant)",
+    "assertions": "zero violations and zero exposure under truth; unused feasible export = 0 (to 1e-9); budget spent exactly; identical physical outcomes under D0 and D2"
+  }
+}

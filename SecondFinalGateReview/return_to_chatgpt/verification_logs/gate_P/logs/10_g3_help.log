@@ -1,0 +1,37 @@
+usage: fleet_episode.py [-h]
+                        [--policy {truth,random,fixed,nash0,belief,q,over,under}]
+                        [--defense {D0,D1,D2,D3,uniform,omnibus-risk,weighted-uniform,optional-omnibus,optional-economic}]
+                        [--scenario {nominal,stationary,shift,noise,rare,holdout,defense-switch}]
+                        [--horizon HORIZON] [--budget BUDGET] [--fine FINE]
+                        [--rep REP] [--reps REPS] [--seed SEED] [--out OUT]
+
+Run one Game 3 fleet episode (or a small batch) and save its per-window trace.
+
+This is a thin command-line wrapper around repository B's fleet model
+(repos/B_59fbe09/simulation/multi-generator/fleet.py, function `episode`). It adds no model logic:
+the arm tuple (policy, defense, scenario, horizon, budget, fine) and the seeding are exactly those
+used by experiments 71-78, so `--rep r --seed 20261210` reproduces replication r of those experiments.
+
+Example (defense D2 against belief-learning owners, stationary condition, 50 windows, 50 audits):
+  python examples/fleet_episode.py --policy belief --defense D2 --scenario stationary --reps 5 --out fleet_demo
+
+Owner policies : truth random fixed nash0 belief q over under
+Defenses       : D0 D1 D2 D3 uniform omnibus-risk weighted-uniform optional-omnibus optional-economic
+Conditions     : nominal stationary shift noise rare holdout defense-switch
+
+Outputs in --out:
+  episodes.csv : one row per replication (columns as in B's summaries; rates are per owner-window)
+  trace.csv    : one row per replication x window
+
+options:
+  -h, --help            show this help message and exit
+  --policy {truth,random,fixed,nash0,belief,q,over,under}
+  --defense {D0,D1,D2,D3,uniform,omnibus-risk,weighted-uniform,optional-omnibus,optional-economic}
+  --scenario {nominal,stationary,shift,noise,rare,holdout,defense-switch}
+  --horizon HORIZON     audit windows per episode
+  --budget BUDGET       audits per episode (hard cap)
+  --fine FINE
+  --rep REP             first replication index
+  --reps REPS           number of replications
+  --seed SEED
+  --out OUT

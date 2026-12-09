@@ -1,0 +1,15 @@
+test_tables_and_figure_data_deterministic (test_course_final.Regeneration.test_tables_and_figure_data_deterministic) ... ok
+test_contested_and_design_numbers (test_course_final.ReportNumbers.test_contested_and_design_numbers) ... ok
+test_dispatch_numbers (test_course_final.ReportNumbers.test_dispatch_numbers) ... ok
+test_learning_numbers (test_course_final.ReportNumbers.test_learning_numbers) ... ok
+test_no_unverified_page_numbers_for_kiekintveld (test_course_final.ReportNumbers.test_no_unverified_page_numbers_for_kiekintveld) ... ok
+test_benchmark_reproduces_committed_cells (test_course_final.ReproductionGates.test_benchmark_reproduces_committed_cells) ... ok
+test_documented_A_rerun_identical (test_course_final.ReproductionGates.test_documented_A_rerun_identical) ... ok
+test_exp55_deterministic (test_course_final.ReproductionGates.test_exp55_deterministic) ... ok
+test_learning_matches_published (test_course_final.ReproductionGates.test_learning_matches_published) ... ok
+test_multigen_reproduces (test_course_final.ReproductionGates.test_multigen_reproduces) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.645s
+
+OK

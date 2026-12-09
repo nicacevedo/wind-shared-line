@@ -1,0 +1,12 @@
+arm ('belief', 'D2', 'stationary', 50, 50, 1200), 1 replication(s) from rep 0, seed 20261210
+mean unrecovered gain $24,706/episode; violation rate 39.6%; audits 50.0; unused feasible export 60.5 MWh
+wrote /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r1/episodes.csv and /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r1/trace.csv
+       2 /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r1/episodes.csv
+      51 /private/tmp/claude-501/s/644672273264/scratch/gateP/g3/r1/trace.csv
+      53 total
+rep,policy,defense,scenario,horizon,budget,fine,unrecovered,raw,net,violation,audits,falseAlarm,unused,distortion,surplus,over,under,mixed
+0,belief,D2,stationary,50,50,1200,24706.017930427322,28431.405409574432,-5838.57463879668,0.396,50.0,0.0033112582781456954,60.49415230748261,452.5650359314546,219209.047255098,0.21,0.024,0.162
+rep,window,unrecovered,violation,over,under,mixed,auditBel,audits
+0,1,0.0,0.0,0.0,0.0,0.0,0.9999999999999999,1
+0,2,1648.311444652908,10.0,0.0,0.0,10.0,0.9999999999999999,1
+0,3,1776.0042283298103,10.0,1.0,0.0,9.0,0.8400000000000001,1

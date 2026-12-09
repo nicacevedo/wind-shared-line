@@ -1,0 +1,11 @@
+compliant converged rows 2400 unique days 20 farms 5
+day range 2025-04-11 00:00:00 2025-04-30 00:00:00
+rows per day-hour {5: 480}
+max distinct prices per day-hour 1
+B rows 480 B dates 2025-04-11 2025-04-30 unique dates 20
+date/hour sequence identical: True
+max |price diff| 7.105427357601002e-15  max |wind diff| 1.4210854715202004e-14
+regenerated sha256 32307a001b8fd502b1f23eaeb369143630e3f501fff5b4a6d822c4f59aae36bb
+committed  sha256 32307a001b8fd502b1f23eaeb369143630e3f501fff5b4a6d822c4f59aae36bb
+byte-identical regeneration: True
+A compliance-study days (all cases): ['04-11', '04-12', '04-13', '04-14', '04-15', '04-16', '04-17', '04-18', '04-19', '04-20', '04-21', '04-22', '04-23', '04-24', '04-25', '04-26', '04-27', '04-28', '04-29', '04-30']

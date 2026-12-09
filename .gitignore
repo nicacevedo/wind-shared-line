@@ -15,3 +15,6 @@ __pycache__/
 # Course material and duplicate archive: kept local, not pushed
 /class_references/
 /WargameOverfitVersion.zip
+
+# Local working copies of sub-repos at pinned commits (reproducible with git archive)
+/SecondFinalGateReview/work/

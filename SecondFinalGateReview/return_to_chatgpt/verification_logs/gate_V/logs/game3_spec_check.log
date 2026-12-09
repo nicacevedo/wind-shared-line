@@ -1,0 +1,19 @@
+PASS  ten owners :: N=10 (line [6])
+PASS  50 windows nominal (horizon) :: horizons used: [20, 50, 100] (72 varies horizon 20/50/100)
+PASS  two intervals per window ("two-hour") :: range(2) loops; weather line [77]
+PASS  delta in {-5,0,5}^2, nine actions :: A=((0, 0), (5, 0), (0, 5), (5, 5), (-5, 0), (0, -5), (-5, -5), (5, -5), (-5, 5))
+PASS  report = capability + delta :: line [120]
+PASS  capability 10+5((i-1) mod 3) + 5*1{U<.25+.5W} (i 0-indexed in code) :: line [85]
+PASS  U per owner/interval independent uniform; W common, redrawn each window per interval :: lines [77], [77]: inside for k in range(H)
+PASS  E[P(+5)] = E[.25+.5W] = .5 with W~U[0,1] (RNG check) :: empirical 0.5009 over 200000 draws
+PASS  reference noise SD 5 MW (nominal), independent per owner/interval :: SD=5; noise line [78]; actualSD=10 only in noise scenario after midpoint
+PASS  discrepancy statistic uses (delta + SD*noise)/SD (equivalent in law to report minus reference) :: line [127]
+PASS  nominal K=125 MW :: line [82]
+PASS  nominal M=(50,-15) :: line [83]
+PASS  fine 1,200 nominal :: fines used: [600, 1200, 2400] (75 varies 600/1200/2400)
+PASS  B1=50 nominal (B74/B77; B71 enforcement arm) :: budgets by experiment: {71: [0, 50], 72: [20, 50, 100], 73: [25, 50, 100], 74: [50], 75: [50, 100, 150], 76: [100], 77: [50], 78: [25, 50, 100]}
+PASS  b_max = 3 :: lines [87], [134]
+PASS  owners use own capability + past outcomes only (belief/q policies) :: q-learner context from own capability; belief scores use own v and past beliefs/prob
+PASS  unused feasible export metric :: line [167]
+PASS  G_ik = sum_t M_t[x(l,R)-x(w,R)] with rivals fixed at actual reports :: lines [124], [32]
+PASS  U_ik = sum M x - A*1{l!=w}(G+ + f0) :: line [141]

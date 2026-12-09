@@ -1,0 +1,4 @@
+cases 7200; weak-dominance failures 0; strictly better than both alternatives in 6260
+engine nash0 action = A[7] = (5, -5); nominal margins = (50, -15)
+nominal uniqueness: (1) -5 strictly best in negative-margin interval: True; (2) -5 strictly dominated in positive-margin interval: True; (3) +5 strictly beats 0 once -5 is eliminated: True
+=> unique no-audit stage equilibrium under nominal conditions: every owner reports (+5, -5)

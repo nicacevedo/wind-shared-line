@@ -1,0 +1,5 @@
+PASS adapter inputs: manifest verified=True at A 2c542f3; 3 prepared files equal A's committed outputs by SHA-256
+/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/game2/39-historical-strategic-response.dat
+/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/game2/41-historical-sequential-budget.dat
+/private/tmp/claude-501/s/644672273264/scratch/gateP/Wargame_Prototype/smoke_out/game2/45-historical-monitor-design.dat
+PASS Game 2 experiments 39/41/45 vs saved outputs: 0/3 byte-identical, 3/3 identical except the recorded numpy/scipy version line

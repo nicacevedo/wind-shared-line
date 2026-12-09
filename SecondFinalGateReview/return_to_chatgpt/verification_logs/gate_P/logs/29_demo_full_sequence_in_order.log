@@ -1,0 +1,8 @@
+step1 ok
+arm ('belief', 'D0', 'stationary', 50, 50, 1200), 100 replication(s) from rep 0, seed 20261210
+mean unrecovered gain $32,082/episode; violation rate 49.0%; audits 50.0; unused feasible export 41.5 MWh
+wrote demo/d0/episodes.csv and demo/d0/trace.csv
+arm ('belief', 'D2', 'stationary', 50, 50, 1200), 100 replication(s) from rep 0, seed 20261210
+mean unrecovered gain $26,278/episode; violation rate 41.7%; audits 50.0; unused feasible export 36.9 MWh
+wrote demo/d2/episodes.csv and demo/d2/trace.csv
+116 claim rows; 116 pass; 0 mismatch

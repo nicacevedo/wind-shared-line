@@ -1,0 +1,9 @@
+test_complete_snapshot (test_historical_fleet.HistoricalFleetTests.test_complete_snapshot) ... ok
+test_nash_and_lipschitz (test_historical_fleet.HistoricalFleetTests.test_nash_and_lipschitz) ... ok
+test_pairing_and_truth (test_historical_fleet.HistoricalFleetTests.test_pairing_and_truth) ... ok
+test_repeat_and_certificate (test_historical_fleet.HistoricalFleetTests.test_repeat_and_certificate) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.186s
+
+OK

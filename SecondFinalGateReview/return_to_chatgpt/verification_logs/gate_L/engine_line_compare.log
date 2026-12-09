@@ -1,0 +1,13 @@
+# command: python3 -I code/compare_engine_lines.py report_inputs/canonical/main.pdf <scratch dir>/canonical.pdf   (PDFKit text lines per page; includes figure/table text, so it is a proxy)
+# date: 2026-12-09T06:34Z  tectonic: Tectonic 0.17.0
+pages: pdfTeX 9, XeTeX 9
+p1: pdfTeX 45 lines, XeTeX 45 lines
+p2: pdfTeX 75 lines, XeTeX 76 lines
+p3: pdfTeX 55 lines, XeTeX 55 lines
+p4: pdfTeX 54 lines, XeTeX 54 lines
+p5: pdfTeX 49 lines, XeTeX 49 lines
+p6: pdfTeX 50 lines, XeTeX 50 lines
+p7: pdfTeX 50 lines, XeTeX 51 lines
+p8: pdfTeX 55 lines, XeTeX 56 lines
+p9: pdfTeX 40 lines, XeTeX 40 lines
+pdfTeX <= XeTeX on every page: True

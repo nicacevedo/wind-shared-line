@@ -1,0 +1,10 @@
+test_plotting_backends (tests.test_makefile.MakefileTests.test_plotting_backends) ... Wrote /private/tmp/claude-501/s/644672273264/scratch/gateP/tmpdir_real/tmpcocrnffg/results/figures/56-canonical-directional-weights.pdf
+Wrote /private/tmp/claude-501/s/644672273264/scratch/gateP/tmpdir_real/tmpcocrnffg/results/figures/56-canonical-directional-weights.pdf
+/Library/Developer/CommandLineTools/usr/bin/make FIGURE_DIR="results/figures" results/figures/56-canonical-directional-weights.pdf
+Wrote /private/tmp/claude-501/s/644672273264/scratch/gateP/tmpdir_real/tmpcocrnffg/results/figures/56-canonical-directional-weights.pdf
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.401s
+
+OK
