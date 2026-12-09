@@ -1,0 +1,20 @@
+## CMD: <scratch>/venvs/B/bin/python simulation/multi-generator/python_checks.py
+## START: 2026-12-08T19:58:02-05:00
+Maximum audit propensity discrepancy: [0.00347732000011747, 0.0023708000001157778]
+64 4209afa0
+65 86d8a3b9
+66 dcb2cd1b
+67 3c394128
+68 a01316a5
+69 dc3d05c7
+70 7ea59ba5
+71 dde01239
+72 3c87720
+73 3efc0592
+74 3da9e887
+75 a889f533
+76 479ee47d
+77 6b0ffc60
+78 53cac907
+## EXIT: 0
+## DURATION_S: 7

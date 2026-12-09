@@ -1,0 +1,7 @@
+## CMD: python simulation/experiments/65-multi-censored-learning.py (documented defaults) --output <scratch>/rerun/multi/65-multi-censored-learning.dat
+## CWD: <scratch>/wt/B_59fbe09 HEAD=59fbe095119364b793e1398a83d5b1603a4d66af
+## START: 2026-12-08T20:12:45-05:00
+Wrote <scratch>/rerun/multi/65-multi-censored-learning.dat and <scratch>/rerun/multi/65-multi-censored-learning.json
+## EXIT: 0
+## DURATION_S: 2
+fingerprint 4cf4211f reference 4cf4211f

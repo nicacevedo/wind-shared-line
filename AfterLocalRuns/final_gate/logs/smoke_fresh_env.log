@@ -1,0 +1,18 @@
+## Final acceptance test of prototype/Wargame_Prototype.zip (sha256 e86152455b6f991f83c081386aacccb0e4594694a6e1af24f192376f2ce50255)
+## unzip into an empty folder; shasum -a 256 -c SHA256SUMS; then PYTHON=python3.13 bash run_smoke.sh with no existing environments
+## START: 2026-12-08T20:44:42-05:00
+## integrity: 997 files OK, 0 not OK
+building venvA from course_package/env/requirements_A_py313.txt with python3.13 ...
+building venvF from course_package/env/requirements_figures_py313.txt with python3.13 ...
+PASS  1_A_tests                      36s  23 passed, 7 warnings in 35.12s
+PASS  2_benchmark_2days              13s  PASS smoke benchmark: 40 owner-day rows matched (expected 40); max |diff| 0
+PASS  3_demo_trace                    0s    23    69.44    55.26  exact   0.738     0.794
+PASS  4_course_tests                  7s  OK
+PASS  5_game2_historical              4s  PASS Game 2 experiments 39/41/45 vs saved outputs: 0/3 byte-identical, 3/3 identical except the recorded numpy/scipy version line
+PASS  6_fleet_74                     20s  PASS fleet experiment 74: fingerprint dbc35e15, reference dbc35e15
+PASS  7_report_figure                 1s  figure data identical to report/fleet74_paired.csv
+PASS  8_claims                        1s  116 claim rows; 116 pass; 0 mismatch
+PASS  9_fleet_single_episode          0s  wrote <scratch>/finaltest/Wargame_Prototype/smoke_out/fleet_episode/episodes.csv and <scratch>/finaltest/Wargame_Prototype/smoke_out/fleet_episode/trace.csv
+smoke test: 9 passed, 0 failed (logs in <scratch>/finaltest/Wargame_Prototype/smoke_out)
+## EXIT: 0
+## DURATION_S (environment build + smoke): 110

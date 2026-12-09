@@ -1,0 +1,9 @@
+## CMD: python simulation/experiments/74-fleet-resilience.py --runs 100 --seed 20261210 --output <scratch>/rerun/B74/74-fleet-resilience.dat
+## CWD: <scratch>/wt/B_59fbe09 HEAD=59fbe095119364b793e1398a83d5b1603a4d66af
+## START: 2026-12-08T20:09:29-05:00
+Wrote <scratch>/rerun/B74/74-fleet-resilience.dat and JSON sidecar
+## EXIT: 0
+## DURATION_S: 21
+## CHECK: python simulation/multi-generator/check-baselines.py <dir> (74 only)
+74 fingerprint dbc35e15 reference dbc35e15 PASS
+## CHECK_EXIT: 0

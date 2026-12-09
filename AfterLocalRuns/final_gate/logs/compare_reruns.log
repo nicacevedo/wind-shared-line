@@ -1,0 +1,27 @@
+## CMD: python -I scripts/compare_reruns.py --saved <C>/course_final/results --rerun <scratch>/rerun --out evidence/reruns_vs_saved.csv
+                           equal  0  A_rule_benchmark/highs/owner_day.csv
+                           equal  0  A_rule_benchmark/highs/policy_day_diagnostics.csv
+                           equal  0  A_rule_benchmark/gurobi_crosscheck/owner_day.csv
+                           equal  0  A_rule_benchmark/gurobi_crosscheck/policy_day_diagnostics.csv
+                           equal  0  A_rule_benchmark/analysis/matched_policy_comparison.csv
+                           equal  0  A_rule_benchmark/analysis/owner_means.csv
+                           equal  0  A_rule_benchmark/analysis/owner_net_vs_rule.csv
+                           equal  0  A_rule_benchmark/analysis/reproduction_vs_committed.csv
+                           equal  0  A_rule_benchmark/analysis/solver_crosscheck_gurobi_vs_highs.csv
+                           equal  0  benchmark_checks.json:convergence
+                           equal  0  benchmark_checks.json:physical_checks
+                           equal  0  benchmark_checks.json:rule_thresholds
+                  byte-identical  0  A_learning/belief_by_hour_quantiles.csv
+                  byte-identical  0  A_learning/belief_dynamics_by_day.csv
+                  byte-identical  0  A_learning/belief_dynamics_summary.csv
+                  byte-identical  0  A_learning/forecast_error_hourly.csv
+                  byte-identical  0  A_learning/forecast_error_paired.csv
+                  byte-identical  0  A_learning/forecast_error_summary.csv
+                  byte-identical  0  A_learning/observation_types.csv
+                  byte-identical  0  A_learning/paired_daily_recomputed.csv
+                  byte-identical  0  A_learning/paired_summary_recomputed.csv
+                  byte-identical  0  A_learning/recognition_recomputed.csv
+                  byte-identical  0  A_learning/learning_checks.json
+                           equal  0  smoke (2 days x 4 policies) vs saved full run
+24 comparisons; 0 outside tolerance 1e-6
+## EXIT: 0

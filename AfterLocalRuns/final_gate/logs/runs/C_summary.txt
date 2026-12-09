@@ -1,0 +1,8 @@
+C_smoke_A_matched_benchmark rc=0 dur=10s
+C_rerun_A_matched_benchmark_highs rc=0 dur=85s
+C_rerun_A_matched_benchmark_gurobi rc=0 dur=87s
+C_rerun_A_benchmark_analysis rc=0 dur=2s
+C_rerun_A_learning_analysis rc=0 dur=5s
+C_demo_trace rc=0 dur=0s
+C_course_final_tests rc=0 dur=5s
+A clean after:        0

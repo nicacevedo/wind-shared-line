@@ -1,0 +1,8 @@
+A_pytest rc=0 dur=51s
+A_rerun_coordination_information rc=0 dur=101s
+A_rerun_opponent_learning rc=0 dur=29s
+A_rerun_strategic_violations rc=0 dur=75s
+A_rerun_violation_summary rc=0 dur=1s
+A_rerun_monitor_records rc=0 dur=11s
+git status lines:        1
+       1

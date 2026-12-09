@@ -1,0 +1,7 @@
+## CMD: python simulation/experiments/66-multi-repeated-learning.py (documented defaults) --output <scratch>/rerun/multi/66-multi-repeated-learning.dat
+## CWD: <scratch>/wt/B_59fbe09 HEAD=59fbe095119364b793e1398a83d5b1603a4d66af
+## START: 2026-12-08T20:12:47-05:00
+Wrote <scratch>/rerun/multi/66-multi-repeated-learning.dat and <scratch>/rerun/multi/66-multi-repeated-learning.json
+## EXIT: 0
+## DURATION_S: 66
+fingerprint 2a20d4a9 reference 2a20d4a9

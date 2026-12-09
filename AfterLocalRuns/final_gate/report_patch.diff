@@ -1,0 +1,65 @@
+--- evidence/report_baseline.tex	2026-12-08 20:12:49
++++ report/report.tex	2026-12-08 20:40:02
+@@ -16,7 +16,7 @@
+ \begin{document}
+ {\color{accent}\small\textbf{FINAL REPORT \quad / \quad DECEMBER 9, 2026}}\par
+ {\LARGE\bfseries\color{ink} Strategic coordination, learning and resilient monitoring of wind--storage owners sharing a grid connection\par}
+-\vspace{4pt}{\large Nicolas Acevedo Villena, Subham Saha, Ziqi Wei}\par
++\vspace{4pt}{\large Nicol\'as Acevedo Villena, Subham Saha, Ziqi Wei}\par
+ \vspace{3pt}\hrule\vspace{3pt}
+ \sect{a)}{Setting and research questions}
+ Five independently owned wind farms, each with a battery, export through a common point of interconnection (POI). Every hour each owner chooses how much wind to sell, store or curtail and when to discharge. When aggregate requests exceed the connection limit, delivery is curtailed and the owners pay a shared modeled congestion charge. One owner's decisions therefore change others' payoffs. In addition, owners have private information about availability and storage; a monitor with scarce verification resources cannot directly observe all operating conditions. These two challenges motivate three linked games: historical-input dispatch, a reporting game conditioned on dispatch records, and a controlled repeated reporting fleet. They isolate different strategic interactions; they are not one jointly solved physical game.
+@@ -25,7 +25,7 @@
+ \item What can owners learn from their own settlement records, and how does learning change beliefs, decisions and payoffs? Measure recognition, forecast error, action changes and paired earnings.
+ \item Which monitoring policies and information designs protect the system under noncompliance, disruption and adaptive strategic behavior, and at what cost? Measure reserve deficiency, alarms, audits, reporting exposure, unused export and tail outcomes.
+ \end{enumerate}
+-\textbf{Building on Workshop 1.} Our initial 14-cell study compared control, foresight, congestion-charge allocation and information over 60 days \cite{workshop}. Following the instructor's subsequent guidance to prioritize the course requirements, we retain the perfect-foresight equal-charge game, add a matched nonstrategic rule and equilibrium verification, characterize learning, and evaluate contested conditions and redesigns. This extends the Workshop 1 dispatch study to all four course modules without changing its operating assumptions.
++\textbf{Building on Workshop 1.} Our initial 14-cell study compared control, foresight, congestion-charge allocation and information over 60 days \cite{workshop}. It replaced the proposed external attacker with operator misreporting and inspection, and deferred learning, broader attacks and alternative capacity-allocation rules to Workshop 2. Following the instructor's subsequent guidance to prioritize the course requirements, we did not stress-test all 14 cells or compare alternative allocation rules as Workshop 1 planned. Instead we retain the perfect-foresight equal-charge game, add a matched nonstrategic rule and equilibrium verification, characterize learning, and evaluate contested conditions and redesigns. This extends the Workshop 1 dispatch study to all four course modules without changing its operating assumptions.
+ \sect{b)}{Literature and current practice}
+ ERCOT dispatches resources in real time using security-constrained economic dispatch (SCED), subject to resource and transmission limits, and publishes settlement prices and delayed resource-level disclosures \cite{ercot,sced,prices}. Zhu et al. \cite{zhu} motivate wind--battery scheduling with a shared interconnection and battery constraints. Monderer and Shapley \cite{potential} give the exact-potential framework for our equal-charge dispatch game. Fudenberg and Levine \cite{learning} motivate learning from repeated strategic interactions. Inspection and security games \cite{inspection,security} motivate scarce verification and commitment. Availability reporting in other markets motivates independent verification; e.g., the 2026 NYISO-related enforcement case concerns conventional units, not wind or ERCOT \cite{ferc}. Our contribution is a linked testbed that compares these decision and information structures, not a proposed ERCOT market rule.
+ 
+@@ -106,7 +106,7 @@
+ Focal net: updating minus frozen (\$/day)&$-2.85$ [$-23.89$, $+14.42$]\\
+ Fleet net: updating minus frozen (\$/day)&$+17.58$ [$-19.78$, $+70.15$]\\
+ Changed focal decisions; changed peers&15/480; 0/1,920\\
+-Two-policy predictor minus persistence (\$/day)&$-1,777.53$ [$-2,968.12$, $-762.14$]\\
++Focal net: two-policy predictor minus persistence (\$/day)&$-1,777.53$ [$-2,968.12$, $-762.14$]\\
+ Forecast MAE: updating minus frozen (MW)&$+0.10$ [$-0.02$, $+0.22$]\\
+ Posterior $\ge .75$ after noon (switch / control)&8/20; 5/20\\
+ Afternoon belief: switch minus control&$+.049$ [$+.009$, $+.098$]\\\bottomrule
+@@ -188,7 +188,7 @@
+ \sub{Stress testing: nominal, strategic, rare and out-of-distribution conditions}
+ Experiment 74 evaluates 24 configurations (four designs $\times$ six conditions), each with 100 paired seeds, 50 windows and a hard episode budget of 50 audits. The nominal condition uses truthful owners; the stationary, shift, noise and rare conditions use the same belief-learning policy class. The alternative condition substitutes an action-value learner, not a separately pretrained holdout. A midpoint regime shift changes public capacity and margins; noise SD doubles after midpoint without recalibration. The rare high-impact condition occurs once at a prescribed window, not with an estimated occurrence probability. Private capabilities and reference noise are stochastic. No defense sees future noise.\cite{fleet}
+ \begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+-\begin{tabular}{@{}lrrrrrr@{}}\toprule
++\begin{tabular}{@{}l*{6}{w{r}{4.4em}}@{}}\toprule
+ &\multicolumn{4}{c}{\textbf{Mean unrecovered gain (k\$/episode)}}&\multicolumn{2}{c}{\textbf{95th percentile}}\\\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+ \textbf{Scenario}&D0&D1&D2&D3&D0&D2\\\midrule
+ Nominal honest&0&0&0&0&0&0\\
+@@ -225,7 +225,7 @@
+ Stochastic capabilities&&Adaptive owners/monitor&&Paired loss, audit and tail metrics\\
+ \end{tabularx}
+ \end{center}
+-The local course-package verification reports 23/23 upstream tests passing, 18 committed result files reproduced byte-for-byte, matched benchmark solver checks and repeated sensing-output hashes. These are reported local checks, not independent reruns of every experiment. The additional fleet summaries are pinned separately to the current B layout. From B root, \texttt{python -m unittest discover -s tests -v} checks regression tests; its README documents the native runner \texttt{simulation/run-all.py}, seed/replication controls and output paths. The course package documents A and the historical adapter. The pinned model versions and local result manifest identify the evidence used here.\cite{coursepkg,fleet}
++A final clean-checkout rerun at the pinned commits reproduced the principal evidence: A's 23/23 tests pass and its five documented scripts regenerate all 18 committed result files byte-for-byte; the 60-day matched benchmark (HiGHS and Gurobi), historical experiments 39/41/45, observation-design experiment 55, controlled experiments 64--66 and fleet experiments 71--78 match their saved values exactly. B's regression suite passes except three plotting tests needing a dataset absent from a clean checkout. Its runner \texttt{simulation/run-all.py} sets seeds, replications and output paths; the prototype archive adds course-package scripts, saved traces and a smoke test.\cite{coursepkg,fleet}
+ \sub{Answers to the Wargame Scope questions}
+ {\small\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}Y@{}}\toprule
+ \textbf{Scope question}&\textbf{Evidence-supported answer}\\\midrule
+@@ -243,7 +243,7 @@
+ Shared capacity makes coordination valuable; rival aggregate information captures most of its operating-margin benefit. Belief updating under partial observation is not automatically valuable. Effective protection requires independent information and an audit policy that accounts for strategic responses and resource costs. We recommend independent sensing and continuous risk prioritization as candidates, evaluating adaptive weights or protected coverage only against comparable simple rules, with explicit cost and tail-risk tradeoffs. The findings are conditional on fixed prices, modeled charges, perfect audits, the reduced-form reporting allocation and synthetic reference distributions; the fleet extension excludes storage, and daily belief resets prevent long-run historical learning claims. These limitations define the scope of the wargame, rather than evidence about actual misconduct or a guarantee of real-system resilience.
+ \clearpage
+ \begin{thebibliography}{99}\small
+-\bibitem{workshop} N. Acevedo Villena, S. Saha, Z. Wei. \emph{Workshop 1 Report: Shared Wind-Storage Operation}. MIT 6.S974, Fall 2026. Archived in repository A, \href{https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/blob/e98a794ae22c13500390699804d2a2fae5731042/archive/docs/workshop1/report.md}{Workshop 1 report}.
++\bibitem{workshop} N. Acevedo Villena, S. Saha, Z. Wei. \emph{Strategic Coordination, Learning, and Monitoring in Co-Located Wind--Storage Systems}. Workshop 1 report, MIT 6.S974, October 2026; included in the prototype archive. Results summary archived in repository A: \href{https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/blob/e98a794ae22c13500390699804d2a2fae5731042/archive/docs/workshop1/report.md}{Workshop 1 results}.
+ \bibitem{ercot} ERCOT. \emph{Real-Time Market}. \url{https://www.ercot.com/mktinfo/rtm}.
+ \bibitem{sced} ERCOT. \emph{60-Day SCED Disclosure Reports}, NP3-965-ER. \url{https://www.ercot.com/mp/data-products/data-product-details?id=NP3-965-ER}.
+ \bibitem{prices} ERCOT. \emph{Historical RTM Load Zone and Hub Prices}, NP6-785-ER. \url{https://www.ercot.com/mp/data-products/data-product-details?id=NP6-785-ER}.
+@@ -254,7 +254,7 @@
+ \bibitem{security} C. Kiekintveld, M. Jain, J. Tsai, J. Pita, F. Ord\'o\~nez, M. Tambe. Computing optimal randomized resource allocations for massive security games. \emph{AAMAS}, 2009. \url{https://www.cs.utep.edu/kiekintveld/papers/2009/kjtpot-massive-security-games.htm}.
+ \bibitem{repoA} Project team. \emph{Co-located wind--storage wargame} (A), commit \texttt{2c542f3d733c2d76a79e57013b801dced9c2a47c}. \href{https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/tree/2c542f3d733c2d76a79e57013b801dced9c2a47c}{Source and results}; \href{https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/blob/2c542f3d733c2d76a79e57013b801dced9c2a47c/docs/study_results.md}{model and results}.
+ \bibitem{repoB} Project team. \emph{Generator--monitor experiments} (B), historical commit \texttt{eb7beeaf015ac673aab0f662ceb4ab32eb7376f4}; operational-storage commit \texttt{3460693dc81741f0129da4a4f4d7b0320a566549}. \url{https://github.com/subhamsaha1997/wargame}.
+-\bibitem{coursepkg} Project team. \emph{Course-final verification, matched benchmarks and report candidate}. \href{https://github.com/nicacevedo/wind-shared-line/tree/final-report-presentation}{Final-report-presentation branch}; companion report candidate and verification summary, December 2026.
++\bibitem{coursepkg} Project team. \emph{Course package: matched benchmark, learning reanalysis, saved traces and verification} (C), commit \texttt{a79cdc0}, branch \texttt{final-report-presentation} of a private repository; included in the submitted prototype archive with pinned copies of A and B, December 2026.
+ \bibitem{course} S. Amin, M. Dahan, A. Ozdaglar, T. Sapsis. \emph{Games, Learning, and Security: Wargame Scope, Deliverables 1--3 and lecture slides}. MIT, Fall 2026.
+ \bibitem{fleet} Project team. \emph{Synthetic repeated fleet testbed}, B commit \texttt{59fbe095119364b793e1398a83d5b1603a4d66af}. \href{https://github.com/subhamsaha1997/wargame/blob/59fbe095119364b793e1398a83d5b1603a4d66af/docs/fleet.md}{Design and reproduction}; \href{https://github.com/subhamsaha1997/wargame/tree/59fbe095119364b793e1398a83d5b1603a4d66af/results/multi-generator}{checked-in fleet summaries 71--78}.
+ \bibitem{multi} Project team. \emph{Controlled multi-generator learning benchmarks (64--70)}. B commit \texttt{59fbe095119364b793e1398a83d5b1603a4d66af}. \href{https://github.com/subhamsaha1997/wargame/blob/59fbe095119364b793e1398a83d5b1603a4d66af/simulation/multi-generator/README.md}{Model and diagnostics}.

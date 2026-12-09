@@ -1,0 +1,25 @@
+item,saved,rerun,status,max_abs_diff,note
+A_rule_benchmark/highs/owner_day.csv,C saved,gate rerun,equal,0.0,wall-time column 'seconds' excluded
+A_rule_benchmark/highs/policy_day_diagnostics.csv,C saved,gate rerun,equal,0.0,wall-time column 'seconds' excluded
+A_rule_benchmark/gurobi_crosscheck/owner_day.csv,C saved,gate rerun,equal,0.0,wall-time column 'seconds' excluded
+A_rule_benchmark/gurobi_crosscheck/policy_day_diagnostics.csv,C saved,gate rerun,equal,0.0,wall-time column 'seconds' excluded
+A_rule_benchmark/analysis/matched_policy_comparison.csv,C saved,gate rerun,equal,0.0,
+A_rule_benchmark/analysis/owner_means.csv,C saved,gate rerun,equal,0.0,
+A_rule_benchmark/analysis/owner_net_vs_rule.csv,C saved,gate rerun,equal,0.0,
+A_rule_benchmark/analysis/reproduction_vs_committed.csv,C saved,gate rerun,equal,0.0,
+A_rule_benchmark/analysis/solver_crosscheck_gurobi_vs_highs.csv,C saved,gate rerun,equal,0.0,
+benchmark_checks.json:convergence,C saved,gate rerun,equal,0.0,
+benchmark_checks.json:physical_checks,C saved,gate rerun,equal,0.0,
+benchmark_checks.json:rule_thresholds,C saved,gate rerun,equal,0.0,
+A_learning/belief_by_hour_quantiles.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/belief_dynamics_by_day.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/belief_dynamics_summary.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/forecast_error_hourly.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/forecast_error_paired.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/forecast_error_summary.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/observation_types.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/paired_daily_recomputed.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/paired_summary_recomputed.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/recognition_recomputed.csv,C saved,gate rerun,byte-identical,0.0,
+A_learning/learning_checks.json,C saved,gate rerun,byte-identical,0.0,
+smoke (2 days x 4 policies) vs saved full run,C saved,gate smoke rerun,equal,0.0,40 owner-day rows matched

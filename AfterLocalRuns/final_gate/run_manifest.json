@@ -1,0 +1,521 @@
+{
+ "generated": "2026-12-08T20:46:57-05:00",
+ "purpose": "Final evidence gate: claim-level verification and reproducibility of the Wargame final report",
+ "system": "ProductName:\t\tmacOS\nProductVersion:\t\t26.6\nBuildVersion:\t\t25G72\narm64\nTectonic 0.17.0\nGNU Make 3.81\nv22.23.5\ngit version 2.50.1 (Apple Git-155)",
+ "environments": {
+  "venvA": {
+   "python": "3.13.18",
+   "packages": "evidence/env/pip_freeze_venvA.txt",
+   "note": "identical to course_final/env/requirements_A_py313.txt; used for A, C scripts, B experiments 55 and verification"
+  },
+  "venvB": {
+   "python": "3.13.18",
+   "packages": "evidence/env/pip_freeze_venvB.txt",
+   "note": "B requirements.txt (numpy, scipy); used for B experiments 39/41/45, 64-66, 71-78 and B tests"
+  },
+  "venvF": {
+   "python": "3.13.18",
+   "packages": "evidence/env/pip_freeze_venvF.txt",
+   "note": "course_final/env/requirements_figures_py313.txt plus PDF inspection tools added in this gate (pymupdf, pypdf, PyYAML); the fresh-environment smoke test used the pinned list alone"
+  },
+  "interpreter": "conda-based Python 3.13.18 used to create the venvs"
+ },
+ "sources": {
+  "A_dispatch": [
+   "alcohol-freeWhisky/colocated-wind-storage-wargame",
+   "2c542f3d733c2d76a79e57013b801dced9c2a47c",
+   "public"
+  ],
+  "A_workshop1_archive": [
+   "alcohol-freeWhisky/colocated-wind-storage-wargame",
+   "e98a794ae22c13500390699804d2a2fae5731042",
+   "public"
+  ],
+  "B_historical": [
+   "subhamsaha1997/wargame",
+   "eb7beeaf015ac673aab0f662ceb4ab32eb7376f4",
+   "public"
+  ],
+  "B_exp55": [
+   "subhamsaha1997/wargame (branch paper/operational-storage)",
+   "3460693dc81741f0129da4a4f4d7b0320a566549",
+   "public"
+  ],
+  "B_fleet": [
+   "subhamsaha1997/wargame",
+   "59fbe095119364b793e1398a83d5b1603a4d66af",
+   "public"
+  ],
+  "C_course_package": [
+   "nicacevedo/wind-shared-line, WargameOverfitVersion/course_final",
+   "a79cdc0 (unchanged at 4cf4701)",
+   "private; copied verbatim into the prototype archive"
+  ]
+ },
+ "dirty_state": {
+  "A_after_reruns": "## HEAD (no branch)",
+  "B59_after_reruns": "## HEAD (no branch)",
+  "note": "'## HEAD (no branch)' only: no tracked file changed. Reruns wrote to scratch folders, except A's documented scripts, which rewrite their committed results in place (verified unchanged)."
+ },
+ "runner_scripts": "scripts/gate_runners/ (the shell scripts that produced logs/runs/, with local paths replaced by <scratch>/<workspace>)",
+ "runs": [
+  {
+   "id": "A_pytest",
+   "role": "A unit tests",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": "23 passed expected",
+   "env": "PYTHONPATH=code (exported by scripts/gate_runners/run_A_checks.sh; not echoed in the CMD line)",
+   "log": "logs/runs/A_pytest.log",
+   "command": "<scratch>/venvs/A/bin/python -m pytest -q",
+   "cwd": null,
+   "head": "2c542f3d733c2d76a79e57013b801dced9c2a47c (run_A_checks.sh: cd <scratch>/wt/A_2c542f3)",
+   "start": "2026-12-08T19:58:02-05:00",
+   "exit_code": 0,
+   "duration_s": 51
+  },
+  {
+   "id": "A_rerun_coordination_information",
+   "role": "A documented script",
+   "evidence": "rerun",
+   "seeds": "config/base.yaml",
+   "compared_with": "git status: committed results unchanged",
+   "env": "PYTHONPATH=code (exported by scripts/gate_runners/run_A_checks.sh; not echoed in the CMD line)",
+   "log": "logs/runs/A_rerun_coordination_information.log",
+   "command": "<scratch>/venvs/A/bin/python code/scripts/coordination_information.py",
+   "cwd": null,
+   "head": "2c542f3d733c2d76a79e57013b801dced9c2a47c (run_A_checks.sh: cd <scratch>/wt/A_2c542f3)",
+   "start": "2026-12-08T19:58:53-05:00",
+   "exit_code": 0,
+   "duration_s": 101
+  },
+  {
+   "id": "A_rerun_opponent_learning",
+   "role": "A documented script",
+   "evidence": "rerun",
+   "seeds": "config/base.yaml",
+   "compared_with": "git status: committed results unchanged",
+   "env": "PYTHONPATH=code (exported by scripts/gate_runners/run_A_checks.sh; not echoed in the CMD line)",
+   "log": "logs/runs/A_rerun_opponent_learning.log",
+   "command": "<scratch>/venvs/A/bin/python code/scripts/opponent_learning.py",
+   "cwd": null,
+   "head": "2c542f3d733c2d76a79e57013b801dced9c2a47c (run_A_checks.sh: cd <scratch>/wt/A_2c542f3)",
+   "start": "2026-12-08T20:00:34-05:00",
+   "exit_code": 0,
+   "duration_s": 29
+  },
+  {
+   "id": "A_rerun_strategic_violations",
+   "role": "A documented script",
+   "evidence": "rerun",
+   "seeds": "config/base.yaml",
+   "compared_with": "git status: committed results unchanged",
+   "env": "PYTHONPATH=code (exported by scripts/gate_runners/run_A_checks.sh; not echoed in the CMD line)",
+   "log": "logs/runs/A_rerun_strategic_violations.log",
+   "command": "<scratch>/venvs/A/bin/python code/scripts/strategic_violations.py",
+   "cwd": null,
+   "head": "2c542f3d733c2d76a79e57013b801dced9c2a47c (run_A_checks.sh: cd <scratch>/wt/A_2c542f3)",
+   "start": "2026-12-08T20:01:03-05:00",
+   "exit_code": 0,
+   "duration_s": 75
+  },
+  {
+   "id": "A_rerun_violation_summary",
+   "role": "A documented script",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": "git status: committed results unchanged",
+   "env": "PYTHONPATH=code (exported by scripts/gate_runners/run_A_checks.sh; not echoed in the CMD line)",
+   "log": "logs/runs/A_rerun_violation_summary.log",
+   "command": "<scratch>/venvs/A/bin/python code/scripts/violation_summary.py",
+   "cwd": null,
+   "head": "2c542f3d733c2d76a79e57013b801dced9c2a47c (run_A_checks.sh: cd <scratch>/wt/A_2c542f3)",
+   "start": "2026-12-08T20:02:18-05:00",
+   "exit_code": 0,
+   "duration_s": 1
+  },
+  {
+   "id": "A_rerun_monitor_records",
+   "role": "A documented script",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": "git status: committed results unchanged",
+   "env": "PYTHONPATH=code (exported by scripts/gate_runners/run_A_checks.sh; not echoed in the CMD line)",
+   "log": "logs/runs/A_rerun_monitor_records.log",
+   "command": "<scratch>/venvs/A/bin/python code/scripts/monitor_records.py",
+   "cwd": null,
+   "head": "2c542f3d733c2d76a79e57013b801dced9c2a47c (run_A_checks.sh: cd <scratch>/wt/A_2c542f3)",
+   "start": "2026-12-08T20:02:19-05:00",
+   "exit_code": 0,
+   "duration_s": 11
+  },
+  {
+   "id": "C_smoke_A_matched_benchmark",
+   "role": "Game 1 smoke (2 days x 4 policies)",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": "first 2 days of saved 60-day run",
+   "env": null,
+   "log": "logs/runs/C_smoke_A_matched_benchmark.log",
+   "command": "<scratch>/venvs/A/bin/python -I scripts/A_matched_benchmark.py --upstream <scratch>/wt/A_2c542f3_input --out <scratch>/rerun/smoke --limit 2 --workers 2",
+   "cwd": "<workspace>/WargameOverfitVersion/course_final",
+   "head": "C a79cdc0 scripts, upstream A 2c542f3d733c2d76a79e57013b801dced9c2a47c (run_C_checks.sh)",
+   "start": "2026-12-08T20:04:23-05:00",
+   "exit_code": 0,
+   "duration_s": 10
+  },
+  {
+   "id": "C_rerun_A_matched_benchmark_highs",
+   "role": "Game 1 60-day matched benchmark (HiGHS)",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": "course_final/results/A_rule_benchmark/highs",
+   "env": null,
+   "log": "logs/runs/C_rerun_A_matched_benchmark_highs.log",
+   "command": "<scratch>/venvs/A/bin/python -I scripts/A_matched_benchmark.py --upstream <scratch>/wt/A_2c542f3_input --out <scratch>/rerun/A_rule_benchmark/highs --workers 4",
+   "cwd": "<workspace>/WargameOverfitVersion/course_final",
+   "head": "C a79cdc0 scripts, upstream A 2c542f3d733c2d76a79e57013b801dced9c2a47c (run_C_checks.sh)",
+   "start": "2026-12-08T20:04:33-05:00",
+   "exit_code": 0,
+   "duration_s": 85
+  },
+  {
+   "id": "C_rerun_A_matched_benchmark_gurobi",
+   "role": "Game 1 Gurobi cross-check",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": "course_final/results/A_rule_benchmark/gurobi_crosscheck",
+   "env": null,
+   "log": "logs/runs/C_rerun_A_matched_benchmark_gurobi.log",
+   "command": "<scratch>/venvs/A/bin/python -I scripts/A_matched_benchmark.py --upstream <scratch>/wt/A_2c542f3_input --out <scratch>/rerun/A_rule_benchmark/gurobi_crosscheck --workers 4 --solver GUROBI",
+   "cwd": "<workspace>/WargameOverfitVersion/course_final",
+   "head": "C a79cdc0 scripts, upstream A 2c542f3d733c2d76a79e57013b801dced9c2a47c (run_C_checks.sh)",
+   "start": "2026-12-08T20:05:58-05:00",
+   "exit_code": 0,
+   "duration_s": 87
+  },
+  {
+   "id": "C_rerun_A_benchmark_analysis",
+   "role": "Game 1 paired statistics and checks",
+   "evidence": "rerun",
+   "seeds": "bootstrap rng 6974, 10,000 draws",
+   "compared_with": "course_final/results/A_rule_benchmark/analysis",
+   "env": null,
+   "log": "logs/runs/C_rerun_A_benchmark_analysis.log",
+   "command": "<scratch>/venvs/A/bin/python -I scripts/A_benchmark_analysis.py --bench <scratch>/rerun/A_rule_benchmark --committed <scratch>/wt/A_2c542f3_input/results/coordination_information/daily.csv --out <scratch>/rerun/A_rule_benchmark/analysis",
+   "cwd": "<workspace>/WargameOverfitVersion/course_final",
+   "head": "C a79cdc0 scripts, upstream A 2c542f3d733c2d76a79e57013b801dced9c2a47c (run_C_checks.sh)",
+   "start": "2026-12-08T20:07:25-05:00",
+   "exit_code": 0,
+   "duration_s": 2
+  },
+  {
+   "id": "C_rerun_A_learning_analysis",
+   "role": "Game 1 learning reanalysis",
+   "evidence": "rerun",
+   "seeds": "bootstrap rng 6974",
+   "compared_with": "course_final/results/A_learning",
+   "env": null,
+   "log": "logs/runs/C_rerun_A_learning_analysis.log",
+   "command": "<scratch>/venvs/A/bin/python -I scripts/A_learning_analysis.py --upstream <scratch>/wt/A_2c542f3_input --out <scratch>/rerun/A_learning",
+   "cwd": "<workspace>/WargameOverfitVersion/course_final",
+   "head": "C a79cdc0 scripts, upstream A 2c542f3d733c2d76a79e57013b801dced9c2a47c (run_C_checks.sh)",
+   "start": "2026-12-08T20:07:27-05:00",
+   "exit_code": 0,
+   "duration_s": 5
+  },
+  {
+   "id": "C_demo_trace",
+   "role": "Demonstration trace",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": null,
+   "env": null,
+   "log": "logs/runs/C_demo_trace.log",
+   "command": "<scratch>/venvs/F/bin/python -I scripts/demo_trace.py --day 2025-04-15 --regime switch",
+   "cwd": "<workspace>/WargameOverfitVersion/course_final",
+   "head": "C a79cdc0 scripts, upstream A 2c542f3d733c2d76a79e57013b801dced9c2a47c (run_C_checks.sh)",
+   "start": "2026-12-08T20:07:32-05:00",
+   "exit_code": 0,
+   "duration_s": 0
+  },
+  {
+   "id": "C_course_final_tests",
+   "role": "Course-package tests (10)",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": "report_candidate numbers and saved files",
+   "env": null,
+   "log": "logs/runs/C_course_final_tests.log",
+   "command": "<scratch>/venvs/F/bin/python -m unittest discover -s tests -v",
+   "cwd": "<scratch>/cf_copy",
+   "head": "C a79cdc0 scripts, upstream A 2c542f3d733c2d76a79e57013b801dced9c2a47c (run_C_checks.sh)",
+   "start": "2026-12-08T20:07:32-05:00",
+   "exit_code": 0,
+   "duration_s": 5
+  },
+  {
+   "id": "Beb_prepare",
+   "role": "Game 2 adapter (reads A @ 2c542f3, verifies commit and hashes)",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": "manifest verified=True",
+   "env": null,
+   "log": "logs/runs/Beb_prepare.log",
+   "command": "<scratch>/venvs/B/bin/python historical/prepare.py --mode cached",
+   "cwd": "<scratch>/wt/B_eb7beea",
+   "head": "eb7beeaf015ac673aab0f662ceb4ab32eb7376f4",
+   "start": "2026-12-08T20:01:23-05:00",
+   "exit_code": 0,
+   "duration_s": 1
+  },
+  {
+   "id": "Beb_39-historical-strategic-response",
+   "role": "Game 2 experiment 39",
+   "evidence": "rerun",
+   "seeds": "20261207, 100 runs",
+   "compared_with": "course_final/results/B_historical (sha256)",
+   "env": null,
+   "log": "logs/runs/Beb_39-historical-strategic-response.log",
+   "command": "<scratch>/venvs/B/bin/python experiments/39-historical-strategic-response.py --input-dir <scratch>/wt/B_eb7beea/results/historical/baseline --runs 100 --seed 20261207 --output <scratch>/rerun/B_historical/39-historical-strategic-response.dat",
+   "cwd": "<scratch>/wt/B_eb7beea",
+   "head": "eb7beeaf015ac673aab0f662ceb4ab32eb7376f4",
+   "start": "2026-12-08T20:01:24-05:00",
+   "exit_code": 0,
+   "duration_s": 2
+  },
+  {
+   "id": "Beb_41-historical-sequential-budget",
+   "role": "Game 2 experiment 41",
+   "evidence": "rerun",
+   "seeds": "20261207, 100 runs",
+   "compared_with": "course_final/results/B_historical (sha256)",
+   "env": null,
+   "log": "logs/runs/Beb_41-historical-sequential-budget.log",
+   "command": "<scratch>/venvs/B/bin/python experiments/41-historical-sequential-budget.py --input-dir <scratch>/wt/B_eb7beea/results/historical/baseline --runs 100 --seed 20261207 --output <scratch>/rerun/B_historical/41-historical-sequential-budget.dat",
+   "cwd": "<scratch>/wt/B_eb7beea",
+   "head": "eb7beeaf015ac673aab0f662ceb4ab32eb7376f4",
+   "start": "2026-12-08T20:01:26-05:00",
+   "exit_code": 0,
+   "duration_s": 1
+  },
+  {
+   "id": "Beb_45-historical-monitor-design",
+   "role": "Game 2 experiment 45",
+   "evidence": "rerun",
+   "seeds": "20261207, 100 runs",
+   "compared_with": "course_final/results/B_historical (sha256)",
+   "env": null,
+   "log": "logs/runs/Beb_45-historical-monitor-design.log",
+   "command": "<scratch>/venvs/B/bin/python experiments/45-historical-monitor-design.py --input-dir <scratch>/wt/B_eb7beea/results/historical/baseline --runs 100 --seed 20261207 --output <scratch>/rerun/B_historical/45-historical-monitor-design.dat",
+   "cwd": "<scratch>/wt/B_eb7beea",
+   "head": "eb7beeaf015ac673aab0f662ceb4ab32eb7376f4",
+   "start": "2026-12-08T20:01:27-05:00",
+   "exit_code": 0,
+   "duration_s": 2
+  },
+  {
+   "id": "Beb_unittest",
+   "role": "B regression tests at eb7beea",
+   "evidence": "rerun (FAILED: 3 plotting errors)",
+   "seeds": null,
+   "compared_with": null,
+   "env": null,
+   "log": "logs/runs/Beb_unittest.log",
+   "command": "<scratch>/venvs/B/bin/python -m unittest discover -s tests -v",
+   "cwd": "<scratch>/wt/B_eb7beea",
+   "head": "eb7beeaf015ac673aab0f662ceb4ab32eb7376f4",
+   "start": "2026-12-08T20:01:29-05:00",
+   "exit_code": 1,
+   "duration_s": 30
+  },
+  {
+   "id": "B55_rerun_from_bundle",
+   "role": "Experiment 55 observation designs, run from the prototype archive",
+   "evidence": "rerun",
+   "seeds": "20261207, 100 runs x 100 draws",
+   "compared_with": "course_final/results/B_exp55",
+   "env": null,
+   "log": "logs/runs/B55_rerun_from_bundle.log",
+   "command": "B_OPS=repos/B_3460693 B_PY=<venv A python> CF=<copy of course_package> python -I course_package/scripts/B_runners/b_exp55_runner.py && ... b_exp55_analyze.py",
+   "cwd": null,
+   "head": "B 3460693dc81741f0129da4a4f4d7b0320a566549 and C a79cdc0, from the unpacked prototype archive",
+   "start": "2026-12-08T20:28:32-05:00",
+   "exit_code": 0,
+   "duration_s": 17
+  },
+  {
+   "id": "B59_check_repository",
+   "role": "B tools/check-repository.py",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": null,
+   "env": null,
+   "log": "logs/runs/B59_check_repository.log",
+   "command": "<scratch>/venvs/B/bin/python tools/check-repository.py",
+   "cwd": null,
+   "head": "59fbe095119364b793e1398a83d5b1603a4d66af (run_B_checks.sh: cd <scratch>/wt/B_59fbe09)",
+   "start": "2026-12-08T19:58:02-05:00",
+   "exit_code": 0,
+   "duration_s": 0
+  },
+  {
+   "id": "B59_python_checks",
+   "role": "B simulation/multi-generator/python_checks.py",
+   "evidence": "rerun",
+   "seeds": null,
+   "compared_with": null,
+   "env": null,
+   "log": "logs/runs/B59_python_checks.log",
+   "command": "<scratch>/venvs/B/bin/python simulation/multi-generator/python_checks.py",
+   "cwd": null,
+   "head": "59fbe095119364b793e1398a83d5b1603a4d66af (run_B_checks.sh: cd <scratch>/wt/B_59fbe09)",
+   "start": "2026-12-08T19:58:02-05:00",
+   "exit_code": 0,
+   "duration_s": 7
+  },
+  {
+   "id": "B59_unittest",
+   "role": "B regression tests at 59fbe09",
+   "evidence": "rerun (FAILED: 3 plotting errors)",
+   "seeds": null,
+   "compared_with": null,
+   "env": null,
+   "log": "logs/runs/B59_unittest.log",
+   "command": "<scratch>/venvs/B/bin/python -m unittest discover -s tests -v",
+   "cwd": null,
+   "head": "59fbe095119364b793e1398a83d5b1603a4d66af (run_B_checks.sh: cd <scratch>/wt/B_59fbe09)",
+   "start": "2026-12-08T19:58:09-05:00",
+   "exit_code": 1,
+   "duration_s": 84
+  },
+  {
+   "id": "B59_rerun_64-multi-stage-games",
+   "role": "Controlled benchmark 64",
+   "evidence": "rerun",
+   "seeds": "documented default 20261208",
+   "compared_with": "B results/64-*.dat and check-baselines fingerprint",
+   "env": null,
+   "log": "logs/runs/B59_rerun_64-multi-stage-games.log",
+   "command": "python simulation/experiments/64-multi-stage-games.py (documented defaults) --output <scratch>/rerun/multi/64-multi-stage-games.dat",
+   "cwd": "<scratch>/wt/B_59fbe09",
+   "head": "59fbe095119364b793e1398a83d5b1603a4d66af",
+   "start": "2026-12-08T20:12:45-05:00",
+   "exit_code": 0,
+   "duration_s": 0
+  },
+  {
+   "id": "B59_rerun_65-multi-censored-learning",
+   "role": "Controlled benchmark 65",
+   "evidence": "rerun",
+   "seeds": "documented default 20261208",
+   "compared_with": "B results/65-*.dat and check-baselines fingerprint",
+   "env": null,
+   "log": "logs/runs/B59_rerun_65-multi-censored-learning.log",
+   "command": "python simulation/experiments/65-multi-censored-learning.py (documented defaults) --output <scratch>/rerun/multi/65-multi-censored-learning.dat",
+   "cwd": "<scratch>/wt/B_59fbe09",
+   "head": "59fbe095119364b793e1398a83d5b1603a4d66af",
+   "start": "2026-12-08T20:12:45-05:00",
+   "exit_code": 0,
+   "duration_s": 2
+  },
+  {
+   "id": "B59_rerun_66-multi-repeated-learning",
+   "role": "Controlled benchmark 66",
+   "evidence": "rerun",
+   "seeds": "documented default 20261208",
+   "compared_with": "B results/66-*.dat and check-baselines fingerprint",
+   "env": null,
+   "log": "logs/runs/B59_rerun_66-multi-repeated-learning.log",
+   "command": "python simulation/experiments/66-multi-repeated-learning.py (documented defaults) --output <scratch>/rerun/multi/66-multi-repeated-learning.dat",
+   "cwd": "<scratch>/wt/B_59fbe09",
+   "head": "59fbe095119364b793e1398a83d5b1603a4d66af",
+   "start": "2026-12-08T20:12:47-05:00",
+   "exit_code": 0,
+   "duration_s": 66
+  },
+  {
+   "id": "B59_rerun_fleet_71_78",
+   "role": "Fleet experiments 71-78",
+   "evidence": "rerun",
+   "seeds": "20261210; 100 runs (71-77), 50 (78)",
+   "compared_with": "check-baselines fingerprints and committed summary JSON",
+   "env": null,
+   "log": "logs/runs/B59_rerun_fleet_71_78.log",
+   "command": "python simulation/run-all.py --fleet-only --output-dir <scratch>/rerun/fleet",
+   "cwd": "<scratch>/wt/B_59fbe09",
+   "head": "59fbe095119364b793e1398a83d5b1603a4d66af",
+   "start": "2026-12-08T20:10:10-05:00",
+   "exit_code": 0,
+   "duration_s": 113
+  },
+  {
+   "id": "B59_rerun_74",
+   "role": "Fleet experiment 74 (single rerun)",
+   "evidence": "rerun",
+   "seeds": "20261210, 100 runs",
+   "compared_with": "check-baselines fingerprint",
+   "env": null,
+   "log": "logs/runs/B59_rerun_74.log",
+   "command": "python simulation/experiments/74-fleet-resilience.py --runs 100 --seed 20261210 --output <scratch>/rerun/B74/74-fleet-resilience.dat",
+   "cwd": "<scratch>/wt/B_59fbe09",
+   "head": "59fbe095119364b793e1398a83d5b1603a4d66af",
+   "start": "2026-12-08T20:09:29-05:00",
+   "exit_code": 0,
+   "duration_s": 21
+  }
+ ],
+ "failed_checks": [
+  {
+   "check": "B unittest at eb7beea and 59fbe09",
+   "result": "3 errors in test_makefile.test_plotting_backends",
+   "cause": "make figure step: 'Expected one dataset for 56-canonical-directional-weights; found 0' (dataset absent from a clean checkout; GNU Make 3.81)",
+   "affects_reported_numbers": false
+  },
+  {
+   "check": "FERC reference URL",
+   "result": "HTTP 403 to automated requests",
+   "cause": "site blocks automated clients; recorded as manually rechecked in the baseline FINAL_AUDIT.md",
+   "affects_reported_numbers": false
+  }
+ ],
+ "comparisons": {
+  "reruns_vs_saved.csv": {
+   "rows": 24,
+   "statuses": [
+    "byte-identical",
+    "equal"
+   ]
+  },
+  "b_reruns_vs_saved.csv": {
+   "rows": 20,
+   "statuses": [
+    "byte-identical",
+    "identical data",
+    "identical values",
+    "numerically identical"
+   ]
+  }
+ },
+ "claim_verification": {
+  "rows": 116,
+  "passed": 116,
+  "mismatched": 0,
+  "table": "claims_verified.csv",
+  "log": "logs/verify_claims.log"
+ },
+ "smoke_test": {
+  "script": "prototype/run_smoke.sh",
+  "log": "logs/smoke_fresh_env.log"
+ },
+ "report_build": {
+  "engine": "Tectonic 0.17.0",
+  "builds": 2,
+  "logs": [
+   "logs/report_build1_tectonic.log",
+   "logs/report_build2_tectonic.log",
+   "logs/report_latex.log"
+  ],
+  "page_check": "logs/report_pages.txt"
+ }
+}

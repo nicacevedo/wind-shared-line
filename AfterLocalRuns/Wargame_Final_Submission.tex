@@ -1,0 +1,241 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.78in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,xcolor,graphicx,float,enumitem,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162D42}\definecolor{accent}{HTML}{176B75}\definecolor{muted}{HTML}{41566A}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt plus 1pt}\setlist{nosep,leftmargin=*}
+\setlength{\abovecaptionskip}{4pt}\setlength{\belowcaptionskip}{0pt}\setlength{\intextsep}{5pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{muted}6.S974 / 2.S988 / 1.S980}\rhead{\small\color{muted}Computational Wargame | Workshop 2}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[2]{\section*{\color{ink}#1\quad #2}}
+\newcommand{\sub}[1]{\par\vspace{3pt}\textbf{\color{ink}#1}\par\vspace{-2pt}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\note}[1]{{\small\color{muted}#1}\par}
+\begin{document}
+{\color{accent}\small\textbf{FINAL REPORT \quad / \quad DECEMBER 9, 2026}}\par
+{\LARGE\bfseries\color{ink} Strategic coordination, learning and resilient monitoring of wind--storage owners sharing a grid connection\par}
+\vspace{4pt}{\large Nicolas Acevedo Villena, Subham Saha, Ziqi Wei}\par
+\vspace{3pt}\hrule\vspace{3pt}
+\sect{a)}{Setting and research questions}
+Five independently owned wind farms, each with a battery, export through a common point of interconnection (POI). Every hour each owner chooses how much wind to sell, store or curtail and when to discharge. When aggregate requests exceed the connection limit, delivery is curtailed and the owners pay a shared modeled congestion charge. One owner's decisions therefore change others' payoffs. In addition, owners have private information about availability and storage; a monitor with scarce verification resources cannot directly observe all operating conditions. These two challenges motivate a computational wargame combining noncooperative dispatch, learning under partial observation, strategic reporting and resilient monitoring.
+\begin{enumerate}[label=\textbf{RQ\arabic*.}]
+\item How do decentralized strategic decisions and rival information affect performance relative to a fixed operating rule and centralized coordination? Measure fleet operating margin, net settlement and attempted overflow.
+\item What can owners learn from their own settlement records, and how does learning change beliefs, decisions and payoffs? Measure recognition, forecast error, action changes and paired earnings.
+\item Which monitoring policies and information designs protect the system under noncompliance, disruption and adaptive strategic behavior, and at what cost? Measure reserve shortfall, alarms, audits, reporting gain and tail exposure.
+\end{enumerate}
+\textbf{Building on Workshop 1.} Our initial 14-cell study compared control, foresight, congestion-charge allocation and information over 60 days \cite{workshop}. Following the instructor's subsequent guidance to prioritize the course requirements, we retain the perfect-foresight equal-charge game, add a matched nonstrategic rule and equilibrium verification, characterize learning, and evaluate contested conditions and redesigns. The final study emphasizes comparable outcomes and explicit game-theoretic assumptions rather than a more elaborate market model.
+\sect{b)}{Literature and current practice}
+ERCOT dispatches resources in real time using security-constrained economic dispatch (SCED), subject to resource and transmission limits, and publishes settlement prices and delayed resource-level disclosures \cite{ercot,sced,prices}. Zhu et al. \cite{zhu} motivate wind--battery scheduling with a shared interconnection and battery constraints. Monderer and Shapley \cite{potential} give the exact-potential framework for our equal-charge dispatch game. Fudenberg and Levine \cite{learning} motivate learning from repeated strategic interactions. Inspection games and security games \cite{inspection,security} motivate scarce verification and commitment. Our contribution is a linked testbed that compares these decision and information structures, not a proposed ERCOT market rule.
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}Y@{}}\toprule
+\textbf{Historical inputs} & Hourly SCED high sustained limit (HSL) and West Hub real-time prices, March--April 2025. HSL is a modeled availability proxy, not independently verified physical capability.\\
+\textbf{Stipulated model} & Shared POI, battery sizing, proportional delivery, equal overflow charge, perfect foresight of own inputs, report-dependent allocation, Gaussian reference noise, audit costs and sanctions. No actual misconduct is inferred.\\\bottomrule
+\end{tabularx}
+\newpage
+\sect{c)}{Game formulation}
+\sub{Game 1: noncooperative dispatch (five owners, 24 hours)}
+At decision hour $h$, owner $i\in\{1,\ldots,5\}$ chooses a remaining-horizon plan $a_i=(c_{it},d_{it},r_{it})_{t\ge h}$ for charging, discharging and curtailment. Available wind $W_{it}$ and price $\pi_t$ are exogenous. For unit-hour intervals, export requests and battery state of charge (SOC) follow
+\begin{align}
+q_{it}&=W_{it}-c_{it}-r_{it}+d_{it}, &s_{i,t+1}&=s_{it}+\eta c_{it}-d_{it}/\eta,\\
+0\le c_{it}+r_{it}&\le W_{it},\quad r_{it}\ge0, &0\le c_{it},d_{it}&\le P_i,\quad 0\le s_{it}\le E_i.
+\end{align}
+Here $\eta=.922$, initial SOC is $E_i/2$ and terminal SOC must be at least its initial value. Power $P_i=.29N_i$, energy $E_i=1.5P_i$, and POI capacity $K=.6\sum_iN_i=156.95$ MW, where $N_i$ is the resource's 99.5th-percentile HSL. The feasible plan set $\mathcal A_i(s_{ih})$ is individual, not a shared hard constraint. Let $Q_t=\sum_jq_{jt}$ and $V_t=\pos{Q_t-K}$. The planned payoff is
+\begin{equation}
+U_i^h(a)=\underbrace{\sum_{t\ge h}\big[\pi_tq_{it}-10d_{it}-.001(c_{it}+d_{it}+r_{it})\big]}_{f_i^h(a_i)}-\frac{100}{5}\sum_{t\ge h}V_t(a). \label{eq:dispatch}
+\end{equation}
+The nonstrategic controller accepts $\tilde q_{it}=q_{it}\min(1,K/Q_t)$ for $Q_t>0$ (zero otherwise), reconciles the physical battery actions, and updates SOC. Realized margin is $J_i=\sum_t(\pi_t\tilde q_{it}-10\tilde d_{it})$; net settlement subtracts $\sum_t100V_t/5$. Attempted overflow is not a physical capacity violation; the charge is not a measured social loss.
+
+\textbf{Information and timing.} Each owner observes own SOC and the remaining own wind and price path (perfect-foresight benchmark). It either knows rival plans, forecasts zero rival requests, or learns a forecast from private settlements. Each hour: observe $\to$ choose plans $\to$ execute first hour through the controller $\to$ settle and update state/belief. Each day terminates at hour 24. The centralized benchmark maximizes $\sum_i f_i^h(a_i)$ subject to $Q_t\le K$ and the individual constraints; it is not another strategic player.\cite{repoA}
+
+\sub{Game 2: sequential reporting and verification (historical-input scenarios)}
+The monitor and a focal owner form a general-sum inspection game on compliant trajectories from Game 1. In a four-hour window $k$, the owner knows modeled true availability (wind HSL, not its battery export request), the fixed rival requests and prices. It selects a truthful or discrepant availability report from a finite grid. For capability $w_t$, report $\ell_t$ and fixed rival requests $R_t$, the counterfactual allocation is $x_t=\min(w_t,\ell_t,K\ell_t/(\ell_t+R_t))$ (zero at zero denominator). The reporting gain $G_k$ is the difference in energy revenue from truthful reporting, holding rivals fixed. The monitor sees the report and a reference with independent Gaussian error (SD 1 MW), not true capability. It applies a one-sided test (level .05) and commits to alarm-conditional or uniform verification from a finite policy library. An audit $A_k\in\{0,1\}$ uses one unit of remaining budget $B_k$, reveals modeled ground truth, and applies a stipulated sanction $S_k$ on a verified violation (a \$50 fine plus positive gain disgorgement in the budget experiments).
+\begin{equation}
+B_{k+1}=B_k-A_k,\quad 0\le A_k\le B_k;\qquad
+U_G=\mathbb E\sum_{k=1}^{6}(G_k-A_k S_k),\quad
+J_M=\mathbb E\sum_{k=1}^{6}(G_k+c_A A_k). \label{eq:monitor}
+\end{equation}
+The owner maximizes $U_G$; the monitor minimizes $J_M$, using \emph{gross} reporting gain as a stipulated harm proxy, not unrecovered gain or social welfare. Fines are transfers. The initial budget is 1, 3 or 6 audits; the episode ends after six windows. The offline owner knows the day's six scenario windows, but not future reference noise or audit realizations. The monitor commits first; reporting, noisy observation, verification, settlement and budget update then repeat. Reports do not feed back into physical dispatch. This is a reduced-form security game conditioned on Game 1 outputs, not a coupled redispatch equilibrium.\cite{repoB}
+\newpage
+\sect{d)}{Solution approach and strategic results (RQ1)}
+\sub{Equilibrium of the planning game}
+The common overflow term in (\ref{eq:dispatch}) makes this an exact potential game. Define
+\[
+\Phi^h(a)=\sum_i f_i^h(a_i)-\frac{100}{5}\sum_{t\ge h}V_t(a).
+\]
+For any unilateral change, $U_i^h(a'_i,a_{-i})-U_i^h(a)=\Phi^h(a'_i,a_{-i})-\Phi^h(a)$. Since $\Phi^h$ is continuous on a compact product of feasible sets, a global maximizer exists and is a pure Nash equilibrium. The potential is concave; exact best responses weakly increase it, as do their damped steps. Monotonicity alone is not a convergence proof. The implemented solver uses sequential best-response linear programs (damping .5), stopping when the maximum unilateral gain is at most \$1. The course-package run reports convergence at every informed decision hour, at most 16 sweeps, maximum residual \$0.997; a Gurobi re-solve agrees within \$0.015/day. This verifies an $\varepsilon$-Nash condition for the hourly remaining-horizon planning problem, not a feedback equilibrium of the repeated day.\cite{repoA,coursepkg}
+
+\textbf{Game 2 solution.} For each committed policy, backward induction on (window, remaining budget) computes the focal owner's best response. The monitor selects the minimum-cost policy in its finite library anticipating this response. This is a restricted leader--follower commitment solution, not a general dynamic Stackelberg equilibrium. Gaussian noise is integrated analytically; the historical comparison averages exact conditional expectations across 20 days.
+\sub{Matched comparison on historical inputs}
+The fixed rule charges at low prices, discharges at high prices subject to terminal feasibility and otherwise sells available wind (curtailing at negative prices). Thresholds are the median and 75th percentile on the first 30 days (\$16.33/34.29 per MWh); the last 30 are held out from threshold fitting. All policies share the same daily inputs, constraints and realization. March 9 is excluded because it has 23 hours.\cite{repoA,coursepkg}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{Policy} & \textbf{Margin} & \textbf{Net} & \textbf{Overflow} & \textbf{Margin gain [95\% CI]}\\\midrule
+Fixed rule &55,117&13,425&417&--\\
+Zero-rival optimizer &60,015&14,001&460&4,898 [2,173; 8,993]\\
+Informed $\varepsilon$-Nash &61,358&45,949&154&6,241 [3,524; 10,320]\\
+Central planner &61,951&61,951&0&6,834 [4,111; 10,889]\\\bottomrule
+\end{tabular}
+\caption{60 matched days. Margin and net settlement in \$/day; attempted overflow in MWh/day. Paired 95\% bootstrap intervals resample days (10,000 draws); descriptive for the sampled spring period.}
+\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.96\linewidth]{dispatch_comparison.pdf}\caption{Gains over the fixed rule on all days and the 30 held-out days.}
+\end{figure}
+\textbf{Answer to RQ1.} Informed equilibrium dispatch earns \$6,241/day (11.3\%) more than the fixed rule, on 50/60 days; the median gain is \$2,792, so high-price days contribute disproportionately. Knowing rival plans adds \$1,343/day over the zero-rival optimizer and reduces attempted overflow by 66.5\%. Individual schedules add nothing once the aggregate is known in this aggregative payoff. Central coordination adds \$593/day (about 1\% of central margin). These results compare policy and information together; they are not a universal superiority claim for equilibrium. Net-settlement differences are amplified by the stipulated charge.
+\newpage
+\sect{e)}{Learning and adaptation (RQ2)}
+\sub{Belief-based policy under partial observation}
+Owners do not observe rival plans. From its own positive request and accepted export, the owner obtains an exact aggregate-rival observation when delivery is curtailed; full acceptance supplies only an upper bound, and zero request supplies no information. Of 480 focal-owner hours, 94 observations are exact, 310 censored and 76 empty. Each owner approximates rival wind from its own capacity factor. Two candidate policies forecast rival requests: A uses the baseline price rule, B changes the largest rival's thresholds. The owner starts the day with belief $b_0=.5$ on B. It uses a mixed prior $p_t=.02+.96b_t$ and updates after observation $o_t$ by
+\begin{equation}
+b_{t+1}=\frac{p_t L_B(o_t)}{p_t L_B(o_t)+(1-p_t)L_A(o_t)}.
+\end{equation}
+A Gaussian density supplies the point likelihood (SD 8\% of rival nameplate); a Gaussian CDF supplies the censored likelihood. With no observation the likelihoods coincide. The next action optimizes the remaining horizon against the belief-weighted rival forecast. This implements the lecture's choose--observe--update loop, not model-free RL or empirical-frequency fictitious play.\cite{repoA,course}
+
+\textbf{Matched experiments.} In the adaptive regime the focal owner updates, freezes beliefs at 50/50, or uses persistence; its peers update in the matched comparison. In a recognition experiment rivals follow a fixed rule or the largest rival switches at noon. Twenty April days are used in each paired arm.\cite{coursepkg}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{learning_trajectories.png}\caption{Focal posterior (median and interquartile range) and daily payoff differences. Course-package analysis of the 20 matched days.}
+\end{figure}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Y r@{}}\toprule
+\textbf{Quantity (20 matched days)}&\textbf{Result [paired 95\% bootstrap CI]}\\\midrule
+Focal net: updating minus frozen (\$/day)&$-2.85$ [$-23.89$, $+14.42$]\\
+Fleet net: updating minus frozen (\$/day)&$+17.58$ [$-19.78$, $+70.15$]\\
+Changed focal decisions; changed peers&15/480; 0/1,920\\
+Two-policy predictor minus persistence (\$/day)&$-1,777.53$ [$-2,968.12$, $-762.14$]\\
+Forecast MAE: updating minus frozen (MW)&$+0.10$ [$-0.02$, $+0.22$]\\
+Posterior $\ge .75$ after noon (switch / control)&8/20; 5/20\\
+Afternoon belief: switch minus control&$+.049$ [$+.009$, $+.098$]\\\bottomrule
+\end{tabularx}
+\caption{Course-package reanalysis of hourly records; intervals resample paired days.}
+\end{table}
+\textbf{Answer to RQ2.} Settlements weakly distinguish the switch, mostly late in the day, but belief updating changes few decisions and yields no established forecast or payoff improvement. Persistence performs better, although it changes the forecast specification as well as the update rule. Beliefs cross .5 at most twice within a day. Equal likelihoods imply $b_{t+1}-.5=.96(b_t-.5)$: an uninformative belief can stabilize without discovering the type. Daily resets prevent a long-run convergence or collusion claim.
+
+A separate two-owner synthetic benchmark (B64--65) clarifies the lecture concepts: simultaneous best responses cycle from 38/49 starting profiles, while sequential updates reach fixed points from all 49. Censored learning without exploration retains the wrong type in all 100 runs; 2\% exploration identifies it in all 100, reducing mean regret from 425 to 25.67 modeled dollars/round. This is a controlled illustration, not evidence of historical convergence.\cite{repoB}
+\newpage
+\sect{f)}{Contested conditions (RQ3)}
+We consider a modeled compliance violation, a nonadversarial physical disruption and strategic reporting. Distinguishing capability, compliance and intent is central to the security problem.
+\sub{Operating consequences and observational limits}
+A modeled one-hour reserve award $H=.2P_i$ imposes $s_{i,t+1}\ge H/\eta$ and $d_{it}+H\le P_i$. A paired counterfactual relaxes only the focal owner's energy floor; reserve payments cancel, and no reserve deployment is simulated. The reported outcomes are:
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Y r@{}}\toprule
+\textbf{Relaxed minus compliant (20 days)}&\textbf{Mean [paired 95\% CI]}\\\midrule
+Focal net settlement (\$/day)&$+90.11$ [$+2.31$, $+186.82$]\\
+Other owners' net (\$/day)&$-133.03$ [$-312.79$, $+27.85$]\\
+Fleet net (\$/day)&$-42.91$ [$-287.22$, $+187.89$]\\
+Modeled reserve shortfall (MWh/day)&$+40.06$ [$+27.91$, $+53.60$]\\\bottomrule
+\end{tabularx}
+\caption{Reported matched compliance experiment (A). No observed misconduct or unserved load is inferred.}
+\end{table}
+The private benefit and additional reserve deficiency demonstrate an incentive conflict; the fleet net effect is uncertain (interval includes zero). Ideal SOC telemetry identifies all 141 deficient hours on the relaxed trajectories and no compliant hour, but cannot infer intent. The matched physical-fault and deliberate-curtailment case shows that comparable event-hour export and SOC records may arise from different causes. Whole-day trajectories can differ due to replanning, so the evidence supports a limit to identification, not universal observational equivalence. Independent availability and component measurements are therefore important.\cite{repoA,coursepkg}
+
+\sub{Strategic response under limited verification resources}
+In the historical reporting game the owner anticipates the committed policy and remaining audit resources. Experiments 41 and 45 compare exact conditional expectations across six windows/day on the same 20 historical-input days; audits are perfect in the model. The no-audit benchmark has gross gain \$1,347/day.\cite{repoB,coursepkg}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+&\multicolumn{2}{c}{\textbf{Audit on alarm (B41)}}&\multicolumn{3}{c}{\textbf{Minimum monitor objective (B45)}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+\textbf{Budget}&Gross gain&Mean audits&Cost/audit&Alarm-only&Uniform\\\midrule
+1&1,111&0.80&0 / 100&1,111 / 1,192&1,051 / 1,151\\
+3&711&1.47&0 / 100&711 / 858&655 / 955\\
+6&245&0.30&0 / 100&245 / 276&0 / 600\\\bottomrule
+\end{tabular}
+\caption{Gross gain and monitor objective in modeled \$/day. Audit cost in \$/audit. Policy library is optimized separately for each budget and cost.}
+\end{table}
+Increasing available verification reduces gross gain in the tested response. Mean audits need not rise with budget because the owner's response changes. Uniform verification gives lower modeled objective with free audits; at \$100/audit the alarm-based policy is better for budgets 3 and 6. This is strategic adaptation to commitment, not learning an unknown defender. The monitor is limited by its reference model: a separate reference-misspecification experiment (B39) reports 24.2\% violating windows under misspecification versus 0\% with the correctly specified screen, at the same stipulated sanction. Alarm rate alone is not a protection metric. The vulnerability is the combination of private information, misaligned incentives and scarce verification, rather than a claim about a specific real facility.
+
+\textbf{System implication.} Physical feasibility, truthful information and incentive compatibility are distinct. The dispatch monitor needs independent evidence to separate noncompliance from disruption; the reporting monitor needs both useful information and enough verification resources to make its commitment effective.
+\newpage
+\sect{g)}{Resilient design (RQ3)}
+\sub{Structural redesign: improve the information available to the monitor}
+We retain decentralized ownership and change the measurement architecture, an information-structure intervention rather than a new dispatch policy. Aggregate export alone cannot distinguish every feasible internal wind--battery allocation; component or SOC observations provide additional constraints on the underlying state.
+
+Experiment 55 compares four designs on the same 100 synthetic weeks (168 hours, 42 four-hour windows/week), with 100 noise draws per window/design. The reference model, fixed discrepancy profiles and nominal per-window significance level of 5\% are common. The reported honest alarm rate is a Monte Carlo estimate; contested rates below are average exact Gaussian power over all 4,200 windows, including windows without a visible shift.\cite{repoB,coursepkg}
+\begin{figure}[H]\centering\includegraphics[width=.96\linewidth]{sensing_comparison.pdf}\caption{Average alarm rates for nominal honest reports and fixed discrepancies. More channels increase screening information without a material change in nominal alarm frequency.}
+\end{figure}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{Architecture}&\textbf{Honest \%}&\textbf{Contested \%}&\textbf{Visible shift \%}&\textbf{Alarm $\mid$ visible \%}\\\midrule
+Aggregate only&5.03&5.00&0.0&--\\
++ Endpoint SOC&5.00&10.68&28.0&25.3\\
++ Full SOC path&4.95&19.74&40.3&41.6\\
+Component meters&4.97&21.59&37.0&49.9\\\bottomrule
+\end{tabular}
+\caption{Experiment 55, common trajectories and fixed discrepancy profiles. A visible shift changes the design's statistic; conditional rates are not unconditional detection rates.}
+\end{table}
+\textbf{Interpretation.} Aggregate monitoring is at chance level in this fixed-profile comparison. Additional SOC or component measurements substantially improve average detection while maintaining the modeled honest alarm level. This does not imply zero sensing cost or robustness to a new optimizing reporter: the profiles are not reoptimized for each design. It motivates testing protection under adaptive behavior and limited audits.
+\sub{Extend the reporting game to a repeated fleet stress test}
+Repository B's newer fleet model (experiments 71--78) is a controlled synthetic extension of Game 2: ten owners, 50 two-hour windows, stochastic private capability types drawn conditionally on common weather, public margins and shared capacity, noisy references, perfect audits and simultaneous reports. Unlike Game 1 it omits storage; unlike historical Game 2 it permits all owners to adapt. Its state includes the public scenario, private capabilities and histories, learner state and remaining budget. Owners simultaneously choose feasible report vectors (truth included), clearing as in Game 2. Each maximizes net settlement and observes its own outcomes. The monitor allocates at most three audits per window, updating its budget as in (\ref{eq:monitor}). Belief-based owners update marginal rival distributions and audit estimates; an alternative contextual action-value learner updates from actual net settlement. Neither solves the full dynamic equilibrium.
+
+Exposure is the sum of positive unilateral reporting gains left unrecovered (rivals fixed in each counterfactual); cost evaluation also includes audit expenditure. It is not physical loss or aggregate welfare. Four committed monitoring rules are compared: D0 (binary omnibus alarms), D1 (public margin-weighted priority), D2 (audit-estimated weighted priority), D3 (protected coverage/limited weighting). D2's learning is part of its pre-specified policy.\cite{fleet}
+\newpage
+\sub{Stress testing: nominal, strategic, rare and out-of-distribution conditions}
+Experiment 74 evaluates 24 configurations (four designs $\times$ six conditions), each with 100 paired seeds, 50 windows and a hard episode budget of 50 audits. The nominal condition uses truthful owners; the stationary, shift, noise and rare conditions use the same belief-learning policy class. The held-out condition substitutes an action-value learner not used as the reference class. This is transfer across prescribed policy classes, not a trained-policy holdout. The reference-noise stress doubles its SD without recalibration. No defense observes future noise.\cite{fleet}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{4}{c}{\textbf{Mean unrecovered gain (k\$/episode)}}&\multicolumn{2}{c}{\textbf{95th percentile}}\\\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+\textbf{Scenario}&D0&D1&D2&D3&D0&D2\\\midrule
+Nominal honest&0&0&0&0&0&0\\
+Stationary&32.08&26.67&26.28&34.00&37.30&30.75\\
+Mid-episode shift&39.91&36.51&36.56&41.55&43.27&40.16\\
+Noisier reference&32.03&28.38&27.76&34.00&36.96&34.58\\
+Rare high-impact&36.12&31.08&30.69&38.24&41.02&35.51\\
+Alternative learner&13.85&9.56&9.55&15.95&19.96&14.35\\\bottomrule
+\end{tabular}
+\caption{B74 checked-in results, 100 paired realizations per arm. All four policies spend 50 audits. Monetary quantities are synthetic reporting-gain proxies.}
+\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.96\linewidth]{fleet_paired.pdf}\caption{D2 versus D0: paired reductions in exposure, with descriptive 95\% normal Monte Carlo intervals. Positive means improvement.}
+\end{figure}
+D1 and D2 reduce mean exposure in all tested contested conditions; D2 reduces the stationary mean by 18.1\% (paired saving \$5,804; interval [\$5,085, \$6,523]) and the empirical 95th percentile by 17.6\%. The rare scenario still increases exposure relative to stationary. D0's honest-owner alarm frequency rises from about .5\% to 19.0\% with noise misspecification; D2's is 14.0\%. D3 performs worse than D0 at this budget, illustrating that extra coverage is not free protection. B77 also finds that a mid-episode policy change reduces exposure under adaptive policies, while the fixed-policy mean remains nearly unchanged. The prescribed alternative learner confirms a limited form of generalization; it does not guarantee robustness against arbitrary strategies.\cite{fleet}
+\sub{Efficiency--security--resilience tradeoff}
+In experiment 78 (50 paired seeds, cap 50), an optional economic-priority policy reduces the nominal audit count from 50 (D2) to 35.16; under stationary contested behavior it uses 44.12 audits instead of 50, but leaves \$29,965 unrecovered gain rather than \$26,645. Its 95th-percentile exposure rises from \$31,959 to \$36,230. For a two-condition mixture with probability $p$ of stationary contested operation and modeled audit cost $c_A$, the optional design's cost difference is approximately
+\[
+C_{\rm opt}-C_{\rm D2}=3{,}320.29p-c_A[14.84(1-p)+5.88p].
+\]
+For example, at $p=.1$, saving audits justifies optional verification only if $c_A$ exceeds about \$23.81/audit (ignoring implementation-cost differences). Neither $p$ nor $c_A$ is estimated from real data. This quantifies the nominal verification effort worth sacrificing for protection, conditional on the scenario mix.\cite{fleet}
+
+For sensing itself, the course package also tests a fixed-input synthetic single/dual diagnostic comparison: 1,000 paired 24-window episodes per condition. The extra channel adds .010 normalized nominal audit-cost units, but saves .3915 in routine contested episodes before sensing cost. Its break-even incremental cost is $.4015p-.0100$ units/episode. This is a separate unverified-case loss proxy, not a dollar-valued physical consequence.\cite{coursepkg}
+\newpage
+\sect{h)}{Prototype and conclusions}
+\sub{Computational testbed}
+The prototype separates physical dispatch from reporting and verification so that each model's assumptions and effects are testable. Repository A uses Python, CVXPY and HiGHS for hourly planning, realization, learning and operating counterfactuals. Its CSV traces save requests, accepted export, SOC, beliefs and payoffs. Repository B validates prepared upstream records by hash and evaluates historical sequential monitoring and the synthetic sensing/fleet experiments. The course package adds the matched rule benchmark, learning analysis, tables, figures, run manifest and reproduction instructions.\cite{repoA,repoB,coursepkg,fleet}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Y c Y c Y@{}}
+\textbf{ERCOT inputs} &$\to$&\textbf{Dispatch / learning}&$\to$&\textbf{Saved operating records}\\
+Hourly wind proxy, price&&LP plans, realization, belief updates&&State, actions, settlement CSVs\\[4pt]
+\textbf{Historical adapter} &$\to$&\textbf{Reporting / monitoring}&$\to$&\textbf{Design evaluation}\\
+Pinned, hashed records&&Committed audit policies, budget state&&Gain, audits, alarms, exposure\\
+\end{tabularx}
+\end{center}
+The local course-package verification reports 23/23 upstream tests passing, 18 committed result files reproduced byte-for-byte, matched benchmark solver checks and repeated sensing-output hashes. The additional fleet results are checked-in summaries at the separately pinned newer B commit. These are distinct runs; the reporting extension does not imply storage feedback. See the course package for exact commands; the current native-Python fleet entry point is \texttt{python run\_all.py --fleet-only}. Scenario parameters, seeds and policy selections are configurable.\cite{coursepkg,fleet}
+\sub{Answers to the Wargame Scope questions}
+{\small\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}Y@{}}\toprule
+\textbf{Scope question}&\textbf{Evidence-supported answer}\\\midrule
+1. Strategic vs. nonstrategic & Informed dispatch improves fleet margin by \$6,241/day over the matched rule (50/60 days better), with 63\% less attempted overflow.\\
+2. Equilibrium vs. heuristic & Verified planning $\varepsilon$-Nash improves over zero-rival optimization by \$1,343/day; centralized coordination adds \$593/day.\\
+3. What learning discovers & Censored settlements weakly reveal a rival change; no established forecast or payoff benefit.\\
+4. Convergence or cycling & Few action changes; uninformative observations contract beliefs to .5. Controlled best responses cycle under simultaneous but not sequential updates; exploration resolves a belief trap. No collusion claim.\\
+5. Main vulnerabilities & Misaligned reserve incentives and limited independent capability/SOC information; fault and deliberate behavior may look alike.\\
+6. Response to defender & Owner best-responds to commitment and budget; adaptive fleet behavior changes after a policy change.\\
+7. Defense and transfer & D1/D2 reduce exposure against the reference learner and alternative learner; D3 is worse at the tested budget. No universal guarantee.\\
+8. Efficiency vs. resilience & Extra SOC/component sensing improves screening; optional verification reduces nominal audits but raises contested exposure. Break-even cost is conditional on scenario mix.\\
+9. Rare events and surprise & 24 fleet configurations show lower mean and tail exposure for D2 vs D0, but persistent rare-event risk and elevated false alarms under noise misspecification.\\\bottomrule
+\end{tabularx}}
+\sub{Conclusion}
+Shared capacity makes coordination valuable; rival aggregate information captures most of its operating-margin benefit. Belief updating under partial observation is not automatically valuable. Effective protection requires independent information and an audit policy that accounts for strategic responses and resource costs. We recommend testing sensing improvements together with resource-constrained verification and explicit nominal/contested tradeoffs. The findings are conditional on fixed prices, modeled charges, perfect audits, the reduced-form reporting allocation and synthetic reference distributions; the fleet extension excludes storage, and daily belief resets prevent long-run historical learning claims. These limitations define the scope of the wargame, rather than evidence about actual misconduct or a guarantee of real-system resilience.
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{workshop} N. Acevedo Villena, S. Saha, Z. Wei. \emph{Workshop 1 Report: Shared Wind-Storage Operation}. MIT 6.S974, Fall 2026. Archived in repository A, \href{https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/blob/e98a794ae22c13500390699804d2a2fae5731042/archive/docs/workshop1/report.md}{Workshop 1 report}.
+\bibitem{ercot} ERCOT. \emph{Real-Time Market}. \url{https://www.ercot.com/mktinfo/rtm}.
+\bibitem{sced} ERCOT. \emph{60-Day SCED Disclosure Reports}, NP3-965-ER. \url{https://www.ercot.com/mp/data-products/data-product-details?id=NP3-965-ER}.
+\bibitem{prices} ERCOT. \emph{Historical RTM Load Zone and Hub Prices}, NP6-785-ER. \url{https://www.ercot.com/mp/data-products/data-product-details?id=NP6-785-ER}.
+\bibitem{zhu} R. Zhu, K. Das, P. E. S\o rensen, A. D. Hansen. Optimal participation of co-located wind--battery plants in sequential electricity markets. \emph{Energies}, 16(15):5597, 2023. \href{https://doi.org/10.3390/en16155597}{doi:10.3390/en16155597}.
+\bibitem{potential} D. Monderer, L. S. Shapley. Potential games. \emph{Games and Economic Behavior}, 14(1):124--143, 1996. \href{https://doi.org/10.1006/game.1996.0044}{doi:10.1006/game.1996.0044}.
+\bibitem{learning} D. Fudenberg, D. K. Levine. \emph{The Theory of Learning in Games}. MIT Press, 1998.
+\bibitem{inspection} R. Avenhaus, B. von Stengel, S. Zamir. Inspection games. In R. J. Aumann and S. Hart (eds.), \emph{Handbook of Game Theory with Economic Applications}, vol. 3, pp. 1947--1987. Elsevier, 2002. \href{https://doi.org/10.1016/S1574-0005(02)03014-X}{doi:10.1016/S1574-0005(02)03014-X}.
+\bibitem{security} C. Kiekintveld, M. Jain, J. Tsai, J. Pita, F. Ord\'o\~nez, M. Tambe. Computing optimal randomized resource allocations for massive security games. \emph{AAMAS}, 2009. \url{https://www.cs.utep.edu/kiekintveld/papers/2009/kjtpot-massive-security-games.htm}.
+\bibitem{repoA} Project team. \emph{Co-located wind--storage wargame} (A), commit \texttt{2c542f3d733c2d76a79e57013b801dced9c2a47c}. \href{https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/tree/2c542f3d733c2d76a79e57013b801dced9c2a47c}{Source and results}; \href{https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/blob/2c542f3d733c2d76a79e57013b801dced9c2a47c/docs/study_results.md}{model and results}.
+\bibitem{repoB} Project team. \emph{Generator--monitor experiments} (B), historical commit \texttt{eb7beeaf015ac673aab0f662ceb4ab32eb7376f4}; operational-storage commit \texttt{3460693dc81741f0129da4a4f4d7b0320a566549}. \url{https://github.com/subhamsaha1997/wargame}.
+\bibitem{coursepkg} Project team. \emph{Course-final verification, matched benchmarks and report candidate}. \href{https://github.com/nicacevedo/wind-shared-line/tree/final-report-presentation}{Final-report-presentation branch}; companion report candidate and verification summary, December 2026.
+\bibitem{course} S. Amin, M. Dahan, A. Ozdaglar, T. Sapsis. \emph{Games, Learning, and Security: Wargame Scope, Deliverables 1--3 and lecture slides}. MIT, Fall 2026.
+\bibitem{fleet} Project team. \emph{Synthetic repeated fleet testbed}, B commit \texttt{bc00671cdd10c6d1e6834b829b256509bb50df45}. \href{https://github.com/subhamsaha1997/wargame/blob/bc00671cdd10c6d1e6834b829b256509bb50df45/docs/fleet.md}{Design and limits}; \href{https://github.com/subhamsaha1997/wargame/tree/bc00671cdd10c6d1e6834b829b256509bb50df45/multi_generator/results}{checked-in experiment 74, 77, 78 summaries}.
+\end{thebibliography}
+\end{document}

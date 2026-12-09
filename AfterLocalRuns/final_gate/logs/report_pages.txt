@@ -1,0 +1,17 @@
+file report/report.pdf sha256 53ca508043d94a5f2aec76274b2d9f2dade4dd96d31e0379fe1bc29a4a79222b
+engine: Tectonic 0.17.0 (XeTeX), two full builds; build 2 log: logs/report_latex.log
+pages total: 9
+bottom of text area: 792 - 0.78in margin = 735.8 pt; text-block boxes include descenders, so a full page reads about 738 pt
+page 1: starts "FINAL REPORT"; lowest body text at y=692 pt
+page 2: starts "c)"; lowest body text at y=738 pt
+page 3: starts "d)"; lowest body text at y=630 pt
+page 4: starts "e)"; lowest body text at y=693 pt
+page 5: starts "f)"; lowest body text at y=699 pt
+page 6: starts "g)"; lowest body text at y=621 pt
+page 7: starts "Stress testing: nominal, strategic, rare and out-o"; lowest body text at y=729 pt
+page 8: starts "h)"; lowest body text at y=712 pt
+page 9: starts "References"; lowest body text at y=585 pt
+content pages (a-h): 8 (pages 1-8); references: page 9 only; no appendix in the PDF
+overfull boxes: 0
+undefined references or citations: 0
+underfull boxes: 5 (bibliography lines with long URLs)

@@ -1,0 +1,124 @@
+## CMD: <scratch>/venvs/A/bin/python -I scripts/A_benchmark_analysis.py --bench <scratch>/rerun/A_rule_benchmark --committed <scratch>/wt/A_2c542f3_input/results/coordination_information/daily.csv --out <scratch>/rerun/A_rule_benchmark/analysis
+## CWD: <workspace>/WargameOverfitVersion/course_final
+## START: 2026-12-08T20:07:25-05:00
+{
+  "reproduction": {
+    "C_P": {
+      "days": 60,
+      "max_abs_margin_diff_usd": 1.4551915228366852e-11,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_rerun": 61950.649728231314,
+      "mean_margin_committed": 61950.649728231314
+    },
+    "D_P_EQ_FULL": {
+      "days": 60,
+      "max_abs_margin_diff_usd": 2.9103830456733704e-11,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_rerun": 61357.58269029209,
+      "mean_margin_committed": 61357.58269029208
+    },
+    "D_P_EQ_NONE": {
+      "days": 60,
+      "max_abs_margin_diff_usd": 2.9103830456733704e-11,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_rerun": 60014.90288652519,
+      "mean_margin_committed": 60014.90288652519
+    }
+  },
+  "gurobi_crosscheck": {
+    "C_P": {
+      "max_abs_fleet_margin_diff_usd": 1.4551915228366852e-11,
+      "mean_diff_usd": -1.0610771520684163e-12,
+      "max_abs_overflow_diff_mwh": 8.526512829121203e-14,
+      "mean_margin_gurobi": 61950.649728231314
+    },
+    "D_P_EQ_FULL": {
+      "max_abs_fleet_margin_diff_usd": 0.014834518202405889,
+      "mean_diff_usd": 0.0002498729634794472,
+      "max_abs_overflow_diff_mwh": 0.00017620961637021537,
+      "mean_margin_gurobi": 61357.582940165055
+    },
+    "D_P_EQ_NONE": {
+      "max_abs_fleet_margin_diff_usd": 0.0,
+      "mean_diff_usd": 0.0,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_gurobi": 60014.90288652519
+    },
+    "RULE_A": {
+      "max_abs_fleet_margin_diff_usd": 0.0,
+      "mean_diff_usd": 0.0,
+      "max_abs_overflow_diff_mwh": 0.0,
+      "mean_margin_gurobi": 55117.071585490725
+    }
+  },
+  "convergence": {
+    "highs:D_P_EQ_FULL": {
+      "days": 60,
+      "nonconverged_days": 0,
+      "max_unilateral_gain_usd_max": 0.9967294580419548,
+      "max_unilateral_gain_usd_median": 0.1419152318994747,
+      "min_game_converged_hours_frac": 1.0,
+      "max_sweeps_in_any_hour": 16
+    },
+    "highs:D_P_EQ_NONE": {
+      "days": 60,
+      "nonconverged_days": 0,
+      "max_unilateral_gain_usd_max": 7.275957614183426e-12,
+      "max_unilateral_gain_usd_median": 3.637978807091713e-12,
+      "min_game_converged_hours_frac": 1.0,
+      "max_sweeps_in_any_hour": 1
+    },
+    "gurobi:D_P_EQ_FULL": {
+      "days": 60,
+      "nonconverged_days": 0,
+      "max_unilateral_gain_usd_max": 0.9967294580419548,
+      "max_unilateral_gain_usd_median": 0.1419152318985652,
+      "min_game_converged_hours_frac": 1.0,
+      "max_sweeps_in_any_hour": 16
+    },
+    "gurobi:D_P_EQ_NONE": {
+      "days": 60,
+      "nonconverged_days": 0,
+      "max_unilateral_gain_usd_max": 7.275957614183426e-12,
+      "max_unilateral_gain_usd_median": 2.7284841053187847e-12,
+      "min_game_converged_hours_frac": 1.0,
+      "max_sweeps_in_any_hour": 1
+    }
+  },
+  "physical_checks": {
+    "max_realized_overflow_mwh": 1.0268763617204968e-10,
+    "min_terminal_soc_gap_mwh": -3.995204167495103e-08,
+    "simultaneous_charge_discharge_hours": 0
+  },
+  "rule_thresholds": {
+    "charge_at_or_below": 16.3325,
+    "discharge_above": 34.285000000000004
+  }
+}
+                                              subset      policy  days  fleet_margin_mean  fleet_margin_sd  fleet_net_mean  attempted_overflow_mean  margin_minus_RULE_A_mean margin_minus_RULE_A_boot95  margin_minus_RULE_A_days_positive  margin_minus_D_P_EQ_FULL_mean margin_minus_D_P_EQ_FULL_boot95
+                                         all 60 days         C_P    60          61,950.65        31,324.22       61,950.65                     0.00                  6,833.58        [4111.22, 10889.00]                              55.00                         593.07                [353.03, 863.23]
+                                         all 60 days D_P_EQ_FULL    60          61,357.58        31,079.69       45,949.02                   154.09                  6,240.51        [3523.80, 10320.18]                              50.00                            NaN                             NaN
+                                         all 60 days D_P_EQ_NONE    60          60,014.90        30,715.33       14,000.61                   460.14                  4,897.83         [2173.49, 8993.31]                              43.00                      -1,342.68             [-1739.42, -975.75]
+                                         all 60 days      RULE_A    60          55,117.07        25,768.27       13,424.52                   416.93                       NaN                        NaN                                NaN                      -6,240.51           [-10320.18, -3523.80]
+30 held-out days (thresholds not calibrated on them)         C_P    30          69,914.65        30,398.84       69,914.65                     0.00                  9,021.97        [3944.34, 16936.95]                              27.00                         641.52                [343.12, 988.39]
+30 held-out days (thresholds not calibrated on them) D_P_EQ_FULL    30          69,273.14        30,383.32       53,243.05                   160.30                  8,380.45        [3301.13, 16388.40]                              24.00                            NaN                             NaN
+30 held-out days (thresholds not calibrated on them) D_P_EQ_NONE    30          67,525.92        29,970.85       19,797.69                   477.28                  6,633.23        [1523.66, 14721.43]                              19.00                      -1,747.22            [-2353.27, -1192.53]
+30 held-out days (thresholds not calibrated on them)      RULE_A    30          60,892.69        23,295.95       18,040.49                   428.52                       NaN                        NaN                                NaN                      -8,380.45           [-16388.40, -3301.13]
+       owner      policy  net_minus_rule_mean  boot_lo   boot_hi  days_worse_than_rule
+ANCHOR_WIND1 D_P_EQ_FULL             5,435.44 4,211.98  6,737.66                     0
+ANCHOR_WIND1         C_P             8,732.80 6,963.57 10,572.71                     0
+ANCHOR_WIND1 D_P_EQ_NONE              -585.56  -983.60   -171.46                    38
+ANCHOR_WIND2 D_P_EQ_FULL             7,484.67 5,927.02  9,290.20                     0
+ANCHOR_WIND2         C_P            10,912.01 8,905.49 13,067.35                     0
+ANCHOR_WIND2 D_P_EQ_NONE               992.18  -242.67  2,730.74                    31
+ANCHOR_WIND3 D_P_EQ_FULL             7,588.96 6,041.40  9,303.23                     0
+ANCHOR_WIND3         C_P            11,028.74 9,115.15 13,000.29                     0
+ANCHOR_WIND3 D_P_EQ_NONE               815.79  -285.29  2,326.28                    31
+ANCHOR_WIND4 D_P_EQ_FULL             6,308.55 5,002.67  7,708.75                     0
+ANCHOR_WIND4         C_P             9,160.12 7,407.90 10,994.49                     0
+ANCHOR_WIND4 D_P_EQ_NONE              -120.47  -740.81    653.31                    33
+ANCHOR_WIND5 D_P_EQ_FULL             5,706.88 4,439.85  7,057.65                     0
+ANCHOR_WIND5         C_P             8,692.46 6,943.48 10,519.19                     0
+ANCHOR_WIND5 D_P_EQ_NONE              -525.86  -945.40    -86.70                    37
+## EXIT: 0
+## DURATION_S: 2

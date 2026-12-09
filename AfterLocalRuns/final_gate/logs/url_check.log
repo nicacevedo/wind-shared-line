@@ -1,0 +1,21 @@
+## URL check, 2026-12-08: curl -s -L --max-time 25 (anonymous, no credentials); HTTP status after redirects
+## The last four lines are not report URLs: two B commit pages and B's operational-storage doc (cited by hash), and the private C branch link removed from the report.
+200 https://doi.org/10.1006/game.1996.0044
+200 https://doi.org/10.1016/S1574-0005(02)03014-X
+200 https://doi.org/10.3390/en16155597
+200 https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/blob/2c542f3d733c2d76a79e57013b801dced9c2a47c/docs/study_results.md
+200 https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/blob/e98a794ae22c13500390699804d2a2fae5731042/archive/docs/workshop1/report.md
+200 https://github.com/alcohol-freeWhisky/colocated-wind-storage-wargame/tree/2c542f3d733c2d76a79e57013b801dced9c2a47c
+200 https://github.com/subhamsaha1997/wargame
+200 https://github.com/subhamsaha1997/wargame/blob/59fbe095119364b793e1398a83d5b1603a4d66af/docs/fleet.md
+200 https://github.com/subhamsaha1997/wargame/blob/59fbe095119364b793e1398a83d5b1603a4d66af/simulation/multi-generator/README.md
+200 https://github.com/subhamsaha1997/wargame/tree/59fbe095119364b793e1398a83d5b1603a4d66af/results/multi-generator
+200 https://www.cs.utep.edu/kiekintveld/papers/2009/kjtpot-massive-security-games.htm
+200 https://www.ercot.com/mktinfo/rtm
+200 https://www.ercot.com/mp/data-products/data-product-details?id=NP3-965-ER
+200 https://www.ercot.com/mp/data-products/data-product-details?id=NP6-785-ER
+403 https://www.ferc.gov/civil-penalties/all-civil-penalty-actions-2026
+200 https://github.com/subhamsaha1997/wargame/commit/eb7beeaf015ac673aab0f662ceb4ab32eb7376f4
+200 https://github.com/subhamsaha1997/wargame/commit/3460693dc81741f0129da4a4f4d7b0320a566549
+200 https://github.com/subhamsaha1997/wargame/blob/3460693dc81741f0129da4a4f4d7b0320a566549/docs/operational-storage.md
+404 https://github.com/nicacevedo/wind-shared-line/tree/final-report-presentation

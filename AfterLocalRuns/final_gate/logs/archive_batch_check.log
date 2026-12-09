@@ -1,0 +1,27 @@
+## README section-3 batch commands rerun from an unpacked copy of the archive (runner: scripts/gate_runners/check_batch_from_archive.sh)
+## venv A python for all except the figure (venv F). Archive content identical to the final ZIP apart from verification logs/docs refreshed afterwards.
+highs exit=0 dur=87s
+gurobi exit=0 dur=91s
+analysis exit=0 dur=2s
+learning exit=0 dur=5s
+smoke exit=0 dur=9s
+compare_A exit=0 dur=1s
+24 comparisons; 0 outside tolerance 1e-6
+multi exit=0 dur=68s
+64-multi-stage-games.dat: 261 numeric tokens, 0 differences (text and values compared after int/float normalization)
+65-multi-censored-learning.dat: 66 numeric tokens, 0 differences (text and values compared after int/float normalization)
+66-multi-repeated-learning.dat: 107 numeric tokens, 0 differences (text and values compared after int/float normalization)
+fleet exit=0 dur=113s
+71: PASS (d7c88c18, reference d7c88c18) 72: PASS (5f074b5e, reference 5f074b5e) 73: PASS (82b2314c, reference 82b2314c) 74: PASS (dbc35e15, reference dbc35e15) 75: PASS (45cd826b, reference 45cd826b) 76: PASS (db889bbd, reference db889bbd) 77: PASS (bcbc64a4, reference bcbc64a4) 78: PASS (2b0aae5a, reference 2b0aae5a) 
+figure exit=0 dur=1s
+claims exit=0 dur=1s  (older verifier copy, before rows a3-a5 and h7b were added)
+112 claim rows; 112 pass; 0 mismatch
+## A documented scripts, with PYTHONPATH=code (first attempt without it failed: ModuleNotFoundError: No module named 'wargame'; README corrected)
+coordination_information exit 0
+opponent_learning exit 0
+strategic_violations exit 0
+violation_summary exit 0
+monitor_records exit 0
+duration 209s
+A results identical to archive copy (diff -r empty)
+

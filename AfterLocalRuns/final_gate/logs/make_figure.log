@@ -1,0 +1,5 @@
+## CMD: python -I report/make_figure.py --b-root <B@59fbe09> --out-dir <scratch>/figcheck2
+## START: 2026-12-08T20:42:10-05:00
+OK: figure regenerated from B74 JSON; stationary SDs 3191.82, 2648.49; B78 gap 3320.29, audit savings 14.84/5.88, break-even $23.8116/audit at p=.1
+## EXIT: 0
+## figure data identical to report/fleet74_paired.csv (the PDF embedded in report.pdf was made by the same script; PDF bytes differ only by creation timestamp)

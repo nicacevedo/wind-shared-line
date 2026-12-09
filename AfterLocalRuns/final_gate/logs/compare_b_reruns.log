@@ -1,0 +1,23 @@
+## CMD: python -I scripts/compare_b_reruns.py --rerun <scratch>/rerun --cf <course_final> --b59 <B@59fbe09> --logs logs/runs --out evidence/b_reruns_vs_saved.csv
+        byte-identical  B 39-historical-strategic-response  [sha256 103f8337fd9c9c61]
+        byte-identical  B 41-historical-sequential-budget  [sha256 d687f4e68c2eade4]
+        byte-identical  B 45-historical-monitor-design  [sha256 f83f255ff74b1b82]
+        identical data  B 55-operational-storage-masking_default_run1_H168_T4.dat  [only the numpy/scipy version header line differs]
+        identical data  B 55-operational-storage-masking_default_run2_H168_T4.dat  [only the numpy/scipy version header line differs]
+        identical data  B 55-operational-storage-masking_window_T1_H168_T1.dat  [only the numpy/scipy version header line differs]
+        identical data  B 55-operational-storage-masking_window_T24_H168_T24.dat  [only the numpy/scipy version header line differs]
+        identical data  B 55-operational-storage-masking_window_T8_H168_T8.dat  [only the numpy/scipy version header line differs]
+        byte-identical  B analysis_default_H168_T4.json  [sha256 566f4d156af30cab]
+ numerically identical  B 64-multi-stage-games  [fingerprint 4209afa0 (ref 4209afa0); 261 numbers, 0 differences; integer/float formatting only]
+ numerically identical  B 65-multi-censored-learning  [fingerprint 4cf4211f (ref 4cf4211f); 66 numbers, 0 differences; integer/float formatting only]
+ numerically identical  B 66-multi-repeated-learning  [fingerprint 2a20d4a9 (ref 2a20d4a9); 107 numbers, 0 differences; integer/float formatting only]
+      identical values  B fleet 71  [fingerprint d7c88c18 vs d7c88c18; 423 summary values, 0 unequal, 0 missing]
+      identical values  B fleet 72  [fingerprint 5f074b5e vs 5f074b5e; 318 summary values, 0 unequal, 0 missing]
+      identical values  B fleet 73  [fingerprint 82b2314c vs 82b2314c; 528 summary values, 0 unequal, 0 missing]
+      identical values  B fleet 74  [fingerprint dbc35e15 vs dbc35e15; 843 summary values, 0 unequal, 0 missing]
+      identical values  B fleet 75  [fingerprint 45cd826b vs 45cd826b; 633 summary values, 0 unequal, 0 missing]
+      identical values  B fleet 76  [fingerprint db889bbd vs db889bbd; 248 summary values, 0 unequal, 0 missing]
+      identical values  B fleet 77  [fingerprint bcbc64a4 vs bcbc64a4; 353 summary values, 0 unequal, 0 missing]
+      identical values  B fleet 78  [fingerprint 2b0aae5a vs 2b0aae5a; 2523 summary values, 0 unequal, 0 missing]
+20 comparisons; 0 different
+## EXIT: 0

@@ -1,0 +1,4 @@
+## CMD: python -I scripts/verify_claims.py --cf <course_final> --a <A@2c542f3> --a-w1 <A@e98a794> --b59 <B@59fbe09> --b55 <B@3460693> --logs logs/runs --out claims_verified.csv
+## START: 2026-12-08T20:35:56-05:00
+116 claim rows; 116 pass; 0 mismatch
+## EXIT: 0

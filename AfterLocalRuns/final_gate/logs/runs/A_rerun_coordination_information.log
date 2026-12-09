@@ -1,0 +1,124 @@
+## CMD: <scratch>/venvs/A/bin/python code/scripts/coordination_information.py
+## START: 2026-12-08T19:58:53-05:00
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+<scratch>/wt/A_2c542f3/code/wargame/solvers/central.py:156: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  self.problem.solve(solver=solver_name(self.cfg), warm_start=warm_start)
+## EXIT: 0
+## DURATION_S: 101

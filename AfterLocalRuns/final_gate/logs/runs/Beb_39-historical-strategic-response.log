@@ -1,0 +1,6 @@
+## CMD: <scratch>/venvs/B/bin/python experiments/39-historical-strategic-response.py --input-dir <scratch>/wt/B_eb7beea/results/historical/baseline --runs 100 --seed 20261207 --output <scratch>/rerun/B_historical/39-historical-strategic-response.dat
+## CWD: <scratch>/wt/B_eb7beea HEAD=eb7beeaf015ac673aab0f662ceb4ab32eb7376f4
+## START: 2026-12-08T20:01:24-05:00
+<scratch>/rerun/B_historical/39-historical-strategic-response.dat
+## EXIT: 0
+## DURATION_S: 2

@@ -1,0 +1,4 @@
+B59_check_repository rc=0 dur=0s
+B59_python_checks rc=0 dur=7s
+B59_unittest rc=1 dur=84s
+git status lines:        1

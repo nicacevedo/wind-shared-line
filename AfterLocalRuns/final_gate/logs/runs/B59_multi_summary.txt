@@ -1,0 +1,15 @@
+## EXIT: 0
+## DURATION_S: 0
+fingerprint 4209afa0 reference 4209afa0
+## EXIT: 0
+## DURATION_S: 2
+fingerprint 4cf4211f reference 4cf4211f
+## EXIT: 0
+## DURATION_S: 66
+fingerprint 2a20d4a9 reference 2a20d4a9
+64-multi-stage-games.dat: 261 numeric tokens, 0 differences (text and values compared after int/float normalization)
+exit 0
+65-multi-censored-learning.dat: 66 numeric tokens, 0 differences (text and values compared after int/float normalization)
+exit 0
+66-multi-repeated-learning.dat: 107 numeric tokens, 0 differences (text and values compared after int/float normalization)
+exit 0

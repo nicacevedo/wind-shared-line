@@ -1,0 +1,7 @@
+## CMD: python simulation/experiments/64-multi-stage-games.py (documented defaults) --output <scratch>/rerun/multi/64-multi-stage-games.dat
+## CWD: <scratch>/wt/B_59fbe09 HEAD=59fbe095119364b793e1398a83d5b1603a4d66af
+## START: 2026-12-08T20:12:45-05:00
+Wrote <scratch>/rerun/multi/64-multi-stage-games.dat and <scratch>/rerun/multi/64-multi-stage-games.json
+## EXIT: 0
+## DURATION_S: 0
+fingerprint 4209afa0 reference 4209afa0

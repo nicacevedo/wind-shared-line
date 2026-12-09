@@ -1,0 +1,5 @@
+## CMD: <scratch>/venvs/B/bin/python tools/check-repository.py
+## START: 2026-12-08T19:58:02-05:00
+79 experiments, 79 plots, 80 Slurm jobs: consistent.
+## EXIT: 0
+## DURATION_S: 0

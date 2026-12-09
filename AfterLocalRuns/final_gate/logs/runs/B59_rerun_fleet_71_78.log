@@ -1,0 +1,33 @@
+## CMD: python simulation/run-all.py --fleet-only --output-dir <scratch>/rerun/fleet
+## CWD: <scratch>/wt/B_59fbe09 HEAD=59fbe095119364b793e1398a83d5b1603a4d66af
+## START: 2026-12-08T20:10:10-05:00
+Running 71-fleet-strategies.py
+Wrote <scratch>/rerun/fleet/71-fleet-strategies.dat and JSON sidecar
+Running 72-fleet-learning.py
+Wrote <scratch>/rerun/fleet/72-fleet-learning.dat and JSON sidecar
+Running 73-fleet-audit-budget.py
+Wrote <scratch>/rerun/fleet/73-fleet-audit-budget.dat and JSON sidecar
+Running 74-fleet-resilience.py
+Wrote <scratch>/rerun/fleet/74-fleet-resilience.dat and JSON sidecar
+Running 75-fleet-feasibility.py
+Wrote <scratch>/rerun/fleet/75-fleet-feasibility.dat and JSON sidecar
+Running 76-fleet-ablation.py
+Wrote <scratch>/rerun/fleet/76-fleet-ablation.dat and JSON sidecar
+Running 77-fleet-adaptation.py
+Wrote <scratch>/rerun/fleet/77-fleet-adaptation.dat and JSON sidecar
+Running 78-fleet-tradeoff.py
+Wrote <scratch>/rerun/fleet/78-fleet-tradeoff.dat and JSON sidecar
+Completed 8 experiments.
+## EXIT: 0
+## DURATION_S: 113
+## CMD: python simulation/multi-generator/check-baselines.py <scratch>/rerun/fleet --suite fleet
+71: PASS (d7c88c18, reference d7c88c18)
+72: PASS (5f074b5e, reference 5f074b5e)
+73: PASS (82b2314c, reference 82b2314c)
+74: PASS (dbc35e15, reference dbc35e15)
+75: PASS (45cd826b, reference 45cd826b)
+76: PASS (db889bbd, reference db889bbd)
+77: PASS (bcbc64a4, reference bcbc64a4)
+78: PASS (2b0aae5a, reference 2b0aae5a)
+## EXIT: 0
+       0
